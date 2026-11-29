@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>น้องพับชู่ · เลือกสีที่วางทิชชูม้วน | Fixtory Studio</title>
+<meta name="description" content="น้องพับชู่ ที่วางทิชชูม้วนหน้ายิ้ม นั่งห้อยขาริมชั้น เลือกสีตัวได้ 16 สี ดูตัวอย่างสดก่อนสั่ง 1 ชิ้น 399 · 2 ชิ้น 699 · 3 ชิ้น 999">
+<meta property="og:title" content="น้องพับชู่ · เลือกสีเอง ดูตัวอย่างสด · Fixtory Studio">
+<meta property="og:description" content="ที่วางทิชชูม้วนหน้ายิ้ม นั่งห้อยขา เลือกสีตัว ดูตัวอย่างสด แล้วสั่งได้เลย">
+<meta property="og:image" content="https://fixtory-studio.pages.dev/phapchoo.jpg">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Prompt:wght@400;500;600&display=swap">
+<style>
+/* Layout: same storefront look as xmasorn.html / namepop.html — live preview on top (sticky on phones), choices below, order summary last */
+:root {
+  --bg: #FAF8F4; --surface: #FFFFFF; --sunk: #F5E8DC; --ink: #2C2420; --muted: #6F6056; --line: #EDE2D6;
+  --accent: #C4714A; --accent-text: #A9572F; --accent-ink: #FFFFFF; --ok: #4E6B3A;
+  --stage: #EFE4D8;
+  --shadow: 0 1px 2px rgba(44,36,32,.06), 0 8px 24px -12px rgba(44,36,32,.22);
+  --f-display: "DM Serif Display", "Prompt", Georgia, serif;
+  --f-body: "DM Sans", "Prompt", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1B1613; --surface: #26201C; --sunk: #322822; --ink: #F5E8DC; --muted: #BFAE9F; --line: #3A302A;
+  --accent: #E08A60; --accent-text: #EFA07A; --accent-ink: #1B1613; --ok: #A7C48A;
+  --stage: #2A231F;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1B1613; --surface: #26201C; --sunk: #322822; --ink: #F5E8DC; --muted: #BFAE9F; --line: #3A302A;
+  --accent: #E08A60; --accent-text: #EFA07A; --accent-ink: #1B1613; --ok: #A7C48A;
+  --stage: #2A231F;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6); color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-direction: column; gap: 4px; }
+.brand { display: flex; align-items: center; gap: 8px; font-family: var(--f-display); letter-spacing: .1em; text-transform: uppercase; font-size: 15px; }
+.brand svg { width: 18px; height: 26px; display: block; }
+.brand em { font-style: normal; color: var(--accent); }
+h1 { margin: 6px 0 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; color: var(--accent-text); text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.tag { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--accent-text); background: var(--sunk); border-radius: 999px; padding: 2px 10px; width: fit-content; }
+
+.app { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "viz panel" "sum panel"; grid-template-rows: auto 1fr; gap: 20px; align-items: start; }
+.viz { grid-area: viz; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel { grid-area: panel; background: var(--surface); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 22px; box-shadow: var(--shadow); min-width: 0; }
+.summary { grid-area: sum; background: var(--surface); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "viz" "panel" "sum"; } }
+
+.pvbox { background: var(--stage); border-radius: 20px; box-shadow: var(--shadow); padding: 18px 12px 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 360px; justify-content: center; }
+#pv { width: 100%; display: flex; justify-content: center; }
+#pv svg { display: block; width: 100%; max-width: 380px; height: auto; }
+.pvcap { font-size: 13px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.pvcap b { color: var(--ink); font-weight: 600; }
+.simnote { font-size: 12px; color: var(--muted); }
+.pvtools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.pvtools .btn { min-height: 38px; padding: 6px 14px; font-size: 14px; }
+
+.step { display: flex; flex-direction: column; gap: 10px; }
+.step-t { display: flex; align-items: baseline; gap: 10px; font-weight: 600; font-size: 16px; flex-wrap: wrap; }
+.step-t i { font-style: normal; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--sunk); color: var(--accent-text); font-size: 13px; font-weight: 600; flex: none; }
+.hint { font-size: 13px; color: var(--muted); }
+.lbl { display: flex; align-items: baseline; gap: 8px; font-weight: 600; font-size: 14.5px; margin-top: 2px; flex-wrap: wrap; }
+.lbl small { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+[hidden] { display: none !important; }
+
+.pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.pair { border: 0; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 14px; padding: 8px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; color: var(--ink); line-height: 1.3; text-align: center; }
+.pair svg { display: block; }
+.pair small { color: var(--muted); font-size: 11px; }
+.pair[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--accent); background: var(--sunk); }
+.dots { display: flex; flex-wrap: wrap; gap: 8px; }
+.dot { width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(44,36,32,.18); padding: 0; }
+.dot[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--accent); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none; min-height: 44px; white-space: nowrap; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.price { font-family: var(--f-display); font-size: 34px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tiers { font-size: 13px; color: var(--muted); }
+.tiers b { color: var(--ink); font-weight: 600; }
+.qty { display: inline-flex; align-items: center; gap: 10px; }
+.qty output { min-width: 2ch; text-align: center; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pm { border: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); cursor: pointer; font-size: 18px; line-height: 1; display: grid; place-items: center; }
+.pm:disabled { opacity: .35; cursor: default; }
+.lines { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.lines div { display: flex; justify-content: space-between; gap: 12px; }
+.lines .tot { font-weight: 600; font-size: 16px; border-top: 1px solid var(--line); padding-top: 6px; }
+.order-btn { width: 100%; font-size: 16px; padding-block: 12px; }
+.order-btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 10px; padding: 4px 10px; word-break: break-all; user-select: all; display: inline-block; }
+
+.info { background: var(--surface); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.info h2 { margin: 0 0 6px; font-family: var(--f-display); font-weight: 400; font-size: 22px; color: var(--accent-text); }
+.info ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 2px; }
+.info p { margin: 0 0 8px; }
+.spec { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; margin-top: 10px; }
+.spec dt { color: var(--muted); }
+.spec dd { margin: 0; font-weight: 600; }
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.gal img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; background: var(--sunk); }
+@media (max-width: 860px) { .info { grid-template-columns: minmax(0, 1fr); } }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 8px; }
+@media (max-width: 860px) {
+  .viz { position: sticky; top: 0; z-index: 5; }
+  .pvbox { min-height: 0; padding: 8px; border-radius: 0 0 18px 18px; gap: 6px; }
+  #pv svg { max-height: 30vh; width: auto; max-width: 100%; }
+  .pvcap { display: none; }
+  .pvtools .btn { min-height: 32px; padding: 4px 10px; font-size: 13px; }
+  .simnote { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand"><svg viewBox="0 0 40 58" aria-hidden="true"><rect x="15.5" y="0" width="9" height="4.5" rx="1.6" fill="#C4714A"/><rect x="18" y="4" width="4" height="3.5" fill="#A85E3B"/><path d="M20 7.5L36 16.5L20 25.5L4 16.5Z" fill="#C97A53"/><path d="M4 16.5L20 25.5V28.5L4 19.5Z" fill="#A85E3B"/><path d="M36 16.5L20 25.5V28.5L36 19.5Z" fill="#B66A43"/><path d="M4 24.0L20 33.0L36 24.0V28.2L20 37.2L4 28.2Z" fill="#B4663F"/><path d="M4 29.2L20 38.2L36 29.2V33.4L20 42.4L4 33.4Z" fill="#9A5737"/><path d="M4 34.4L20 43.4L36 34.4V38.6L20 47.6L4 38.6Z" fill="#7C4830"/><path d="M4 39.6L20 48.6L36 39.6V43.8L20 52.8L4 43.8Z" fill="#5E3A2A"/><path d="M4 44.8L20 53.8L36 44.8V49.0L20 58.0L4 49.0Z" fill="#432D24"/></svg>FIXTORY<em>.STUDIO</em></span>
+    <h1>น้องพับชู่ · ที่วางทิชชูม้วน</h1>
+    <p class="lede">ที่วางทิชชูม้วนหน้ายิ้ม นั่งห้อยขาริมชั้นวางเป็นเพื่อนคุณ เลือกสีตัวได้ 16 สี หรือกด 🎲 ให้สุ่มสีให้</p>
+    <span class="tag">ร้านออกแบบเอง · ผลิต 1 วัน</span>
+  </header>
+  <div class="app">
+    <section class="viz" aria-label="ภาพตัวอย่าง">
+      <div class="pvbox">
+        <div id="pv"></div>
+        <div class="pvcap" id="pvcap"></div>
+        <div class="simnote">ภาพจำลอง ขาเป็นข้อต่อขยับท่าได้ สีจริงอาจต่างเล็กน้อย</div>
+        <div class="pvtools">
+          <button type="button" class="btn ghost" id="dice">🎲 สุ่มสี</button>
+          <button type="button" class="btn ghost" id="reset">↺ สีแบบต้นฉบับ</button>
+          <button type="button" class="btn ghost" id="save">บันทึกรูป</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="ออกแบบ">
+      <div class="step">
+        <div class="step-t"><i>1</i>สีแนะนำ <span class="hint">6 สีพาสเทลเดิม → สีใกล้สุดใน 16 สี</span></div>
+        <div class="pairs" id="pairs"></div>
+      </div>
+      <div class="step">
+        <div class="step-t"><i>2</i>สีตัว <span class="hint" id="colName"></span></div>
+        <div class="dots" id="dots"></div>
+        <div class="hint">ทั้งตัว แขน และขา พิมพ์สีเดียวกัน · ลายหน้ายิ้มและ fixtory.studio เป็นลายนูน/ร่องในเนื้อเดียวกัน</div>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="สรุปและสั่งซื้อ">
+      <div class="price-row"><span class="hint" id="perPiece"></span><span class="price" id="total">฿0</span></div>
+      <div class="tiers">1 ชิ้น <b>฿399</b> · 2 ชิ้น <b>฿699</b> · 3 ชิ้น <b>฿999</b> · ราคาคิดจากจำนวนรวมทุกสีในออเดอร์ เช่น 3 ชิ้นคละสี = ฿999</div>
+      <div class="step"><div class="step-t" style="font-size:15px">จำนวน (สีเดียวกัน)</div>
+        <div class="qty"><button type="button" class="pm" id="minus" aria-label="ลดจำนวน">−</button><output id="qty">1</output><button type="button" class="pm" id="plus" aria-label="เพิ่มจำนวน">+</button></div></div>
+      <div class="lines" id="lines"></div>
+      <a class="btn primary order-btn" id="orderBtn" href="#" target="_blank" rel="noopener">สั่งซื้อแบบนี้</a>
+      <a class="btn ghost" id="chatBtn" href="https://www.facebook.com/share/1CoEGCMttn/" target="_blank" rel="noopener">สั่ง 10 ชิ้นขึ้นไป · ทักแชตขอราคา</a>
+      <div class="hint">หลายสี: สั่งสีนี้แล้วกลับมาเลือกสีต่อไปได้ ตะกร้าจำไว้ · รหัสแบบ (สั่งทาง TikTok / Facebook): <span class="code" id="code">—</span></div>
+    </section>
+  </div>
+
+  <section class="info" aria-label="ข้อมูลสินค้า">
+    <div>
+      <h2>ข้อมูลสินค้า</h2>
+      <p>ที่วางทิชชูม้วนหน้ายิ้ม นั่งห้อยขาริมชั้นวางเป็นเพื่อนคุณ ขาขยับได้</p>
+      <ul>
+        <li>ใส่ทิชชูม้วนมาตรฐาน จนถึงม้วนยาวพิเศษ 3 เท่า</li>
+        <li>ขาเป็นข้อต่อ ขยับท่าได้</li>
+        <li>นั่งห้อยขาริมชั้นหรือโต๊ะได้</li>
+        <li>เลือกสีตัวได้ 16 สี (มีปุ่มลัด 6 สีพาสเทลเดิม)</li>
+      </ul>
+      <dl class="spec"><dt>วัสดุ</dt><dd>PLA</dd><dt>ระยะเวลาผลิต</dt><dd>1 วัน</dd><dt>ที่มาของแบบ</dt><dd>ร้านออกแบบเอง</dd></dl>
+    </div>
+    <div>
+      <h2>รูปจริง</h2>
+      <div class="gal">
+        <img src="phapchoo.jpg" alt="น้องพับชู่ โปสเตอร์" loading="lazy">
+        <img src="pc/pc-lavender.jpg" alt="น้องพับชู่ สีม่วงลาเวนเดอร์" loading="lazy">
+        <img src="pc/pc-pink.jpg" alt="น้องพับชู่ สีชมพู" loading="lazy">
+        <img src="pc/pc-blue.jpg" alt="น้องพับชู่ สีฟ้า" loading="lazy">
+        <img src="pc/pc-mint.jpg" alt="น้องพับชู่ สีเขียวมิ้นต์" loading="lazy">
+        <img src="pc/pc-yellow.jpg" alt="น้องพับชู่ สีเหลือง" loading="lazy">
+        <img src="pc/pc-cream.jpg" alt="น้องพับชู่ สีครีม" loading="lazy">
+      </div>
+      <p class="hint" style="margin-top:8px">รูปจริงเป็นสีพาสเทลรุ่นแรก สีใหม่ใช้เส้นชุดเดียวกับ Alphabet Clicker</p>
+    </div>
+  </section>
+  <footer>ออกแบบและผลิตโดย Fixtory Studio · fixtory.studio · 081-336-8232</footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [x, v] of Object.entries(a)) { if (v == null || v === false) continue; if (x === 'class') e.className = v; else if (x === 'html') e.innerHTML = v; else if (x.startsWith('on')) e.addEventListener(x.slice(2), v); else e.setAttribute(x, v === true ? '' : v) } for (const c of k.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)) } return e };
+  var fmt = n => '฿' + Number(n).toLocaleString('th-TH');
+
+  // KC_HEX — same 16 colours as keycap.html (shop-order.html already declares it; do NOT copy this line into the block below)
+const KC_HEX={"ฟ้า":"#7FC4E0","ชมพู":"#EFA9C6","ม่วง":"#B7A3E0","เหลือง":"#F2D34D","เนื้อ":"#E6C09C","ขาว":"#F5F5F2","ดำ":"#2B2B2B","ส้ม":"#F0954A","แดง":"#E0435A","เขียว":"#7FC97F","มิ้นท์":"#8FDDC6","ทราย":"#D8C6A8","น้ำเงิน":"#3F63C7","น้ำตาล":"#9A6B44","ชมพูอมแดง":"#E85C7A","เขียวอมฟ้า":"#3FB6B0"};
+
+  // ---- copied verbatim into shop-order.html (น้องพับชู่) — colours, code and price must match the order page (uses the page's existing KC_HEX) ----
+const PC_COLORS=Object.keys(KC_HEX);   // index (base 36, 1 ตัว) ใช้ในรหัส PC1
+// ปุ่มลัด 6 สีพาสเทลเดิม (PRODUCTS.phapchoo.colors) → สีแนะนำ = สีใน KC_HEX ที่ใกล้สุด (ระยะสี CIELAB)
+const PC_PASTEL=[['ม่วงลาเวนเดอร์','#CDB8F0','lavender','ม่วง'],['ชมพู','#F6C3D3','pink','ชมพู'],['ฟ้า','#9EC3F0','blue','ฟ้า'],['เขียวมิ้นต์','#B8E3CF','mint','มิ้นท์'],['เหลือง','#F7E3A1','yellow','เนื้อ'],['ครีม','#EFE9E1','cream','ขาว']];
+const PC_MAXQTY=9;   // ≤9 ชิ้น/ออเดอร์ทางเว็บ (10+ ทักแชต)
+const PC_CHAT='https://www.facebook.com/share/1CoEGCMttn/';
+// รหัสแบบ: PC1.<สีตัว>  สี = index b36 ใน KC_HEX
+function pcEncode(d){return 'PC1.'+PC_COLORS.indexOf(d.color).toString(36)}
+function pcParse(code){const m=/^PC1\.([0-9a-z])$/.exec(String(code||'').trim());if(!m)return null;const ix=parseInt(m[1],36);if(!(ix<PC_COLORS.length))return null;return {color:PC_COLORS[ix]}}
+// ราคา = phapPrice() เดิม: 1 ชิ้น 399 · 2 ชิ้น 699 · 3 ชิ้น 999 (คิดจากจำนวนรวมทุกสีในออเดอร์)
+function pcPrice(n){const t=[0,399,699];return Math.floor(n/3)*999+t[n%3]}
+function pcLabel(d){return 'น้องพับชู่ · สีตัว'+d.color+' · รหัส '+pcEncode(d)}
+  // ---- end copy ----
+
+  // ---------- drawing: scene = SVG parts + text items (texts are redrawn on canvas so the saved picture keeps the web fonts) ----------
+  function shade(hex, k) { var n = parseInt((hex || '#cccccc').slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; var f = function (v) { return Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); }; return '#' + [f(r), f(g), f(b)].map(function (v) { return v.toString(16).padStart(2, '0'); }).join(''); }
+  function lum(hex) { var n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; }
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  function textSvg(o) {
+    return '<text x="' + o.x + '" y="' + o.y + '" font-family=\'' + o.fam + '\' font-weight="' + o.wt + '" font-size="' + o.size + '" fill="' + o.fill + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.op != null ? ' opacity="' + o.op + '"' : '') + (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.rot ? ' transform="rotate(' + o.rot + ' ' + o.rx + ' ' + o.ry + ')"' : '') + '>' + esc(o.s) + '</text>';
+  }
+  function toSVG(sc, withText, label) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + sc.w + ' ' + sc.h + '" width="' + sc.w + '" height="' + sc.h + '"' + (label ? ' role="img" aria-label="' + esc(label) + '"' : ' aria-hidden="true"') + '><defs>' + sc.defs.join('') + '</defs>' +
+      sc.parts.map(function (p) { return typeof p === 'string' ? p : (withText ? textSvg(p) : ''); }).join('') + '</svg>';
+  }
+  function toCanvas(sc, W, bg, done) {   // async: SVG shapes as an image, then the text items with the page's fonts
+    var H = Math.round(W * sc.h / sc.w), c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d'), k = W / sc.w, im = new Image();
+    im.onload = function () {
+      x.fillStyle = bg; x.fillRect(0, 0, W, H); x.drawImage(im, 0, 0, W, H);
+      sc.parts.forEach(function (o) {
+        if (typeof o === 'string') return;
+        x.save(); x.setTransform(k, 0, 0, k, 0, 0);
+        if (o.rot) { x.translate(o.rx, o.ry); x.rotate(o.rot * Math.PI / 180); x.translate(-o.rx, -o.ry); }
+        x.globalAlpha = o.op != null ? o.op : 1; x.font = o.wt + ' ' + o.size + 'px ' + o.fam; x.fillStyle = o.fill; x.textAlign = o.anchor === 'start' ? 'left' : o.anchor === 'end' ? 'right' : 'center'; x.textBaseline = 'alphabetic';
+        if (o.ls && 'letterSpacing' in x) x.letterSpacing = o.ls + 'px';
+        x.fillText(o.s, o.x, o.y); x.restore();
+      });
+      done(c);
+    };
+    im.onerror = function () { done(null); };
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(toSVG(sc, false, ''));
+  }
+  function lin(sc, id, stops, x2, y2) { sc.defs.push('<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (x2 == null ? 1 : x2) + '" y2="' + (y2 || 0) + '">' + stops.map(function (s) { return '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"' + (s[2] != null ? ' stop-opacity="' + s[2] + '"' : '') + '/>'; }).join('') + '</linearGradient>'); return 'url(#' + id + ')'; }
+  function rad(sc, id, c) { sc.defs.push('<radialGradient id="' + id + '" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="' + shade(c, 0.42) + '"/><stop offset=".45" stop-color="' + c + '"/><stop offset="1" stop-color="' + shade(c, -0.3) + '"/></radialGradient>'); return 'url(#' + id + ')'; }
+  function rrect(x0, y0, x1, y1, r) { return 'M' + (x0 + r) + ' ' + y0 + 'H' + (x1 - r) + 'Q' + x1 + ' ' + y0 + ' ' + x1 + ' ' + (y0 + r) + 'V' + (y1 - r) + 'Q' + x1 + ' ' + y1 + ' ' + (x1 - r) + ' ' + y1 + 'H' + (x0 + r) + 'Q' + x0 + ' ' + y1 + ' ' + x0 + ' ' + (y1 - r) + 'V' + (y0 + r) + 'Q' + x0 + ' ' + y0 + ' ' + (x0 + r) + ' ' + y0 + 'Z'; }
+
+  // ---------- น้องพับชู่: tub with a tissue roll, smiling face, sash, arms, jointed legs hanging over a shelf (like phapchoo.jpg / pc/pc-*.jpg) ----------
+  var BRAND_FAM = '"DM Sans", "Arial", sans-serif';
+  function scene(color) {
+    var C = KC_HEX[color], dark = lum(C) < 0.3, sc = { w: 360, h: 452, defs: [], parts: [] }, P = function (s) { sc.parts.push(s); };
+    var body = lin(sc, 'pcBody', [[0, shade(C, -0.3)], [0.22, shade(C, 0.12)], [0.4, shade(C, 0.22)], [0.7, C], [1, shade(C, -0.34)]]);
+    var seg = lin(sc, 'pcSeg', [[0, shade(C, -0.25)], [0.3, shade(C, 0.2)], [0.65, C], [1, shade(C, -0.3)]]);
+    var roll = lin(sc, 'pcRoll', [[0, '#D9D5CE'], [0.3, '#FFFFFF'], [0.7, '#F4F2EE'], [1, '#CFCAC2']]);
+    var wood = lin(sc, 'pcWood', [[0, '#C68E58'], [1, '#A8723F']], 0, 1);
+    sc.defs.push('<filter id="pcBl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><clipPath id="pcTub"><path d="M68 128A112 24 0 0 0 292 128L292 300A112 22 0 0 1 68 300Z"/></clipPath>');
+    // shelf
+    P('<path d="M0 286H360V306H0Z" fill="#E3B987"/><path d="M0 306H360V334H0Z" fill="' + wood + '"/><path d="M0 306H360" stroke="#F3D3A8" stroke-width="1.5"/><path d="M0 334H360V340H0Z" fill="#000" opacity=".12"/>');
+    P('<ellipse cx="180" cy="302" rx="124" ry="13" fill="#000" opacity=".28" filter="url(#pcBl)"/>');
+    // tub opening (inside) + tissue roll
+    P('<ellipse cx="180" cy="128" rx="112" ry="24" fill="' + shade(C, 0.18) + '"/><ellipse cx="180" cy="129" rx="104" ry="20" fill="' + shade(C, -0.45) + '"/>');
+    P('<path d="M104 58V150H256V58Z" fill="' + roll + '"/>');
+    for (var i = 0; i < 4; i++) P('<path d="M104 ' + (78 + i * 18) + 'Q180 ' + (92 + i * 18) + ' 256 ' + (78 + i * 18) + '" fill="none" stroke="#000" stroke-opacity=".05" stroke-width="1.2" stroke-dasharray="2 4"/>');
+    P('<ellipse cx="180" cy="58" rx="76" ry="15" fill="#FBFAF7" stroke="#DAD5CD" stroke-width="1.2"/><ellipse cx="180" cy="58" rx="24" ry="6" fill="#C9A27A"/><ellipse cx="180" cy="59" rx="17" ry="4" fill="#7E5F42"/>');
+    // tub front
+    P('<path d="M68 128A112 24 0 0 0 292 128L292 300A112 22 0 0 1 68 300Z" fill="' + body + '"/>');
+    P('<path d="M68 128A112 24 0 0 0 292 128" fill="none" stroke="' + shade(C, 0.4) + '" stroke-width="3"/><path d="M70 296A112 22 0 0 0 290 296" fill="none" stroke="' + shade(C, -0.35) + '" stroke-width="3" opacity=".6"/>');
+    // collar fold + sash with the engraved brand (clipped to the tub)
+    P('<g clip-path="url(#pcTub)"><path d="M68 146L180 214L292 146" fill="none" stroke="' + shade(C, -0.28) + '" stroke-width="2.4" opacity=".55"/><path d="M68 149L180 217L292 149" fill="none" stroke="' + shade(C, 0.35) + '" stroke-width="1.4" opacity=".7"/>' +
+      '<path d="M60 266L300 170L300 206L60 302Z" fill="#000" opacity=".16" transform="translate(0 4)"/><path d="M60 266L300 170L300 206L60 302Z" fill="' + seg + '"/><path d="M60 266L300 170" stroke="' + shade(C, 0.45) + '" stroke-width="2"/><path d="M60 302L300 206" stroke="' + shade(C, -0.4) + '" stroke-width="2"/></g>');
+    var tx = { x: 170, y: 246, rot: -21.8, rx: 170, ry: 240, fam: BRAND_FAM, wt: '700', size: 19, ls: 0.6, s: 'fixtory.studio', anchor: 'middle' };
+    sc.parts.push(Object.assign({}, tx, { y: tx.y + 1.2, fill: shade(C, dark ? 0.35 : 0.45) }));
+    sc.parts.push(Object.assign({}, tx, { fill: shade(C, -0.38) }));
+    // face: engraved eyes + smile
+    [158, 202].forEach(function (x) { P('<path d="' + rrect(x - 4.5, 158, x + 4.5, 181, 3.5) + '" fill="' + shade(C, dark ? 0.3 : -0.42) + '"/><path d="M' + (x - 3) + ' 181.5H' + (x + 3) + '" stroke="' + shade(C, 0.5) + '" stroke-width="1.4" stroke-linecap="round"/>'); });
+    P('<path d="M164 196Q180 210 196 196" fill="none" stroke="' + shade(C, dark ? 0.3 : -0.42) + '" stroke-width="4" stroke-linecap="round"/><path d="M166 199Q180 212 194 199" fill="none" stroke="' + shade(C, 0.45) + '" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>');
+    // arms: shoulder on the rim → curve down the side → round hand on the front
+    [1, -1].forEach(function (s) {
+      var X = function (x) { return s > 0 ? x : 360 - x; };
+      var arm = 'M' + X(80) + ' 126C' + X(50) + ' 142 ' + X(48) + ' 186 ' + X(86) + ' 214';
+      P('<path d="' + arm + '" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="27" stroke-linecap="round" transform="translate(' + (2 * s) + ' 4)"/>');
+      P('<path d="' + arm + '" fill="none" stroke="' + shade(C, -0.3) + '" stroke-width="26" stroke-linecap="round"/><path d="' + arm + '" fill="none" stroke="' + C + '" stroke-width="21" stroke-linecap="round"/><path d="' + arm + '" fill="none" stroke="' + shade(C, 0.38) + '" stroke-width="5" stroke-linecap="round" opacity=".7" transform="translate(' + (-4 * s) + ' -2)"/>');
+      P('<circle cx="' + X(80) + '" cy="126" r="14" fill="' + rad(sc, 'pcSh' + s, C) + '"/>');
+      P('<circle cx="' + (X(90) + 2 * s) + '" cy="220" r="21" fill="#000" opacity=".16"/><circle cx="' + X(90) + '" cy="216" r="21" fill="' + rad(sc, 'pcHd' + s, C) + '"/>');
+    });
+    // legs: round hip on the shelf edge, two hinged blocks, round shoe
+    [140, 220].forEach(function (x, j) {
+      P('<path d="' + rrect(x - 9, 300, x + 9, 330, 3) + '" fill="' + shade(C, -0.3) + '"/>');
+      P('<circle cx="' + x + '" cy="300" r="23" fill="' + rad(sc, 'pcHip' + j, C) + '"/><path d="M' + (x - 7) + ' 288V312M' + (x + 7) + ' 288V312" stroke="' + shade(C, -0.32) + '" stroke-width="2.2" stroke-linecap="round"/>');
+      [330, 370].forEach(function (y, n) {
+        P('<path d="' + rrect(x - 20, y + 3, x + 20, y + 37, 6) + '" fill="#000" opacity=".2"/><path d="' + rrect(x - 20, y, x + 20, y + 34, 6) + '" fill="' + seg + '"/><path d="' + rrect(x - 20, y, x + 20, y + 5, 3) + '" fill="' + shade(C, 0.3) + '" opacity=".8"/>' +
+          '<path d="M' + (x - 6) + ' ' + (y + 6) + 'V' + (y + 30) + 'M' + (x + 6) + ' ' + (y + 6) + 'V' + (y + 30) + '" stroke="' + shade(C, -0.34) + '" stroke-width="2.4" stroke-linecap="round"/><path d="M' + (x - 6) + ' ' + (y + 18) + 'H' + (x + 6) + '" stroke="' + shade(C, -0.34) + '" stroke-width="2" />');
+      });
+      P('<ellipse cx="' + x + '" cy="446" rx="36" ry="5" fill="#000" opacity=".12"/>');
+      P('<path d="M' + (x - 33) + ' 440Q' + (x - 34) + ' 408 ' + x + ' 406Q' + (x + 34) + ' 408 ' + (x + 33) + ' 440Z" fill="' + rad(sc, 'pcShoe' + j, C) + '"/><path d="M' + (x - 33) + ' 440H' + (x + 33) + 'V443Q' + x + ' 447 ' + (x - 33) + ' 443Z" fill="' + shade(C, -0.35) + '"/>');
+    });
+    return sc;
+  }
+
+  // ---------- state ----------
+  var DEF = 'ม่วง';   // poster colour (ม่วงลาเวนเดอร์ → ม่วง)
+  var d = { color: DEF }, qty = 1;
+  try { var q0 = pcParse(new URLSearchParams(location.search).get('pc')) || pcParse(localStorage.getItem('fxPcDraft') || ''); if (q0) d = q0; } catch (e) {}
+  var SALE = (function () { try { return new URLSearchParams(location.search).get('sale') || ''; } catch (e) { return ''; } })();
+  var ORDER_URL = (/fixtory-studio\.pages\.dev$|^localhost$/.test(location.hostname) ? 'shop-order.html' : 'https://fixtory-studio.pages.dev/shop-order.html') + '?p=phapchoo';
+
+  function chipSvg(hex) { return '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M7 14A13 4 0 0 0 33 14V31A13 4 0 0 1 7 31Z" fill="' + hex + '" stroke="' + shade(hex, -0.3) + '"/><ellipse cx="20" cy="14" rx="13" ry="4" fill="' + shade(hex, -0.35) + '"/><path d="M12 6H28V14H12Z" fill="#fff" stroke="#ccc" stroke-width=".8"/><ellipse cx="20" cy="6" rx="8" ry="2" fill="#fff" stroke="#ccc" stroke-width=".8"/><path d="M17 20v3M23 20v3" stroke="' + shade(hex, -0.45) + '" stroke-width="1.4" stroke-linecap="round"/><path d="M17.5 26q2.5 2 5 0" fill="none" stroke="' + shade(hex, -0.45) + '" stroke-width="1.2" stroke-linecap="round"/></svg>'; }
+  var thumb = { code: '', url: '' }, tt = 0;
+  function render() {
+    var sc = scene(d.color), code = pcEncode(d);
+    $('pv').innerHTML = toSVG(sc, true, 'ตัวอย่างน้องพับชู่ สี' + d.color + ' ใส่ทิชชูม้วน นั่งห้อยขาริมชั้น');
+    var rec = PC_PASTEL.filter(function (p) { return p[3] === d.color; })[0];
+    $('pvcap').innerHTML = '<b>สีตัว' + d.color + '</b>' + (rec ? ' · ใกล้สีพาสเทล' + rec[0] + 'เดิม' : '');
+    var pr = $('pairs'); pr.textContent = '';
+    PC_PASTEL.forEach(function (p) { pr.append(el('button', { type: 'button', class: 'pair', 'aria-pressed': String(d.color === p[3]), 'aria-label': 'สีพาสเทล' + p[0] + ' ใช้สี' + p[3], onclick: function () { d.color = p[3]; render(); }, html: chipSvg(p[1]) + '<span>' + p[0] + '</span><small>→ ' + p[3] + ' <i style="display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;background:' + KC_HEX[p[3]] + ';box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)"></i></small>' })); });
+    $('colName').textContent = 'สี' + d.color;
+    var dots = $('dots'); dots.textContent = '';
+    PC_COLORS.forEach(function (c) { dots.append(el('button', { type: 'button', class: 'dot', style: 'background-color:' + KC_HEX[c], title: c, 'aria-label': 'สีตัว' + c, 'aria-pressed': String(d.color === c), onclick: function () { d.color = c; render(); } })); });
+    var tot = pcPrice(qty);
+    $('perPiece').textContent = qty + ' ชิ้น ราคารวม';
+    $('total').textContent = fmt(tot);
+    $('qty').textContent = qty; $('minus').disabled = qty <= 1; $('plus').disabled = qty >= PC_MAXQTY;
+    var L = $('lines'); L.textContent = '';
+    L.append(el('div', {}, el('span', {}, 'น้องพับชู่ สี' + d.color + ' · ' + qty + ' ชิ้น'), el('span', {}, fmt(tot))));
+    L.append(el('div', { class: 'tot' }, el('span', {}, 'รวม (ยังไม่รวมค่าส่ง)'), el('span', {}, fmt(tot))));
+    $('code').textContent = code;
+    var ob = $('orderBtn'); ob.href = ORDER_URL + '&pc=' + encodeURIComponent(code) + '&qty=' + qty + (SALE ? '&sale=' + encodeURIComponent(SALE) : ''); ob.textContent = 'สั่งซื้อแบบนี้ · ' + fmt(tot);
+    $('chatBtn').href = PC_CHAT;
+    $('chatBtn').textContent = qty >= PC_MAXQTY ? 'ต้องการ 10 ชิ้นขึ้นไป? ทักแชตขอราคา' : 'สั่ง 10 ชิ้นขึ้นไป · ทักแชตขอราคา';
+    try { localStorage.setItem('fxPcDraft', code); } catch (e) {}
+    clearTimeout(tt); tt = setTimeout(function () { toCanvas(sc, 360, '#F3ECE4', function (c) { if (c) thumb = { code: code, url: c.toDataURL('image/jpeg', 0.85) }; }); }, 200);
+  }
+
+  $('minus').onclick = function () { qty = Math.max(1, qty - 1); render(); };
+  $('plus').onclick = function () { qty = Math.min(PC_MAXQTY, qty + 1); render(); };
+  $('reset').onclick = function () { d.color = DEF; render(); };
+  $('dice').onclick = function () { var c; do { c = PC_COLORS[Math.floor(Math.random() * PC_COLORS.length)]; } while (c === d.color); d.color = c; render(); };
+  $('save').onclick = function () {
+    toCanvas(scene(d.color), 1000, '#F3ECE4', function (c) { if (!c) return; var a = document.createElement('a'); a.download = 'fixtory-phapchoo-' + pcEncode(d).replace('.', '-') + '.png'; a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); });
+  };
+  // picture for the order page's cart (same site: shared localStorage), like xmasorn.html / namepop.html
+  $('orderBtn').addEventListener('click', function () {
+    try {
+      var c = pcEncode(d); if (thumb.code !== c || !thumb.url) return;
+      var K = 'fxPcImgs', list = JSON.parse(localStorage.getItem(K) || '[]').filter(function (x) { return x !== c; });
+      list.unshift(c); while (list.length > 30) localStorage.removeItem('fxPcImg:' + list.pop());
+      localStorage.setItem('fxPcImg:' + c, thumb.url); localStorage.setItem(K, JSON.stringify(list));
+    } catch (e) {}
+  }, true);
+
+  render();
+  if (document.fonts && document.fonts.load) document.fonts.load('700 21px "DM Sans"').then(render, function () {});
+})();
+</script>
+</body>
+</html>
