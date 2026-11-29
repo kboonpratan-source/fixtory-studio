@@ -447,23 +447,24 @@ function npLabel(d){return 'NAME POP '+NP_TYPES[d.t]+' Ø'+d.s+'0 มม. · '+d
 const XM_COLORS=Object.keys(KC_HEX);   // index (base 36, 1 ตัว) ใช้ในรหัส XM1
 const XM_TYPES={s:'ชุดคู่ (ต้น+หน้าต่าง)',t:'ต้นใส่ชื่อ',w:'หน้าต่าง'};
 const XM_BASE={s:199,t:129,w:99};
-const XM_PARTS={s:'tnfp',t:'tn',w:'tfp'};   // ส่วนที่มีในแต่ละแบบ: t=ต้น n=ชื่อ+ดาว f=กรอบหน้าต่าง p=ลายในหน้าต่าง (ต้นไม้เล็กในหน้าต่างใช้สีต้น)
+const XM_PARTS={s:'tnfpm',t:'tn',w:'fpm'};   // ส่วนที่มีในแต่ละแบบ — ชิ้นที่ 1 ต้น: t=ต้น n=ชื่อ+ดาว · ชิ้นที่ 2 หน้าต่าง: f=กรอบ p=ลาย (บ้าน/หิมะ/พระจันทร์/X'MAS) m=ต้นไม้เล็กในหน้าต่าง
+const XM_KEYS={t:'tree',n:'name',f:'frame',p:'pat',m:'mini'};
 const XM_MAXLEN=9,XM_MAXQTY=9;   // ชื่อ ≤9 ตัว · ≤9 ชิ้น/ออเดอร์ (10+ ทักแชต)
 const XM_CHAT='https://www.facebook.com/share/1CoEGCMttn/';
-// รหัสแบบ: XM1.<s|t|w>.<สีต้น><สีชื่อ><สีกรอบ><สีลาย>.<ชื่อ>  สี = index b36 ใน KC_HEX, '-' ถ้าแบบนั้นไม่มีส่วนนั้น · ชื่อ encodeURIComponent ('-' สำหรับหน้าต่างอย่างเดียว)
-function xmEncode(d){const P=XM_PARTS[d.t],c=(k,v)=>P.indexOf(k)<0?'-':XM_COLORS.indexOf(v).toString(36);return 'XM1.'+d.t+'.'+c('t',d.tree)+c('n',d.name)+c('f',d.frame)+c('p',d.pat)+'.'+(P.indexOf('n')<0?'-':encodeURIComponent(d.text))}
+// รหัสแบบ: XM1.<s|t|w>.<สีต้น><สีชื่อ><สีกรอบ><สีลาย><สีต้นไม้เล็ก>.<ชื่อ>  สี = index b36 ใน KC_HEX, '-' ถ้าแบบนั้นไม่มีส่วนนั้น · ชื่อ encodeURIComponent ('-' สำหรับหน้าต่างอย่างเดียว)
+function xmEncode(d){const P=XM_PARTS[d.t];let c='';for(const k of 'tnfpm')c+=P.indexOf(k)<0?'-':XM_COLORS.indexOf(d[XM_KEYS[k]]).toString(36);return 'XM1.'+d.t+'.'+c+'.'+(P.indexOf('n')<0?'-':encodeURIComponent(d.text))}
 function xmParse(code){
-  const m=/^XM1\.([stw])\.([0-9a-z-])([0-9a-z-])([0-9a-z-])([0-9a-z-])\.(.+)$/.exec(String(code||'').trim());if(!m)return null;
-  const t=m[1],P=XM_PARTS[t],ks='tnfp',d={t,tree:null,name:null,frame:null,pat:null,text:''},keys={t:'tree',n:'name',f:'frame',p:'pat'};
-  for(let i=0;i<4;i++){const k=ks[i],ch=m[i+2],need=P.indexOf(k)>=0;if(need!==(ch!=='-'))return null;if(need){const ix=parseInt(ch,36);if(!(ix<XM_COLORS.length))return null;d[keys[k]]=XM_COLORS[ix]}}
+  const m=/^XM1\.([stw])\.([0-9a-z-]{5})\.(.+)$/.exec(String(code||'').trim());if(!m)return null;
+  const t=m[1],P=XM_PARTS[t],d={t,tree:null,name:null,frame:null,pat:null,mini:null,text:''};
+  for(let i=0;i<5;i++){const k='tnfpm'[i],ch=m[2][i],need=P.indexOf(k)>=0;if(need!==(ch!=='-'))return null;if(need){const ix=parseInt(ch,36);if(!(ix<XM_COLORS.length))return null;d[XM_KEYS[k]]=XM_COLORS[ix]}}
   if(d.name&&d.name===d.tree)return null;if(d.pat&&d.pat===d.frame)return null;
-  if(P.indexOf('n')>=0){let s;try{s=decodeURIComponent(m[6])}catch(e){return null}if(!/^[A-Z0-9]+$/.test(s)||s.length>XM_MAXLEN)return null;d.text=s}else if(m[6]!=='-')return null;
+  if(P.indexOf('n')>=0){let s;try{s=decodeURIComponent(m[3])}catch(e){return null}if(!/^[A-Z0-9]+$/.test(s)||s.length>XM_MAXLEN)return null;d.text=s}else if(m[3]!=='-')return null;
   return d;
 }
 function xmUnit(t){return XM_BASE[t]||0}
 // ราคารวม: items=[{t,qty}] (ยังไม่มีส่วนลดจำนวน)
 function xmPrice(items){return items.reduce((a,x)=>a+xmUnit(x.t)*(x.qty||0),0)}
-function xmLabel(d){const P=XM_PARTS[d.t],o=["พวงกุญแจ X'mas "+XM_TYPES[d.t]];if(P.indexOf('n')>=0)o.push('ชื่อ '+d.text);const c=[];c.push('ต้น'+d.tree);if(P.indexOf('n')>=0)c.push('ชื่อ/ดาว'+d.name);if(P.indexOf('f')>=0)c.push('กรอบ'+d.frame+' ลาย'+d.pat);o.push(c.join(' '));return o.join(' · ')}
+function xmLabel(d){const P=XM_PARTS[d.t],o=["พวงกุญแจ X'mas "+XM_TYPES[d.t]];if(P.indexOf('n')>=0)o.push('ชื่อ '+d.text);const c=[];if(P.indexOf('t')>=0)c.push('ต้น'+d.tree+' ชื่อ/ดาว'+d.name);if(P.indexOf('f')>=0)c.push('หน้าต่าง: กรอบ'+d.frame+' ลาย'+d.pat+' ต้นเล็ก'+d.mini);o.push(c.join(' · '));return o.join(' · ')}
   // ---- end copy ----
 const KC_COLS={pastel:{name:'Pastel',desc:'ตัวอักษรขาว ฐานพาสเทล',fixedSlot:'frame',fixedColor:'ขาว',vary:["ฟ้า","ชมพู","เหลือง","ม่วง"]},
   dark:{name:'Dark mode',desc:'ตัวอักษรดำ ฐานสี',fixedSlot:'frame',fixedColor:'ดำ',vary:["ฟ้า","ชมพู","เหลือง","ม่วง","น้ำตาล"]},
@@ -585,7 +586,7 @@ function xmSave(){try{localStorage.setItem('fxXmCart',JSON.stringify(xmCart.map(
 function xmImg(code){try{return localStorage.getItem('fxXmImg:'+code)||''}catch(e){return ''}}
 function xmSVG(it,px){const e=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),P=XM_PARTS[it.t],tr=P.indexOf('n')>=0,wi=P.indexOf('f')>=0,H=k=>KC_HEX[k]||'#ccc';
   let g='';const tx=wi&&tr?32:50,wx=tr?68:50;
-  if(wi)g+='<rect x="'+(wx-24)+'" y="26" width="48" height="56" rx="8" fill="'+H(it.frame)+'"/><rect x="'+(wx-17)+'" y="33" width="34" height="42" rx="4" fill="'+H(it.pat)+'"/><path d="M'+wx+' 44l9 18h-18z" fill="'+H(it.tree)+'"/>';
+  if(wi)g+='<rect x="'+(wx-24)+'" y="26" width="48" height="56" rx="8" fill="'+H(it.frame)+'"/><rect x="'+(wx-17)+'" y="33" width="34" height="42" rx="4" fill="'+H(it.pat)+'"/><path d="M'+wx+' 44l9 18h-18z" fill="'+H(it.mini)+'"/>';
   if(tr)g+='<path d="M'+tx+' 14l26 46h-52z" fill="'+H(it.tree)+'"/><path d="M'+tx+' 38l30 50h-60z" fill="'+H(it.tree)+'"/><circle cx="'+tx+'" cy="13" r="5" fill="'+H(it.name)+'"/><rect x="'+(tx-26)+'" y="62" width="52" height="13" rx="3" fill="'+kcShade(H(it.tree),-.2)+'"/><text x="'+tx+'" y="72" text-anchor="middle" font-family="Arial Black,Prompt,sans-serif" font-weight="900" font-size="'+Math.min(10,Math.floor(80/Math.max(it.text.length,1)))+'" fill="'+H(it.name)+'">'+e(it.text)+'</text>';
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="'+px+'" height="'+px+'">'+g+'</svg>'}
 function xmTile(it,sz){const im=xmImg(it.code);return im?el('img',{class:'limg',src:im,alt:xmLabel(it),style:'width:'+sz+'px;height:'+sz+'px'}):el('span',{html:xmSVG(it,sz)}).firstChild}
@@ -627,8 +628,9 @@ try{(JSON.parse(localStorage.getItem('fxNpCart')||'[]')||[]).forEach(([c,q])=>{c
 if(params.get('np')){addNpCode(params.get('np'),params.get('qty'),false);current='namepop';
   // ลบ np/qty ออกจาก URL ทันที รีเฟรชแล้วไม่เพิ่มซ้ำ (เหมือน keycap)
   try{const u=new URL(location.href);u.searchParams.delete('np');u.searchParams.delete('qty');u.searchParams.set('p','namepop');history.replaceState(null,'',u)}catch(e){}}
-let xmCart=[];             // พวงกุญแจ X'mas: [{t,tree,name,frame,pat,text,code,qty}]
-try{(JSON.parse(localStorage.getItem('fxXmCart')||'[]')||[]).forEach(([c,q])=>{const d=xmParse(c);if(!d)return;const code=xmEncode(d);if(xmCart.some(x=>x.code===code))return;const n=Math.max(1,Math.min(XM_MAXQTY-xmCount(),q|0));if(n>0&&xmCount()<XM_MAXQTY)xmCart.push({...d,code,qty:n})})}catch(e){}
+let xmCart=[];             // พวงกุญแจ X'mas: [{t,tree,name,frame,pat,mini,text,code,qty}]
+try{(JSON.parse(localStorage.getItem('fxXmCart')||'[]')||[]).forEach(x=>{if(!Array.isArray(x))return;const [c,q]=x,d=xmParse(c);if(!d)return;const code=xmEncode(d);if(xmCart.some(x=>x.code===code))return;const n=Math.max(1,Math.min(XM_MAXQTY-xmCount(),q|0));if(n>0&&xmCount()<XM_MAXQTY)xmCart.push({...d,code,qty:n})})}catch(e){}
+try{if(localStorage.getItem('fxXmCart'))xmSave()}catch(e){}   // รหัสเก่า (XM1 แบบ 4 สี) ที่ xmParse อ่านไม่ได้ ทิ้งเงียบ ๆ
 if(params.get('xm')){addXmCode(params.get('xm'),params.get('qty'),false);current='xmasorn';
   // ลบ xm/qty ออกจาก URL ทันที รีเฟรชแล้วไม่เพิ่มซ้ำ (เหมือน NAME POP)
   try{const u=new URL(location.href);u.searchParams.delete('xm');u.searchParams.delete('qty');u.searchParams.set('p','xmasorn');history.replaceState(null,'',u)}catch(e){}}
@@ -773,7 +775,7 @@ function renderConf(){
   }else if(current==='xmasorn'){
     // พวงกุญแจ X'mas: ออกแบบบนหน้า xmasorn.html แล้วกด "สั่งซื้อแบบนี้" แบบลงตะกร้าเอง (แบบ NAME POP) · 10 ชิ้นขึ้นไป ทักแชต
     const n=xmCount();
-    const inp=el('input',{type:'text',id:'xmCode',placeholder:'เช่น XM1.s.9585.FIXTORY',autocomplete:'off',spellcheck:'false',style:'font-family:ui-monospace,Menlo,monospace'});
+    const inp=el('input',{type:'text',id:'xmCode',placeholder:'เช่น XM1.s.95855.FIXTORY',autocomplete:'off',spellcheck:'false',style:'font-family:ui-monospace,Menlo,monospace'});
     const add=()=>{if(addXmCode(inp.value,1)){inp.value='';renderConf();renderCart();$('#cart').scrollIntoView({behavior:'smooth',block:'center'})}};
     inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});
     box.append(
@@ -988,7 +990,7 @@ function renderCart(){
     if(!off&&npCount())c.append(el('p',{class:'hint',style:'margin:4px 0 0'},'NAME POP สั่งรวม 3 ชิ้นขึ้นไป (คละแบบได้) ลดชิ้นละ ฿10'))}
   if(xmCart.length){
     const step=(t,d)=>{if(d>0&&xmCount()>=XM_MAXQTY){showErr("พวงกุญแจ X'mas 10 ชิ้นขึ้นไป ทักแชตร้านเพื่อขอราคาได้เลย");return}hideErr();t.qty+=d;if(t.qty<1)xmCart.splice(xmCart.indexOf(t),1);xmSave();if(current==='xmasorn')renderConf();renderCart()};
-    xmCart.forEach((t,i)=>{const u=xmUnit(t.t),P=XM_PARTS[t.t];c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},xmTile(t,64),el('div',{style:'min-width:0'},el('b',{},"พวงกุญแจ X'mas · "+XM_TYPES[t.t]+(P.indexOf('n')>=0?' · '+t.text:'')),el('div',{class:'hint',style:'margin:0'},'ต้น'+t.tree+(P.indexOf('n')>=0?' ชื่อ/ดาว'+t.name:'')+(P.indexOf('f')>=0?' กรอบ'+t.frame+' ลาย'+t.pat:'')+' · '+t.qty+' ชิ้น × '+fmt(u)),
+    xmCart.forEach((t,i)=>{const u=xmUnit(t.t),P=XM_PARTS[t.t];c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},xmTile(t,64),el('div',{style:'min-width:0'},el('b',{},"พวงกุญแจ X'mas · "+XM_TYPES[t.t]+(P.indexOf('n')>=0?' · '+t.text:'')),el('div',{class:'hint',style:'margin:0'},(P.indexOf('t')>=0?'ต้น'+t.tree+' ชื่อ/ดาว'+t.name:'')+(P.indexOf('t')>=0&&P.indexOf('f')>=0?' · ':'')+(P.indexOf('f')>=0?'หน้าต่าง: กรอบ'+t.frame+' ลาย'+t.pat+' ต้นเล็ก'+t.mini:'')+' · '+t.qty+' ชิ้น × '+fmt(u)),
       el('div',{class:'step'},el('button',{type:'button','aria-label':'ลดจำนวน',onclick:()=>step(t,-1)},'−'),el('b',{},String(t.qty)),el('button',{type:'button','aria-label':'เพิ่มจำนวน',onclick:()=>step(t,1)},'+')))),
       el('div',{style:'white-space:nowrap'},fmt(u*t.qty),el('button',{type:'button',class:'x',onclick:()=>{xmCart.splice(i,1);xmSave();if(current==='xmasorn')renderConf();renderCart()}},'ลบ'))))})}
   kcCart.forEach((k,i)=>{const th=kcSvgEl(k,'horizontal',260,56);th.classList.add('thumb');
