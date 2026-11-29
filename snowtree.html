@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ต้นคริสต์มาสเกล็ดหิมะ · ชุด DIY พร้อมไฟ LED | Fixtory Studio</title>
+<meta name="description" content="ต้นคริสต์มาสเกล็ดหิมะ 15 ชั้น ชุด DIY พร้อมไฟ LED สูงประมาณ 21 ซม. เลือกสีต้นได้ 16 สี ไฟขาวหรือหลากสี ดูตัวอย่างสดก่อนสั่ง (เฉพาะช่วงเทศกาล)">
+<meta property="og:title" content="ต้นคริสต์มาสเกล็ดหิมะ · เลือกสีต้น เลือกสีไฟ · Fixtory Studio">
+<meta property="og:description" content="เลือกสีต้นได้ 16 สี ไฟขาวหรือหลากสี ดูตัวอย่างสด แล้วสั่งได้เลย ฿499/ชุด">
+<meta property="og:image" content="https://fixtory-studio.pages.dev/cat/snowtree-poster.jpg">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Prompt:wght@400;500;600&display=swap">
+<style>
+/* Layout: same storefront look as xmasorn.html / namepop.html / keycap.html — live preview on top (sticky on phones), choices below, order summary last */
+:root {
+  --bg: #FAF8F4; --surface: #FFFFFF; --sunk: #F5E8DC; --ink: #2C2420; --muted: #6F6056; --line: #EDE2D6;
+  --accent: #C4714A; --accent-text: #A9572F; --accent-ink: #FFFFFF; --ok: #4E6B3A;
+  --stage: #EFE4D8;
+  --shadow: 0 1px 2px rgba(44,36,32,.06), 0 8px 24px -12px rgba(44,36,32,.22);
+  --f-display: "DM Serif Display", "Prompt", Georgia, serif;
+  --f-body: "DM Sans", "Prompt", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1B1613; --surface: #26201C; --sunk: #322822; --ink: #F5E8DC; --muted: #BFAE9F; --line: #3A302A;
+  --accent: #E08A60; --accent-text: #EFA07A; --accent-ink: #1B1613; --ok: #A7C48A;
+  --stage: #2A231F;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1B1613; --surface: #26201C; --sunk: #322822; --ink: #F5E8DC; --muted: #BFAE9F; --line: #3A302A;
+  --accent: #E08A60; --accent-text: #EFA07A; --accent-ink: #1B1613; --ok: #A7C48A;
+  --stage: #2A231F;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6); color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-direction: column; gap: 4px; }
+.brand { display: flex; align-items: center; gap: 8px; font-family: var(--f-display); letter-spacing: .1em; text-transform: uppercase; font-size: 15px; }
+.brand svg { width: 18px; height: 26px; display: block; }
+.brand em { font-style: normal; color: var(--accent); }
+h1 { margin: 6px 0 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; color: var(--accent-text); text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.tag { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--accent-text); background: var(--sunk); border-radius: 999px; padding: 2px 10px; width: fit-content; }
+
+.app { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "viz panel" "sum panel"; grid-template-rows: auto 1fr; gap: 20px; align-items: start; }
+.viz { grid-area: viz; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel { grid-area: panel; background: var(--surface); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 22px; box-shadow: var(--shadow); min-width: 0; }
+.summary { grid-area: sum; background: var(--surface); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "viz" "panel" "sum"; } }
+
+.pvbox { background: var(--stage); border-radius: 20px; box-shadow: var(--shadow); padding: 18px 12px 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 360px; justify-content: center; }
+#pv { width: 100%; display: flex; justify-content: center; }
+#pv svg { display: block; width: 100%; max-width: 400px; height: auto; }
+#pv.wide svg { max-width: 560px; }
+.viewsw { display: inline-flex; background: var(--surface); border-radius: 999px; padding: 3px; box-shadow: inset 0 0 0 1.5px var(--line); }
+.viewsw button { border: 0; background: none; border-radius: 999px; padding: 5px 14px; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer; min-height: 32px; }
+.viewsw button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.pvnote { font-size: 13.5px; font-weight: 600; color: var(--ink); text-align: center; }
+.piece { display: flex; flex-direction: column; gap: 10px; background: var(--bg); border-radius: 16px; padding: 12px 14px 14px; box-shadow: inset 0 0 0 1.5px var(--line); }
+.piece-t { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-weight: 600; font-size: 15px; }
+.piece-t small { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.pno { font-size: 12px; font-weight: 600; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 1px 9px; }
+.pvcap { font-size: 13px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
+.pvcap b { color: var(--ink); font-weight: 600; }
+.simnote { font-size: 12px; color: var(--muted); }
+.pvtools { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.pvtools .btn { min-height: 38px; padding: 6px 14px; font-size: 14px; }
+
+.step { display: flex; flex-direction: column; gap: 10px; }
+.step-t { display: flex; align-items: baseline; gap: 10px; font-weight: 600; font-size: 16px; flex-wrap: wrap; }
+.step-t i { font-style: normal; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--sunk); color: var(--accent-text); font-size: 13px; font-weight: 600; flex: none; }
+.hint { font-size: 13px; color: var(--muted); }
+.warn { font-size: 13px; color: var(--accent-text); min-height: 1.2em; }
+.lbl { display: flex; align-items: baseline; gap: 8px; font-weight: 600; font-size: 14.5px; margin-top: 2px; flex-wrap: wrap; }
+.lbl small { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+[hidden] { display: none !important; }
+
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.opt { border: 0; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 14px; padding: 8px 6px 9px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; min-height: 44px; }
+.opt svg { display: block; }
+.opt b { font-weight: 600; font-size: 14px; line-height: 1.3; }
+.opt span { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.opt[aria-pressed="true"] { background: var(--sunk); box-shadow: inset 0 0 0 2px var(--accent); }
+.opt[aria-pressed="true"] b { color: var(--accent-text); }
+
+
+.dots { display: flex; flex-wrap: wrap; gap: 8px; }
+.dot { width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(44,36,32,.18); padding: 0; }
+.dot[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--accent); }
+.dot:disabled { opacity: .25; cursor: not-allowed; background-image: linear-gradient(135deg, transparent 46%, rgba(44,36,32,.6) 46%, rgba(44,36,32,.6) 54%, transparent 54%); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none; min-height: 44px; white-space: nowrap; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.price { font-family: var(--f-display); font-size: 34px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tiers { font-size: 13px; color: var(--muted); }
+.tiers b { color: var(--ink); font-weight: 600; }
+.qty { display: inline-flex; align-items: center; gap: 10px; }
+.qty output { min-width: 2ch; text-align: center; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pm { border: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); cursor: pointer; font-size: 18px; line-height: 1; display: grid; place-items: center; }
+.pm:disabled { opacity: .35; cursor: default; }
+.lines { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.lines div { display: flex; justify-content: space-between; gap: 12px; }
+.lines .tot { font-weight: 600; font-size: 16px; border-top: 1px solid var(--line); padding-top: 6px; }
+.order-btn { width: 100%; font-size: 16px; padding-block: 12px; }
+.order-btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 10px; padding: 4px 10px; word-break: break-all; user-select: all; display: inline-block; }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 8px; }
+@media (max-width: 860px) {
+  .viz { position: sticky; top: 0; z-index: 5; }
+  .pvbox { min-height: 0; padding: 8px; border-radius: 0 0 18px 18px; gap: 6px; }
+  #pv svg { max-height: 30vh; width: auto; max-width: 100%; }
+  #pv.wide svg { max-height: 26vh; }
+  .pvcap { display: none; }
+  .viewsw button { min-height: 28px; padding: 3px 12px; font-size: 12.5px; }
+  .pvnote { font-size: 12.5px; }
+  .pvtools .btn { min-height: 32px; padding: 4px 10px; font-size: 13px; }
+  .simnote { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.opts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dots .dot { position: relative; }
+.inbox { margin: 0; padding-left: 1.2em; font-size: 14px; display: flex; flex-direction: column; gap: 2px; }
+.credit { font-size: 12.5px; color: var(--muted); }
+.credit a { color: var(--accent-text); }
+#pv svg { max-width: 330px; border-radius: 14px; }
+@media (max-width: 860px) { #pv svg { max-height: 34vh; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand"><svg viewBox="0 0 40 58" aria-hidden="true"><rect x="15.5" y="0" width="9" height="4.5" rx="1.6" fill="#C4714A"/><rect x="18" y="4" width="4" height="3.5" fill="#A85E3B"/><path d="M20 7.5L36 16.5L20 25.5L4 16.5Z" fill="#C97A53"/><path d="M4 16.5L20 25.5V28.5L4 19.5Z" fill="#A85E3B"/><path d="M36 16.5L20 25.5V28.5L36 19.5Z" fill="#B66A43"/><path d="M4 24.0L20 33.0L36 24.0V28.2L20 37.2L4 28.2Z" fill="#B4663F"/><path d="M4 29.2L20 38.2L36 29.2V33.4L20 42.4L4 33.4Z" fill="#9A5737"/><path d="M4 34.4L20 43.4L36 34.4V38.6L20 47.6L4 38.6Z" fill="#7C4830"/><path d="M4 39.6L20 48.6L36 39.6V43.8L20 52.8L4 43.8Z" fill="#5E3A2A"/><path d="M4 44.8L20 53.8L36 44.8V49.0L20 58.0L4 49.0Z" fill="#432D24"/></svg>FIXTORY<em>.STUDIO</em></span>
+    <h1>ต้นคริสต์มาสเกล็ดหิมะ · ชุด DIY พร้อมไฟ LED</h1>
+    <p class="lede">เกล็ดหิมะ 15 ชั้น ขันเกลียวต่อกันเป็นต้นคริสต์มาส เลือกสีต้นได้ 16 สี เลือกไฟขาวหรือหลากสี หรือกด 🎲 ให้สุ่มสีให้</p>
+    <span class="tag">🎄 เฉพาะช่วงเทศกาล · ฿499/ชุด</span>
+  </header>
+  <div class="app">
+    <section class="viz" aria-label="ภาพตัวอย่าง">
+      <div class="pvbox">
+        <div class="viewsw" id="bgSw" role="group" aria-label="พื้นหลังภาพตัวอย่าง"><button type="button" data-v="night" aria-pressed="true">เปิดไฟ (มืด)</button><button type="button" data-v="day" aria-pressed="false">กลางวัน</button></div>
+        <div id="pv"></div>
+        <div class="pvcap" id="pvcap"></div>
+        <div class="simnote">ภาพจำลอง ชิ้นจริงเป็นเกล็ดหิมะ 15 ชั้นพิมพ์ 3 มิติ สีจริงอาจต่างเล็กน้อย</div>
+        <div class="pvtools">
+          <button type="button" class="btn ghost" id="dice">🎲 สุ่มสี</button>
+          <button type="button" class="btn ghost" id="reset">↺ สีแบบต้นฉบับ</button>
+          <button type="button" class="btn ghost" id="save">บันทึกรูป</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="ออกแบบ">
+      <div class="step">
+        <div class="step-t"><i>1</i>สีต้น <span class="hint">เกล็ดหิมะ + ฐาน + ดาวยอด สีเดียวกัน</span></div>
+        <div class="lbl">สีที่เลือก <small id="treeName"></small></div>
+        <div class="dots" id="treeDots"></div>
+      </div>
+      <div class="step">
+        <div class="step-t"><i>2</i>สีไฟ LED</div>
+        <div class="opts two" id="lights"></div>
+      </div>
+      <div class="step">
+        <div class="step-t"><i>3</i>ในชุดมีอะไร</div>
+        <ul class="inbox">
+          <li>สูงประมาณ 21 ซม.</li>
+          <li>ขันเกลียวต่อกันทีละชั้น ไม่ต้องใช้กาว</li>
+          <li>พร้อมไฟ LED (กล่องถ่าน + ถ่าน)</li>
+          <li>การ์ดวิธีประกอบ + การ์ด To/From</li>
+          <li>แพ็กกล่องของขวัญสีดำ</li>
+          <li>หมดเทศกาลถอดเก็บแบนได้ ใช้ใหม่ทุกปี</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="สรุปและสั่งซื้อ">
+      <div class="price-row"><span class="hint" id="perPiece"></span><span class="price" id="total">฿0</span></div>
+      <div class="tiers">ราคาเดียว <b>฿499/ชุด</b> · ทุกสี ทุกแบบไฟ</div>
+      <div class="step"><div class="step-t" style="font-size:15px">จำนวน (แบบเดียวกัน)</div>
+        <div class="qty"><button type="button" class="pm" id="minus" aria-label="ลดจำนวน">−</button><output id="qty">1</output><button type="button" class="pm" id="plus" aria-label="เพิ่มจำนวน">+</button></div></div>
+      <div class="lines" id="lines"></div>
+      <a class="btn primary order-btn" id="orderBtn" href="#" target="_blank" rel="noopener">สั่งซื้อ</a>
+      <a class="btn ghost" id="chatBtn" href="https://www.facebook.com/share/1CoEGCMttn/" target="_blank" rel="noopener">สั่ง 10 ชุดขึ้นไป · ทักแชตขอราคา</a>
+      <div class="hint">รหัสแบบ (สั่งทาง TikTok / Facebook): <span class="code" id="code">—</span></div>
+      <div class="credit">ออกแบบโดย <a href="https://www.printables.com/model/1061526-snowflake-christmas-tree-v3-schneeflocken-weihnach" target="_blank" rel="noopener">JR 3D (Printables)</a> · CC BY 4.0</div>
+    </section>
+  </div>
+  <footer>ผลิตโดย Fixtory Studio · fixtory.studio · 081-336-8232</footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [x, v] of Object.entries(a)) { if (v == null || v === false) continue; if (x === 'class') e.className = v; else if (x === 'html') e.innerHTML = v; else if (x.startsWith('on')) e.addEventListener(x.slice(2), v); else e.setAttribute(x, v === true ? '' : v) } for (const c of k.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)) } return e };
+  var fmt = n => '฿' + Number(n).toLocaleString('th-TH');
+
+  // KC_HEX — same 16 colours as keycap.html / namepop.html / xmasorn.html (shop-order.html already declares it; do NOT copy this line into the SNOWTREE block)
+const KC_HEX={"ฟ้า":"#7FC4E0","ชมพู":"#EFA9C6","ม่วง":"#B7A3E0","เหลือง":"#F2D34D","เนื้อ":"#E6C09C","ขาว":"#F5F5F2","ดำ":"#2B2B2B","ส้ม":"#F0954A","แดง":"#E0435A","เขียว":"#7FC97F","มิ้นท์":"#8FDDC6","ทราย":"#D8C6A8","น้ำเงิน":"#3F63C7","น้ำตาล":"#9A6B44","ชมพูอมแดง":"#E85C7A","เขียวอมฟ้า":"#3FB6B0"};
+
+  // ---- copied verbatim into shop-order.html (SNOWTREE) — options, code and price must match the order page (uses the page's existing KC_HEX) ----
+const ST_COLORS=Object.keys(KC_HEX);   // index (base 36, 1 ตัว) ใช้ในรหัส ST1
+const ST_LIGHTS={w:'ขาว',m:'หลากสี'};
+const ST_UNIT=499;   // ฿/ชุด ราคาเดียว ไม่มีส่วนลดจำนวน
+const ST_MAXQTY=9;   // ≤9 ชุด/ออเดอร์ (10+ ทักแชต)
+const ST_CHAT='https://www.facebook.com/share/1CoEGCMttn/';
+// รหัสแบบ: ST1.<สีต้น index b36 ใน KC_HEX>.<w|m>  (เกล็ดหิมะ + ฐาน + ดาวยอด สีเดียวกัน · w=ไฟขาว m=ไฟหลากสี)
+function stEncode(d){return 'ST1.'+ST_COLORS.indexOf(d.tree).toString(36)+'.'+d.light}
+function stParse(code){
+  const m=/^ST1\.([0-9a-z])\.([wm])$/.exec(String(code||'').trim());if(!m)return null;
+  const ix=parseInt(m[1],36);if(!(ix<ST_COLORS.length))return null;
+  return {tree:ST_COLORS[ix],light:m[2]};
+}
+// ราคารวม: items=[{qty}]
+function stPrice(items){return items.reduce((a,x)=>a+ST_UNIT*(x.qty||0),0)}
+function stLabel(d){return 'ต้นคริสต์มาสเกล็ดหิมะ สี'+d.tree+' ไฟ'+ST_LIGHTS[d.light]}
+  // ---- end copy ----
+
+  // ---------- drawing: a list of shapes → SVG (preview) or canvas (saved picture), same as xmasorn.html ----------
+  function shade(hex, k) { var n = parseInt((hex || '#cccccc').slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; var f = function (v) { return Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); }; return '#' + [f(r), f(g), f(b)].map(function (v) { return v.toString(16).padStart(2, '0'); }).join(''); }
+  function lum(hex) { var n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; }
+  function f2(v) { return +v.toFixed(2); }
+  function poly(pts) { return pts.map(function (p, i) { return (i ? 'L' : 'M') + f2(p[0]) + ' ' + f2(p[1]); }).join('') + 'Z'; }
+  function circ(x, y, r) { return 'M' + f2(x - r) + ' ' + f2(y) + 'A' + r + ' ' + r + ' 0 1 0 ' + f2(x + r) + ' ' + f2(y) + 'A' + r + ' ' + r + ' 0 1 0 ' + f2(x - r) + ' ' + f2(y) + 'Z'; }
+  function ell(x, y, rx, ry) { return 'M' + f2(x - rx) + ' ' + f2(y) + 'A' + f2(rx) + ' ' + f2(ry) + ' 0 1 0 ' + f2(x + rx) + ' ' + f2(y) + 'A' + f2(rx) + ' ' + f2(ry) + ' 0 1 0 ' + f2(x - rx) + ' ' + f2(y) + 'Z'; }
+  function star(cx, cy, R, r, ky, rot) { var p = []; for (var i = 0; i < 10; i++) { var a = (rot || -Math.PI / 2) + i * Math.PI / 5, q = i % 2 ? r : R; p.push([cx + q * Math.cos(a), cy + q * Math.sin(a) * (ky || 1)]); } return poly(p); }
+
+  // tree geometry (viewBox 300 × 400): 15 snowflakes, biggest at the bottom, seen a little from above (KY squashes the flat layers)
+  var CX = 150, YB = 318, YT = 66, N = 15, KY = 0.2, RB = 84, RT = 17;
+  function layerY(i) { return YB - i * (YB - YT) / (N - 1); }
+  function layerR(i) { var t = i / (N - 1); return RB - (RB - RT) * Math.pow(t, 0.92); }
+  // one six-armed snowflake as stroked lines (spine + two pairs of side branches + tip), projected onto the squashed plane
+  function flakePath(cx, cy, R, rot) {
+    var s = '';
+    function P(u, v) { return f2(cx + u) + ' ' + f2(cy + v * KY); }
+    for (var a = 0; a < 6; a++) {
+      var al = rot + a * Math.PI / 3, ca = Math.cos(al), sa = Math.sin(al);
+      var pt = function (d, side, ang, len) { var bx = d * ca, by = d * sa, b2 = al + side * ang; return [bx, by, bx + len * Math.cos(b2), by + len * Math.sin(b2)]; };
+      s += 'M' + P(0, 0) + 'L' + P(R * ca, R * sa);
+      [[0.42, 0.34], [0.7, 0.22]].forEach(function (q) {
+        [-1, 1].forEach(function (sd) { var b = pt(R * q[0], sd, Math.PI / 3.2, R * q[1]); s += 'M' + P(b[0], b[1]) + 'L' + P(b[2], b[3]); });
+      });
+    }
+    return s;
+  }
+  var LIGHT_W = ['#FFE3A0'], LIGHT_M = ['#FF4D4D', '#FFD23F', '#4CD964', '#3F8CFF', '#B865FF'];
+  // whole picture → { ops, w, h }; d={tree,light}; bg 'night' (lights on, dark room) | 'day'
+  function scene(d, bg) {
+    var ops = [], night = bg === 'night', C = KC_HEX[d.tree] || '#7FC97F';
+    var dark = lum(C) < 0.3;   // a black / dark tree must still read in the dark room
+    var top = night ? shade(C, dark ? 0.14 : -0.42) : C, wall = shade(C, night ? (dark ? -0.2 : -0.66) : -0.36), rim = shade(C, night ? (dark ? 0.35 : -0.2) : 0.22);
+    var cols = d.light === 'm' ? LIGHT_M : LIGHT_W;
+    // background + floor
+    ops.push({ k: 'p', d: 'M0 0H300V400H0Z', fill: night ? '#141824' : '#EFE6DA' });
+    if (night) ops.push({ k: 'p', d: ell(CX, 210, 120, 150), fill: d.light === 'm' ? '#6A4FA0' : '#9A7A3C', op: 0.28, blur: 30 });
+    ops.push({ k: 'p', d: 'M0 330H300V400H0Z', fill: night ? '#0F121B' : '#E4D8C8' });
+    ops.push({ k: 'p', d: ell(CX, 350, 80, 13), fill: '#000', op: night ? 0.5 : 0.22, blur: 6 });
+    // star-shaped base (flat, with a side wall)
+    var bs = star(CX, 340, 64, 30, KY * 1.05, -Math.PI / 2 + 0.3);
+    ops.push({ k: 'p', d: bs, fill: wall, dy: 6 });
+    ops.push({ k: 'p', d: bs, fill: shade(C, night ? -0.55 : -0.24), dy: 3 });
+    ops.push({ k: 'p', d: bs, fill: top, stroke: rim, sw: 1, sop: 0.6 });
+    // centre post up to the first layer
+    ops.push({ k: 'p', d: 'M' + (CX - 4) + ' 340V' + YB, fill: 'none', stroke: wall, sw: 9 });
+    // lights on a helix wound round the tree (wire + small bulbs), handed out to the gap above each layer
+    var NL = 84, TURNS = 6.5, gaps = [];
+    for (var g = 0; g < N; g++) gaps.push([]);
+    var prev = null;
+    for (var j = 0; j < NL; j++) {
+      var t = 0.015 + j * (0.985 - 0.015) / (NL - 1), li = t * (N - 1), gi = Math.min(N - 1, Math.floor(li));
+      var R = layerR(li) * 0.93 + 3, th = t * TURNS * 2 * Math.PI + 0.6, y = YB - t * (YB - YT) - 5;
+      var p = { x: CX + R * Math.cos(th), y: y + R * Math.sin(th) * KY, back: Math.sin(th) < -0.15, c: cols[j % cols.length] };
+      gaps[gi].push({ prev: prev, p: p }); prev = p;
+    }
+    function drawGap(list) {
+      list.forEach(function (o) { if (o.prev) ops.push({ k: 'p', d: 'M' + f2(o.prev.x) + ' ' + f2(o.prev.y) + 'L' + f2(o.p.x) + ' ' + f2(o.p.y), fill: 'none', stroke: night ? '#5A4A30' : '#A88A58', sw: 0.9, op: 0.8 }); });
+      list.forEach(function (o) {
+        var p = o.p, k = p.back ? 0.65 : 1;
+        if (night) {
+          ops.push({ k: 'p', d: circ(p.x, p.y, 9), fill: p.c, op: 0.55 * k, blur: 5 });
+          ops.push({ k: 'p', d: circ(p.x, p.y, 3.6), fill: p.c, op: 0.95 * k, blur: 1.2 });
+          ops.push({ k: 'p', d: circ(p.x, p.y, 1.6), fill: '#FFFFFF', op: 0.95 * k });
+        } else {
+          ops.push({ k: 'p', d: circ(p.x, p.y + 0.6, 2.6), fill: '#000', op: 0.25 * k });
+          ops.push({ k: 'p', d: circ(p.x, p.y, 2.4), fill: p.c, stroke: shade(p.c, -0.35), sw: 0.6, op: k });
+          ops.push({ k: 'p', d: circ(p.x - 0.7, p.y - 0.7, 0.8), fill: '#FFFFFF', op: 0.8 * k });
+        }
+      });
+    }
+    // layers bottom → top: side wall, top face, then the post and the lights in the gap above it
+    for (var i = 0; i < N; i++) {
+      var yi = layerY(i), Ri = layerR(i), rot = (i % 2 ? Math.PI / 6 : 0) + i * 0.07, sw = Math.max(2.4, Ri * 0.085), dep = Math.max(1.6, Ri * 0.032);
+      var fp = flakePath(CX, yi, Ri, rot);
+      ops.push({ k: 'p', d: fp, fill: 'none', stroke: '#000', sw: sw, op: night ? 0.35 : 0.16, blur: 1.5, dy: dep * 2.2 });
+      ops.push({ k: 'p', d: fp, fill: 'none', stroke: wall, sw: sw, dy: dep });
+      ops.push({ k: 'p', d: fp, fill: 'none', stroke: top, sw: sw });
+      ops.push({ k: 'p', d: fp, fill: 'none', stroke: rim, sw: sw * 0.28, op: 0.55, dy: -sw * 0.18 });
+      ops.push({ k: 'p', d: ell(CX, yi, Ri * 0.13 + 3, (Ri * 0.13 + 3) * KY), fill: top, stroke: wall, sw: 1 });
+      if (i < N - 1) ops.push({ k: 'p', d: 'M' + CX + ' ' + f2(yi) + 'V' + f2(layerY(i + 1)), fill: 'none', stroke: wall, sw: 5 });
+      if (night) ops.push({ k: 'p', d: ell(CX, yi - 2, Ri * 0.8, Ri * 0.8 * KY), fill: cols[i % cols.length], op: 0.1, blur: 6 });   // light spill on the layer
+      drawGap(gaps[i]);
+    }
+    // star on top (upright, facing us)
+    var sy = YT - 26, ss = star(CX, sy, 17, 7.5);
+    ops.push({ k: 'p', d: 'M' + CX + ' ' + YT + 'V' + (sy + 8), fill: 'none', stroke: wall, sw: 4 });
+    if (night) ops.push({ k: 'p', d: circ(CX, sy, 24), fill: cols[0], op: 0.22, blur: 9 });
+    ops.push({ k: 'p', d: ss, fill: wall, dx: 1.5, dy: 3 });
+    ops.push({ k: 'p', d: ss, fill: night ? shade(C, -0.25) : C, stroke: rim, sw: 1, sop: 0.8 });
+    ops.push({ k: 'p', d: poly([[CX, sy - 17], [CX + 4, sy - 4], [CX, sy]]), fill: '#fff', op: 0.18 });
+    return { ops: ops, w: 300, h: 400 };
+  }
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  function toSVG(sc, w, h, label) {
+    var ops = sc.ops, blurs = {}, defs = '';
+    ops.forEach(function (o) { if (o.blur) blurs[o.blur] = 1; });
+    Object.keys(blurs).forEach(function (b) { defs += '<filter id="stb' + String(b).replace('.', '_') + '" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="' + b + '"/></filter>'; });
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + sc.w + ' ' + sc.h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(label || 'ตัวอย่างต้นคริสต์มาสเกล็ดหิมะ') + '"><defs>' + defs + '</defs>';
+    ops.forEach(function (o) {
+      var op = o.op != null ? ' opacity="' + o.op + '"' : '', bl = o.blur ? ' filter="url(#stb' + String(o.blur).replace('.', '_') + ')"' : '';
+      s += '<path d="' + o.d + '" fill="' + o.fill + '"' + (o.stroke ? ' stroke="' + o.stroke + '" stroke-width="' + o.sw + '" stroke-linecap="round" stroke-linejoin="round"' + (o.sop != null ? ' stroke-opacity="' + o.sop + '"' : '') : '') + ((o.dx || o.dy) ? ' transform="translate(' + (o.dx || 0) + ' ' + (o.dy || 0) + ')"' : '') + op + bl + '/>';
+    });
+    return s + '</svg>';
+  }
+  function toCanvas(sc, W) {
+    var ops = sc.ops, H = Math.round(W * sc.h / sc.w), c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d'), k = W / sc.w;
+    ops.forEach(function (o) {
+      x.save(); x.setTransform(k, 0, 0, k, 0, 0);
+      x.translate(o.dx || 0, o.dy || 0); x.globalAlpha = o.op != null ? o.op : 1;
+      if (o.blur && 'filter' in x) x.filter = 'blur(' + (o.blur * k) + 'px)';
+      var p = new Path2D(o.d);
+      if (o.fill !== 'none') { x.fillStyle = o.fill; x.fill(p); }
+      if (o.stroke) { x.globalAlpha = (o.op != null ? o.op : 1) * (o.sop != null ? o.sop : 1); x.strokeStyle = o.stroke; x.lineWidth = o.sw; x.lineCap = 'round'; x.lineJoin = 'round'; x.stroke(p); }
+      x.restore();
+    });
+    return c;
+  }
+
+  // ---------- state ----------
+  var DEF = { tree: 'เขียว', light: 'w' };   // like cat/snowtree-3.jpg (green tree, warm white lights)
+  var d = Object.assign({}, DEF), qty = 1, bg = 'night';
+  try { if (localStorage.getItem('fxStBg') === 'day') bg = 'day'; } catch (e) {}
+  try { var p0 = stParse(new URLSearchParams(location.search).get('st')) || stParse(localStorage.getItem('fxStDraft') || ''); if (p0) d = p0; } catch (e) {}
+  var SALE = (function () { try { return new URLSearchParams(location.search).get('sale') || ''; } catch (e) { return ''; } })();
+  var ORDER_URL = (/fixtory-studio\.pages\.dev$|^localhost$/.test(location.hostname) ? 'shop-order.html' : 'https://fixtory-studio.pages.dev/shop-order.html') + '?p=snowtree';
+
+  function lightSvg(l) {
+    var cs = l === 'm' ? LIGHT_M : LIGHT_W, s = '<svg viewBox="0 0 64 28" width="64" height="28" aria-hidden="true"><path d="M3 18Q17 6 32 16T61 12" fill="none" stroke="#A88A58" stroke-width="1"/>';
+    [[8, 14.5], [19, 10.5], [31, 15.6], [43, 15.5], [55, 11.6]].forEach(function (p, i) { var c = cs[i % cs.length]; s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="' + c + '" opacity=".35"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.8" fill="' + c + '" stroke="' + shade(c, -0.35) + '" stroke-width=".6"/>'; });
+    return s + '</svg>';
+  }
+
+  function render() {
+    var label = 'ตัวอย่าง' + stLabel(d) + (bg === 'night' ? ' เปิดไฟในที่มืด' : ' กลางวัน');
+    $('pv').innerHTML = toSVG(scene(d, bg), 300, 400, label);
+    $('bgSw').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === bg)); });
+    $('pvcap').innerHTML = '<b>ต้นสี' + d.tree + '</b> · ไฟ' + ST_LIGHTS[d.light] + ' · สูงประมาณ 21 ซม.';
+    // colours (alphabet palette, same as keycap.html)
+    $('treeName').textContent = d.tree;
+    var box = $('treeDots'); box.textContent = '';
+    ST_COLORS.forEach(function (c) { box.append(el('button', { type: 'button', class: 'dot', style: 'background-color:' + KC_HEX[c], title: c, 'aria-label': 'ต้นสี' + c, 'aria-pressed': String(d.tree === c), onclick: function () { d.tree = c; render(); } })); });
+    var lb = $('lights'); lb.textContent = '';
+    ['w', 'm'].forEach(function (l) { lb.append(el('button', { type: 'button', class: 'opt', 'aria-pressed': String(d.light === l), onclick: function () { d.light = l; render(); }, html: lightSvg(l) + '<b>ไฟ' + ST_LIGHTS[l] + '</b><span>' + (l === 'w' ? 'เหลืองนวล อบอุ่น' : 'แดง เหลือง เขียว น้ำเงิน ม่วง') + '</span>' })); });
+    // price
+    var tot = stPrice([{ qty: qty }]);
+    $('perPiece').textContent = 'ชุดละ ' + fmt(ST_UNIT);
+    $('total').textContent = fmt(tot);
+    $('qty').textContent = qty; $('minus').disabled = qty <= 1; $('plus').disabled = qty >= ST_MAXQTY;
+    var L = $('lines'); L.textContent = '';
+    L.append(el('div', {}, el('span', {}, 'ต้นสี' + d.tree + ' ไฟ' + ST_LIGHTS[d.light] + ' · ' + qty + ' ชุด × ' + fmt(ST_UNIT)), el('span', {}, fmt(tot))));
+    L.append(el('div', { class: 'tot' }, el('span', {}, 'รวม (ยังไม่รวมค่าส่ง)'), el('span', {}, fmt(tot))));
+    var code = stEncode(d); $('code').textContent = code;
+    var ob = $('orderBtn');
+    ob.href = ORDER_URL + '&st=' + encodeURIComponent(code) + '&qty=' + qty + (SALE ? '&sale=' + encodeURIComponent(SALE) : ''); ob.textContent = 'สั่งซื้อแบบนี้ · ' + fmt(tot);
+    $('chatBtn').href = ST_CHAT;
+    $('chatBtn').textContent = qty >= ST_MAXQTY ? 'ต้องการ 10 ชุดขึ้นไป? ทักแชตขอราคา' : 'สั่ง 10 ชุดขึ้นไป · ทักแชตขอราคา';
+    try { localStorage.setItem('fxStDraft', code); } catch (e) {}
+  }
+
+  $('minus').onclick = function () { qty = Math.max(1, qty - 1); render(); };
+  $('plus').onclick = function () { qty = Math.min(ST_MAXQTY, qty + 1); render(); };
+  $('bgSw').addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (!b) return; bg = b.dataset.v; try { localStorage.setItem('fxStBg', bg); } catch (x) {} render(); });
+  $('reset').onclick = function () { d = Object.assign({}, DEF); render(); };
+  $('dice').onclick = function () {   // a different tree colour each time + random lights
+    var n = 0, c; do { c = ST_COLORS[Math.floor(Math.random() * ST_COLORS.length)]; n++; } while (c === d.tree && n < 50);
+    d.tree = c; d.light = Math.random() < 0.5 ? 'w' : 'm'; render();
+  };
+  function picture(size) { return toCanvas(scene(d, bg), size); }   // saved picture follows the chosen background
+  $('save').onclick = function () {
+    var c = picture(900), a = document.createElement('a');
+    a.download = 'fixtory-snowtree-' + stEncode(d).replace(/\./g, '-') + '.png'; a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+  };
+  // picture for the order page's cart (same site: shared localStorage), like namepop.html / keycap.html / xmasorn.html
+  $('orderBtn').addEventListener('click', function () {
+    try {
+      var c = stEncode(d), K = 'fxStImgs', list = JSON.parse(localStorage.getItem(K) || '[]').filter(function (x) { return x !== c; });
+      list.unshift(c); while (list.length > 30) localStorage.removeItem('fxStImg:' + list.pop());
+      localStorage.setItem('fxStImg:' + c, toCanvas(scene(d, 'night'), 300).toDataURL('image/jpeg', 0.85)); localStorage.setItem(K, JSON.stringify(list));
+    } catch (e) {}
+  }, true);
+
+  render();
+})();
+</script>
+</body>
+</html>
