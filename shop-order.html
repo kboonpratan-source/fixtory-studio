@@ -153,6 +153,8 @@ textarea{min-height:76px;resize:vertical}
 .dm-spec{display:grid;gap:6px;font-size:14px;margin-bottom:12px}
 .dm-spec div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:5px}
 .dm-spec span{color:var(--muted)}
+.dm-credit{font-size:13px;color:var(--muted);margin:0 0 8px}.dm-credit a,.hint.credit a{color:var(--accent-text)}
+.pcred{display:block;font-size:11.5px;color:var(--muted);line-height:1.35}
 .dm-care{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
 .dm-link{font-size:14px;color:var(--accent-text);font-weight:600}
 @media (max-width:620px){.dm{padding:0}.dm-card{border-radius:0;height:100%}.dm-b{grid-template-columns:1fr}}
@@ -359,6 +361,12 @@ const PRODUCTS={
       points:['ชุดคู่ (ต้นใส่ชื่อ + หน้าต่าง) ฿199 — แนะนำ คุ้มกว่าซื้อแยก (แยก ฿228)','ต้นเขียวใส่ชื่ออย่างเดียว ฿129 · หน้าต่างแดงอย่างเดียว ฿99','ชื่อบนต้นเป็นภาษาอังกฤษไม่เกิน 9 ตัวอักษร · เลือกสีต้น ชื่อ/ดาว กรอบ และลายได้เอง','ออกแบบบนหน้าเว็บแล้วกด "สั่งซื้อแบบนี้" ลงตะกร้าได้เลย · สั่งผ่านเว็บไม่เกิน 9 ชิ้น 10 ชิ้นขึ้นไป ทักแชตขอราคา'],
       spec:[['ชิ้นงาน','2 ชิ้นซ้อนกัน ร้อยโซ่ไข่ปลาเส้นเดียว'],['สี','ต้น / ชื่อ+ดาว / กรอบ / ลาย เลือกได้ 16 สี'],['ช่วงขาย','เฉพาะช่วงเทศกาล']],
       gallery:['cat/xmasorn-2.jpg','cat/xmasorn-3.jpg']}}
+  ,snowtree:{name:'ต้นคริสต์มาสเกล็ดหิมะ',sub:'ชุด DIY มีไฟ LED',img:'cat/snowtree-1.jpg'+IMG_V,big:'cat/snowtree-1.jpg'+IMG_V,from:499,perPiece:true,unit:'ชุด',tag:'เฉพาะช่วงเทศกาล',noCare:true/* เปิดขาย 29 พ.ย. 2569 (AU อนุมัติ ราคาเดียว ฿499 ทุกช่องทาง) · แบบ JR 3D (Printables 1061526) CC BY 4.0 ต้องใส่เครดิตทุกที่ */,
+    credit:{text:'ออกแบบโดย JR 3D (Printables) · CC BY 4.0',by:'JR 3D (Printables)',lic:'CC BY 4.0',url:'https://www.printables.com/model/1061526-snowflake-christmas-tree-v3-schneeflocken-weihnach'},
+    info:{summary:'ชุดของขวัญ DIY — ต่อเกล็ดหิมะ 15 ชั้นหมุนเป็นเกลียว ฐานรูปดาว มีดาวประดับยอด เปิดไฟแล้วสว่างสวย',
+      points:['ในกล่องมี: ชิ้นส่วนพิมพ์ 3 มิติครบชุด · ไฟ LED พร้อมกล่องถ่าน + ถ่าน (เปิดใช้ได้ทันที) · การ์ดวิธีประกอบ · การ์ด To/From สำหรับเขียนให้คนพิเศษ · แพ็กกล่องพร้อมให้เป็นของขวัญ','หมดเทศกาลถอดเก็บได้ แบนราบ ไม่เปลืองที่ ใช้ใหม่ได้ทุกปี','ประกอบเองสนุก ทำด้วยกันทั้งครอบครัวได้','ราคาเดียว ฿499 ต่อชุด · สีต้น แดง / เขียว / ขาว · สั่งผ่านเว็บได้ 1–9 ชุด 10 ชุดขึ้นไป ทักแชต'],
+      spec:[['สีต้น','แดง / เขียว / ขาว'],['ไฟ','LED + กล่องถ่าน + ถ่าน'],['ช่วงขาย','เฉพาะช่วงเทศกาล']],
+      gallery:['cat/snowtree-2.jpg','cat/snowtree-3.jpg','cat/snowtree-4.jpg','cat/snowtree-5.jpg','cat/snowtree-6.jpg']}}
   ,santastand:{name:'ที่วางมือถือ Santa Edition',sub:'ธีมคริสต์มาส',img:'santa-stand.svg'+IMG_V,from:199,perPiece:true,tag:'ฟรี! ใส่ชื่อได้',hidden:true/* ยังไม่เปิดขาย (รอ license + รูปจริง) — เปิดขายเมื่อไรให้ลบ hidden ออก */,
     info:{summary:'ที่วางมือถือธีมซานต้า สลักชื่อได้ฟรี (ไม่ใส่ก็ได้) ราคาเท่ากัน',points:['฿199 / ชิ้น · 2–3 ชิ้น ฿179 · 4–9 ชิ้น ฿169 · 10 ชิ้นขึ้นไป ฿119 (คิดรวมทั้งออเดอร์)','สลักชื่อฟรี ไม่บังคับ','สั่ง 20 ชิ้นขึ้นไป ทักแชตขอราคา'],spec:[]}}
   ,clips:{name:'คลิปหนีบเอกสาร',sub:'เซ็ต 20 อัน',img:'clips.jpg'+IMG_V,from:99,perPiece:true,unit:'เซ็ต',
@@ -600,6 +608,17 @@ function addXmCode(raw,qty,quiet){
 }
 // ราคาน้องพับชู่ตามจำนวนรวม: 1 = 399, 2 = 699, 3 = 999 (ชุดละ 3 ชิ้นซ้ำได้)
 function phapPrice(n){const t=[0,399,699];return Math.floor(n/3)*999+t[n%3]}
+// ต้นคริสต์มาสเกล็ดหิมะ: ราคาเดียว ฿499 / ชุด ไม่มีส่วนลดจำนวน · เว็บรับ 1–9 ชุด 10 ชุดขึ้นไป ทักแชต (ลิงก์เดียวกับ NAME POP)
+const ST_PRICE=499,ST_MAX=9,ST_CHAT=NP_CHAT;
+const ST_COLORS=[['แดง','#D7262E','cat/snowtree-1.jpg'],['เขียว','#2E7D46','cat/snowtree-4.jpg'],['ขาว','#F5F5F2','cat/snowtree-2.jpg']]; // [สี, hex, รูปตัวอย่างสีนั้น]
+let stQty={};              // สี -> จำนวนชุด (จำไว้ในเครื่อง)
+try{const d=JSON.parse(localStorage.getItem('fxStCart')||'{}')||{};let n=0;ST_COLORS.forEach(([c])=>{const q=Math.max(0,Math.min(ST_MAX-n,d[c]|0));if(q){stQty[c]=q;n+=q}})}catch(e){}
+let stView=1;              // สีที่แสดงในรูปตัวอย่าง (ค่าเริ่มต้น เขียว)
+function stCount(){return Object.values(stQty).reduce((a,b)=>a+b,0)}
+function stSave(){try{if(stCount())localStorage.setItem('fxStCart',JSON.stringify(stQty));else localStorage.removeItem('fxStCart')}catch(e){}}
+function stStep(c,d){const q=stQty[c]||0;if(d>0&&stCount()>=ST_MAX){showErr('ต้นคริสต์มาสเกล็ดหิมะ 10 ชุดขึ้นไป ทักแชตร้านได้เลย');return}hideErr();
+  if(q+d>0)stQty[c]=q+d;else delete stQty[c];stSave();if(current==='snowtree')renderConf();renderCart()}
+function stCredit(){const c=PRODUCTS.snowtree.credit;return el('p',{class:'hint credit'},'ออกแบบโดย ',el('a',{href:c.url,target:'_blank',rel:'noopener'},c.by),' · '+c.lic)}
 
 const $=s=>document.querySelector(s);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(v==null||v===false)continue;if(x==='class')e.className=v;else if(x==='html')e.innerHTML=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e};
@@ -650,7 +669,7 @@ let kc={chars:[],colors:[],col:'pastel',caseColor:'ดำ',strap:0,orient:'verti
 
 function renderTabs(){
   $('#ptabs').replaceChildren(...Object.entries(PRODUCTS).filter(([id,p])=>!p.hidden||id===params.get('p')||id===current).map(([id,p])=>el('button',{type:'button',class:'ptab','aria-pressed':String(id===current),onclick:()=>{current=id;renderTabs();renderConf()}},
-    el('span',{class:'pimg',role:'button',tabindex:'0','aria-label':'ดูรูปและรายละเอียด '+p.name,onclick:e=>{e.stopPropagation();openDetail(id)},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openDetail(id)}}},el('img',{src:p.img,alt:''}),el('i',{'aria-hidden':'true',html:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5M10.5 7.5v6M7.5 10.5h6"/></svg>'})),el('div',{},el('b',{},p.name),el('span',{},p.sub+(p.perPiece?' · '+(p.fromLabel?'เริ่ม ':'')+fmt(p.from)+' / '+(p.unit||'ชิ้น'):' · เริ่ม '+fmt(p.from))+(p.tag?' · '+p.tag:'')),el('small',{class:'ptip'},'แตะรูปเพื่อดูรายละเอียด')))));
+    el('span',{class:'pimg',role:'button',tabindex:'0','aria-label':'ดูรูปและรายละเอียด '+p.name,onclick:e=>{e.stopPropagation();openDetail(id)},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openDetail(id)}}},el('img',{src:p.img,alt:''}),el('i',{'aria-hidden':'true',html:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5M10.5 7.5v6M7.5 10.5h6"/></svg>'})),el('div',{},el('b',{},p.name),el('span',{},p.sub+(p.perPiece?' · '+(p.fromLabel?'เริ่ม ':'')+fmt(p.from)+' / '+(p.unit||'ชิ้น'):' · เริ่ม '+fmt(p.from))+(p.tag?' · '+p.tag:'')),p.credit?el('small',{class:'pcred'},p.credit.text):null,el('small',{class:'ptip'},'แตะรูปเพื่อดูรายละเอียด')))));
 }
 function openDetail(id){
   const p=PRODUCTS[id],i=p.info||{};
@@ -658,6 +677,7 @@ function openDetail(id){
   $('#dmBody').replaceChildren(
     el('div',{},el('img',{src:p.big||p.img,alt:p.name})),
     el('div',{},
+      p.credit?el('p',{class:'dm-credit'},'ออกแบบโดย ',el('a',{href:p.credit.url,target:'_blank',rel:'noopener'},p.credit.by),' · '+p.credit.lic):null,
       i.summary?el('p',{},i.summary):null,
       i.points&&i.points.length?el('ul',{},i.points.map(x=>el('li',{},x))):null,
       i.spec?el('div',{class:'dm-spec'},i.spec.map(([k,v])=>el('div',{},el('span',{},k),el('b',{},v)))):null,
@@ -788,6 +808,19 @@ function renderConf(){
           el('button',{type:'button',class:'btn ghost full',style:'margin-top:8px',onclick:add},'+ เพิ่มลงตะกร้า'),
           el('div',{class:'note'},el('b',{},'แนะนำ ชุดคู่ (ต้นใส่ชื่อ + หน้าต่าง) ฿199'),' คุ้มกว่าซื้อแยก (แยก ฿228) · ต้นใส่ชื่ออย่างเดียว ฿129 · หน้าต่างอย่างเดียว ฿99 · ชื่อภาษาอังกฤษไม่เกิน '+XM_MAXLEN+' ตัว · สั่งผ่านเว็บได้ไม่เกิน '+XM_MAXQTY+' ชิ้น · เฉพาะช่วงเทศกาล'+(n?' · ตอนนี้ '+n+' ชิ้น รวม '+fmt(xmTotal()):'')),
           el('a',{class:'btn ghost full',style:'text-decoration:none;margin-top:8px',href:XM_CHAT,target:'_blank',rel:'noopener'},'สั่ง 10 ชิ้นขึ้นไป · ทักแชตขอราคา'))));
+  }else if(current==='snowtree'){
+    // ต้นคริสต์มาสเกล็ดหิมะ: เลือกสีต้น + จำนวน (แบบน้องพับชู่) · ราคาเดียว ฿499 / ชุด
+    const cv=ST_COLORS[stView],n=stCount();
+    box.append(el('span',{class:'lbl'},'เลือกสีต้นและจำนวน',el('small',{},'฿499 / ชุด ราคาเดียว')),
+      el('div',{class:'pv-wrap'},
+        el('figure',{class:'pv'},el('img',{src:cv[2]+IMG_V,alt:'ต้นคริสต์มาสเกล็ดหิมะ สี'+cv[0],style:'cursor:zoom-in',onclick:()=>openDetail('snowtree')}),el('figcaption',{},el('i',{style:'background:'+cv[1]}),'สี'+cv[0])),
+        el('div',{},
+          el('div',{class:'colorrow'},ST_COLORS.map(([c,h],ci)=>{const q=stQty[c]||0;return el('div',{class:'crow'+(ci===stView?' on':'')},el('button',{type:'button',class:'cpick','aria-pressed':String(ci===stView),'aria-label':'ดูตัวอย่างสี'+c,onclick:()=>{stView=ci;renderConf()}},el('i',{style:'background:'+h}),el('span',{},c)),
+            el('div',{class:'step'},el('button',{type:'button','aria-label':'ลด สี'+c,onclick:()=>{if(q>0)stStep(c,-1)}},'−'),el('b',{},String(q)),
+              el('button',{type:'button','aria-label':'เพิ่ม สี'+c,onclick:()=>{stView=ci;stStep(c,1)}},'+')))})),
+          el('div',{class:'note'},'ชุด DIY ต่อเกล็ดหิมะ 15 ชั้น มีไฟ LED พร้อมกล่องถ่าน + ถ่าน การ์ดวิธีประกอบ การ์ด To/From แพ็กกล่องพร้อมให้เป็นของขวัญ · สั่งผ่านเว็บได้ไม่เกิน '+ST_MAX+' ชุด · เฉพาะช่วงเทศกาล'+(n?' · ตอนนี้ '+n+' ชุด รวม '+fmt(n*ST_PRICE):'')),
+          stCredit(),
+          el('a',{class:'btn ghost full',style:'text-decoration:none;margin-top:8px',href:ST_CHAT,target:'_blank',rel:'noopener'},'สั่ง 10 ชุดขึ้นไป · ทักแชต'))));
   }else if(current==='keycap'){
     renderKC(box);
   }else{
@@ -949,6 +982,9 @@ function lines(){ // แต่ละชิ้น = 1 แถวใน Sheet (ต�
     const it={productName:"พวงกุญแจ X'mas",detail:xmLabel(t)+' · รหัส '+t.code,price:u+' บาท',priceValue:u};
     const im=xmImg(t.code);
     Object.defineProperty(it,'_pic',{value:im?{src:im,h:150}:{svg:xmSVG(t,300),h:110},enumerable:false});out.push(it)}});
+  ST_COLORS.forEach(([c,,src])=>{for(let i=0;i<(stQty[c]||0);i++){
+    const it={productName:'ต้นคริสต์มาสเกล็ดหิมะ',detail:'ต้นคริสต์มาสเกล็ดหิมะ สี'+c,price:ST_PRICE+' บาท',priceValue:ST_PRICE};
+    Object.defineProperty(it,'_pic',{value:{src:src+IMG_V,h:150},enumerable:false});out.push(it)}});
   kcCart.forEach(k=>{const v=kcPrice(k.chars.length);
     // ช่อง orientation/caseColor/strapLabel/collection/letterN/letterColorN ใช้ชื่อเดียวกับฟอร์ม keycap เดิม
     // เพื่อให้ Apps Script ลงคอลัมน์เดิม หักสต๊อก keycap/สายคล้อง และหน้า sale อ่านได้เหมือนเดิม
@@ -965,7 +1001,7 @@ function shipFee(){return $('#selfDeliver').checked||!lines().length?0:SHIP_FEE_
 function renderCart(){
   const c=$('#cart');c.replaceChildren();
   const phapN=Object.values(phapQty).reduce((a,b)=>a+b,0);
-  if(!phapN&&!sipCart.length&&!kcCart.length&&!clipCart.length&&!letterCart.length&&!sfCart.length&&!santaCart.length&&!npCart.length&&!xmCart.length){c.append(el('p',{class:'empty'},'ยังไม่มีสินค้าในตะกร้า'))}
+  if(!phapN&&!sipCart.length&&!kcCart.length&&!clipCart.length&&!letterCart.length&&!sfCart.length&&!santaCart.length&&!npCart.length&&!xmCart.length&&!stCount()){c.append(el('p',{class:'empty'},'ยังไม่มีสินค้าในตะกร้า'))}
   if(phapN)c.append(el('div',{class:'cart-item'},el('div',{},el('b',{},'น้องพับชู่ × '+phapN),el('div',{class:'hint',style:'margin:0'},Object.entries(phapQty).map(([k,v])=>k+' '+v).join(', '))),
     el('div',{style:'white-space:nowrap'},fmt(phapPrice(phapN)),el('button',{type:'button',class:'x',onclick:()=>{phapQty={};renderConf();renderCart()}},'ลบ'))));
   sipCart.forEach((s,i)=>{const p=PRODUCTS.sipbuddy;c.append(el('div',{class:'cart-item'},el('div',{},el('b',{},'Sip Buddy · '+String(s.design+1).padStart(2,'0')+' '+p.designs[s.design]),el('div',{class:'hint',style:'margin:0'},p.options[s.opt][0]+(s.name?' · ชื่อ "'+s.name+'"':''))),
@@ -993,6 +1029,10 @@ function renderCart(){
     xmCart.forEach((t,i)=>{const u=xmUnit(t.t),P=XM_PARTS[t.t];c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},xmTile(t,64),el('div',{style:'min-width:0'},el('b',{},"พวงกุญแจ X'mas · "+XM_TYPES[t.t]+(P.indexOf('n')>=0?' · '+t.text:'')),el('div',{class:'hint',style:'margin:0'},(P.indexOf('t')>=0?'ต้น'+t.tree+' ชื่อ/ดาว'+t.name:'')+(P.indexOf('t')>=0&&P.indexOf('f')>=0?' · ':'')+(P.indexOf('f')>=0?'หน้าต่าง: กรอบ'+t.frame+' ลาย'+t.pat+' ต้นเล็ก'+t.mini:'')+' · '+t.qty+' ชิ้น × '+fmt(u)),
       el('div',{class:'step'},el('button',{type:'button','aria-label':'ลดจำนวน',onclick:()=>step(t,-1)},'−'),el('b',{},String(t.qty)),el('button',{type:'button','aria-label':'เพิ่มจำนวน',onclick:()=>step(t,1)},'+')))),
       el('div',{style:'white-space:nowrap'},fmt(u*t.qty),el('button',{type:'button',class:'x',onclick:()=>{xmCart.splice(i,1);xmSave();if(current==='xmasorn')renderConf();renderCart()}},'ลบ'))))})}
+  ST_COLORS.forEach(([cl,h,src])=>{const q=stQty[cl]||0;if(!q)return;
+    c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},el('img',{class:'limg',src:src+IMG_V,alt:'ต้นคริสต์มาสเกล็ดหิมะ สี'+cl,style:'width:64px;height:64px;object-fit:cover'}),el('div',{style:'min-width:0'},el('b',{},'ต้นคริสต์มาสเกล็ดหิมะ · สี'+cl),el('div',{class:'hint',style:'margin:0'},'ชุด DIY มีไฟ LED · '+q+' ชุด × '+fmt(ST_PRICE)),
+      el('div',{class:'step'},el('button',{type:'button','aria-label':'ลดจำนวน',onclick:()=>stStep(cl,-1)},'−'),el('b',{},String(q)),el('button',{type:'button','aria-label':'เพิ่มจำนวน',onclick:()=>stStep(cl,1)},'+')))),
+      el('div',{style:'white-space:nowrap'},fmt(ST_PRICE*q),el('button',{type:'button',class:'x',onclick:()=>{delete stQty[cl];stSave();if(current==='snowtree')renderConf();renderCart()}},'ลบ'))))});
   kcCart.forEach((k,i)=>{const th=kcSvgEl(k,'horizontal',260,56);th.classList.add('thumb');
     c.append(el('div',{class:'cart-item'},el('div',{style:'min-width:0'},el('b',{},'Alphabet Clicker · '+k.chars.map(x=>KC_FACE[x]?'☺':x==='❤'?'♥':x).join('')),
       el('div',{class:'hint',style:'margin:0'},KC_COLS[k.col].name+' · เคส'+k.caseColor+' · สาย '+KC_STRAPS[k.strap].label+' · '+(k.orient==='vertical'?'แนวตั้ง':'แนวนอน')),th),
@@ -1118,7 +1158,7 @@ $('#submitBtn').addEventListener('click',async()=>{
 let lastOrder=null;
 function finish(order,no){
   order.no=no;lastOrder=order;
-  try{localStorage.removeItem('fxLetterCart');localStorage.removeItem('fxSwitchCart');localStorage.removeItem('fxKcCart');localStorage.removeItem('fxNpCart');localStorage.removeItem('fxXmCart')}catch(e){}
+  try{localStorage.removeItem('fxLetterCart');localStorage.removeItem('fxSwitchCart');localStorage.removeItem('fxKcCart');localStorage.removeItem('fxNpCart');localStorage.removeItem('fxXmCart');localStorage.removeItem('fxStCart')}catch(e){}
   try{localStorage.setItem('fxCustomer',JSON.stringify({cName:order.name,cPhone:order.phone,cAddr:order.self?'':$('#cAddr').value.trim(),cProv:order.prov,cZip:order.zip,cAmp:$('#cAmp').value,cTam:$('#cTam').value,cSubText:$('#cSubText').value.trim()}))}catch(e){}
   $('#dNo').textContent=no||'รอร้านยืนยัน';$('#dChk').hidden=!!no;slipReset();$('#slipBox').hidden=!no;$('#payNote').textContent=no?'โอนแล้ว แนบสลิปด้านบนได้เลย หรือส่งสลิปพร้อมเลขที่ออเดอร์ทาง TikTok / Facebook: fixtory.studio หรือโทร 081-336-8232 ร้านจะเริ่มผลิตหลังได้รับยอดโอน':'โอนแล้ว ส่งสลิปพร้อมรูปสรุปออเดอร์ให้ร้านทาง TikTok / Facebook: fixtory.studio หรือโทร 081-336-8232 ร้านจะเริ่มผลิตหลังได้รับยอดโอน';$('#dAmt').textContent=fmt(order.gt);
   $('#formView').hidden=true;$('#bar').hidden=true;$('#doneView').hidden=false;scrollTo({top:0});
@@ -1248,7 +1288,7 @@ $('#slipBtn').addEventListener('click',async()=>{if(!slipData||!lastOrder||!last
   catch(e){btn.textContent='ส่งแล้ว';slipMsg('ส่งสลิปแล้ว แต่ระบบยืนยันกลับไม่ได้ ถ้าร้านไม่ได้รับจะทักกลับไปค่ะ','ok');return}
   if(data&&data.result==='success'){btn.textContent='ส่งสลิปแล้ว ✓';slipMsg('ร้านได้รับสลิปแล้ว จะตรวจยอดและเริ่มผลิตให้ค่ะ ถ้าโอนเพิ่มเลือกรูปใหม่แล้วส่งได้อีก','ok');slipData=null;$('#slipFile').value='';return}
   btn.disabled=false;btn.textContent='ลองส่งอีกครั้ง';slipMsg('ส่งสลิปไม่สำเร็จ: '+((data&&data.message)||'ลองใหม่อีกครั้ง')+' หรือส่งทาง TikTok / Facebook แทนได้','bad')});
-$('#againBtn').addEventListener('click',()=>{phapQty={};sipCart=[];kcCart=[];kcSave();santaCart=[];clipCart=[];letterCart=[];letterSave();sfCart=[];sfSave();npCart=[];npSave();xmCart=[];xmSave();sipSel={design:null,opt:0,name:''};$('#doneView').hidden=true;$('#formView').hidden=false;$('#bar').hidden=false;renderConf();renderCart();scrollTo({top:0})});
+$('#againBtn').addEventListener('click',()=>{phapQty={};sipCart=[];kcCart=[];kcSave();santaCart=[];clipCart=[];letterCart=[];letterSave();sfCart=[];sfSave();npCart=[];npSave();xmCart=[];xmSave();stQty={};stSave();sipSel={design:null,opt:0,name:''};$('#doneView').hidden=true;$('#formView').hidden=false;$('#bar').hidden=false;renderConf();renderCart();scrollTo({top:0})});
 
 renderTabs();renderConf();renderCart();
 </script>
