@@ -8,7 +8,7 @@ from PIL import Image
 from common import *
 
 REF, OUT = sys.argv[1], sys.argv[2]
-ref = {i: Image.open(os.path.join(REF, f"snowtree_ref_{i}.jpg")) for i in (1, 2, 3, 5)}
+ref = {i: Image.open(os.path.join(REF, f"snowtree_ref_{i}.jpg")) for i in (1, 2, 3, 7, 8)}
 
 
 def icon(c, kind, cx, cy, r, col):
@@ -59,11 +59,18 @@ def render(H, s):
     w1 = c.tlen(t1, 38, 700) + 44
     c.rrect((x, 232, x + w1, 290), 29, fill=RED + (255,))
     c.text((x + w1 / 2, 261), t1, 38, 700, anchor="mm")
-    c.text((x + w1 + 18, 261), "มีไฟ LED ในตัว", 38, 700, fill=GOLD, anchor="lm")
+    c.text((x + w1 + 18, 261), "พร้อมไฟ LED", 38, 700, fill=GOLD, anchor="lm")
     c.text((44, 302), "DIY Snowflake Christmas Tree with LED Lights", 22, 400, fill=MUTED)
+    # สเปกจริง (AU ยืนยันรอบ 2)
+    cx_ = 42
+    for chip, col in (("ไฟ 2 แบบ: ขาว / หลากสี", GOLD), ("สูง ~21 ซม. · ขันเกลียว ไม่ต้องใช้กาว", (150, 215, 175))):
+        cw_ = c.tlen(chip, 21, 600) + 36
+        c.rrect((cx_, 344, cx_ + cw_, 384), 20, fill=(255, 255, 255, 18), outline=col + (200,), width=1.5)
+        c.text((cx_ + cw_ / 2, 364), chip, 21, 600, fill=col, anchor="mm")
+        cx_ += cw_ + 12
 
     # ฮีโร่
-    y0, y1 = 350, H - 462
+    y0, y1 = 404, H - 462
     hh = y1 - y0
     c.photo(ref[1], (40, y0, 560, y1), r=22, focus=(0.5, 0.52), border=(255, 255, 255, 50))
     # ราคา
@@ -90,11 +97,14 @@ def render(H, s):
         c.ellipse((lx + 10, ty0 + th - 37, lx + 26, ty0 + th - 21), fill=col + (255,), outline=WHITE, width=1.5)
         c.text((lx + 32, ty0 + th - 29), name, 20, 700, anchor="lm")
     py0 = ty0 + th + 14
-    c.photo(ref[5], (rx0, py0, rx1, y1), r=16, focus=(0.5, 0.45), border=(255, 255, 255, 50))
-    cap = "ชิ้นส่วนจริงก่อนประกอบ (สีแดง)"
-    cw = c.tlen(cap, 17, 600) + 28
-    c.rrect((rx0 + 12, py0 + 12, rx0 + 12 + cw, py0 + 46), 17, fill=(20, 20, 22, 215))
-    c.text((rx0 + 12 + cw / 2, py0 + 29), cap, 17, 600, anchor="mm")
+    # ในกล่อง: รูปแพ็กจริง ref_7 (กล่องดำมีฝา + กระดาษรังผึ้ง + ถุงเกล็ดหิมะ) · ref_8 (ถุงอุปกรณ์) ครอปอย่างเดียว
+    hw = (rx1 - rx0 - 12) / 2
+    c.photo(ref[7], (rx0, py0, rx0 + hw, y1), r=16, focus=(0.62, 0.47), border=(255, 255, 255, 50))
+    c.photo(ref[8], (rx1 - hw, py0, rx1, y1), r=16, focus=(0.5, 0.33), border=(255, 255, 255, 50))
+    for (bx_, cap, sz) in ((rx0, "ในกล่อง", 19), (rx1 - hw, "ถุงอุปกรณ์ + ไฟ", 15)):
+        cw = c.tlen(cap, sz, 600) + 26
+        c.rrect((bx_ + 10, py0 + 10, bx_ + 10 + cw, py0 + 16 + sz * 1.5), 16, fill=(20, 20, 22, 215))
+        c.text((bx_ + 10 + cw / 2, py0 + 13 + sz * 0.75), cap, sz, 600 if sz < 19 else 700, anchor="mm")
 
     # จุดขาย 4 ข้อ
     pts = (
