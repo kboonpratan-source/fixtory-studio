@@ -122,6 +122,9 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
 #pv svg { max-width: 460px; }
 .dot:disabled { opacity: .25; cursor: not-allowed; background-image: linear-gradient(135deg, transparent 46%, rgba(44,36,32,.6) 46%, rgba(44,36,32,.6) 54%, transparent 54%); }
 .warn { font-size: 13px; color: var(--accent-text); min-height: 1.2em; }
+.warn:empty { min-height: 0; }
+#txWarn:not(:empty) { font-weight: 600; }
+.lin output.over { color: var(--accent-text); font-weight: 600; }
 .lin { display: flex; align-items: center; gap: 8px; }
 .lin input { flex: 1 1 auto; min-width: 0; font-family: "Prompt", "DM Sans", system-ui, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; padding: 8px 14px; border: 0; box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 14px; background: var(--bg); }
 .lin input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
@@ -163,8 +166,9 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
       </div>
       <div class="step">
         <div class="step-t"><i>2</i>ข้อความสลักด้านหลัง <span class="hint">ฟรี · ไม่บังคับ · ไม่เกิน 20 ตัว</span></div>
-        <div class="lin"><input id="tx" maxlength="20" autocomplete="off" spellcheck="false" placeholder="เช่น ชื่อ หรือชื่อบริษัท" aria-label="ข้อความสลักด้านหลัง"><output id="cn"></output></div>
-        <div class="hint">สลักข้อความเดียวกันที่ด้านหลังคลิปทุกอัน · เว้นว่าง = ไม่สลัก ราคาเท่ากัน</div>
+        <div class="lin"><input id="tx" autocomplete="off" spellcheck="false" placeholder="เช่น ชื่อ หรือชื่อบริษัท" aria-label="ข้อความสลักด้านหลัง"><output id="cn"></output></div>
+        <div class="warn" id="txWarn" role="alert" aria-live="polite"></div>
+        <div class="hint">สลักข้อความเดียวกันที่ด้านหลังคลิปทุกอัน · เว้นว่าง = ไม่สลัก ราคาเท่ากัน · ข้อความยาว ตัวอักษรจะย่อลงอัตโนมัติให้พอดีแถบ · นับสระและวรรณยุกต์เป็น 1 ตัว</div>
       </div>
     </section>
 
@@ -266,6 +270,22 @@ function clLabel(d){return 'คลิปหนีบเอกสาร 1 เซ�
   var FAM = '"Prompt", "DM Sans", sans-serif';
   var mctx = document.createElement('canvas').getContext('2d');
   function fit(s, wt, size, maxW) { mctx.font = wt + ' ' + size + 'px ' + FAM; var w = mctx.measureText(s).width; return w > maxW ? size * maxW / w : size; }
+  // ข้อความสลักด้านหลัง: วัดความกว้างจริงด้วย SVG getComputedTextLength (ฟอนต์เดียวกับพรีวิว) แล้วย่อขนาดให้พอดีแถบ
+  var BK_FS = 22, BK_MINFS = 14, BK_MAXW = 164;   // แถบป้ายกว้าง 184 หน่วย (เว้นขอบ 10/ข้าง) · 22 หน่วย ≈ 4.4 มม. · ขั้นต่ำ 14 หน่วย ≈ 2.8 มม. (เล็กกว่านี้ งานสลักหัวฉีด 0.4 มม. เส้นสระ/วรรณยุกต์ไทยจะเลือนอ่านยาก)
+  var msvg = null;
+  function textW(s, wt, size) {
+    if (!msvg) { msvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); msvg.setAttribute('aria-hidden', 'true'); msvg.setAttribute('width', '1'); msvg.setAttribute('height', '1'); msvg.style.cssText = 'position:absolute;left:-9999px;top:0;overflow:hidden;visibility:hidden'; msvg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'text')); document.body.appendChild(msvg); }
+    var t = msvg.firstChild; t.setAttribute('font-family', FAM); t.setAttribute('font-weight', wt); t.setAttribute('font-size', size); t.textContent = s;
+    var w = 0; try { w = t.getComputedTextLength(); } catch (e) {}
+    if (!(w > 0)) { mctx.font = wt + ' ' + size + 'px ' + FAM; w = mctx.measureText(s).width; }
+    return w;
+  }
+  function backFit(s) {   // → {size, fits}
+    var w = textW(s, '600', BK_FS), size = w > BK_MAXW ? BK_FS * BK_MAXW / w : BK_FS;
+    if (size >= BK_MINFS) { if (textW(s, '600', size) > BK_MAXW + 0.5) size *= BK_MAXW / textW(s, '600', size); }
+    var fits = size >= BK_MINFS - 0.01;
+    return { size: Math.max(BK_MINFS, Math.floor(size * 100) / 100), fits: fits };
+  }
   function edge(hex) { return lum(hex) < 0.35 ? shade(hex, 0.35) : shade(hex, -0.22); }
   // one clip like clipArt() in shop-order.html (local 300×64): rounded plate with a see-through paper-clip slot + label tag · back = mirrored, tag engraved
   var nid = 0;
@@ -285,7 +305,7 @@ function clLabel(d){return 'คลิปหนีบเอกสาร 1 เซ�
       sc.parts.push({ x: cx + 0.4, y: by + 0.9, s: label, fam: FAM, wt: '600', size: +fs.toFixed(2), fill: shade(K, -0.45), op: 0.4 });
       sc.parts.push({ x: cx, y: by, s: label, fam: FAM, wt: '600', size: +fs.toFixed(2), fill: K });
     } else if (d.text) {
-      var fb = fit(d.text, '600', 22, 164), bx = x + 96, yy = y + 32 + fb * 0.36;   // tag sits on the left when the clip is turned over
+      var fb = backFit(d.text).size, bx = x + 96, yy = y + 32 + fb * 0.36;   // tag sits on the left when the clip is turned over
       sc.parts.push({ x: bx, y: yy + 1, s: d.text, fam: FAM, wt: '600', size: +fb.toFixed(2), fill: shade(B, lum(B) < 0.35 ? 0.4 : 0.5) });
       sc.parts.push({ x: bx, y: yy, s: d.text, fam: FAM, wt: '600', size: +fb.toFixed(2), fill: shade(B, lum(B) < 0.35 ? -0.5 : -0.38) });
     } else {
@@ -313,8 +333,9 @@ function clLabel(d){return 'คลิปหนีบเอกสาร 1 เซ�
   var SALE = (function () { try { return new URLSearchParams(location.search).get('sale') || ''; } catch (e) { return ''; } })();
   var ORDER_URL = (/fixtory-studio\.pages\.dev$|^localhost$/.test(location.hostname) ? 'shop-order.html' : 'https://fixtory-studio.pages.dev/shop-order.html') + '?p=clips';
   $('tx').value = d.text;
-  $('tx').addEventListener('input', function (e) { d.text = clClean(e.target.value); render(); });
-  $('tx').addEventListener('change', function (e) { e.target.value = d.text; });
+  var raw = d.text;   // สิ่งที่ลูกค้าพิมพ์ (ไม่ตัดทิ้งเงียบ ๆ) · ถ้ายาวเกิน CL_MAXLEN จะเตือนและปิดปุ่มสั่งซื้อ
+  function rawClean(t) { return String(t || '').replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim(); }
+  $('tx').addEventListener('input', function (e) { raw = rawClean(e.target.value); d.text = clClean(raw); if (raw) view = 'back'; render(); });   // พิมพ์ข้อความ → พลิกให้เห็นด้านหลัง
 
   function pairSvg(p) { var B = KC_HEX[p.body], K = KC_HEX[p.ink]; return '<svg viewBox="0 0 64 26" width="58" height="24" aria-hidden="true"><rect x="1" y="3" width="62" height="21" rx="6" fill="' + shade(B, -0.3) + '"/><rect x="1" y="1" width="62" height="21" rx="6" fill="' + B + '" stroke="' + edge(B) + '"/><path d="M6 7H18a4 4 0 0 1 0 8H6" fill="none" stroke="' + shade(B, -0.35) + '" stroke-width="2"/><rect x="25" y="8.5" width="32" height="6" rx="3" fill="' + K + '"/></svg>'; }
   function dotRow(box, key, label, blockKey) {
@@ -324,16 +345,19 @@ function clLabel(d){return 'คลิปหนีบเอกสาร 1 เซ�
   var thumb = { code: '', url: '' }, tt = 0;
   function render() {
     if (d.ink === d.body) d.ink = d.body === 'ขาว' ? 'ดำ' : 'ขาว';
-    var sc = scene(d, view), code = clEncode(d);
-    $('pv').innerHTML = toSVG(sc, true, 'ตัวอย่างคลิปหนีบเอกสาร ' + (view === 'back' ? 'ด้านหลัง ' + (d.text ? 'สลัก ' + d.text : 'ไม่สลัก') : 'ด้านหน้า') + ' คลิปสี' + d.body + ' ตัวอักษรสี' + d.ink);
+    var tooLong = [...raw].length > CL_MAXLEN, bf = d.text ? backFit(raw) : { fits: true }, ok = !tooLong && bf.fits;
+    var dv = tooLong ? Object.assign({}, d, { text: raw }) : d;   // พรีวิวแสดงข้อความเต็มที่พิมพ์ เพื่อให้เห็นว่ายาวเกิน
+    var sc = scene(dv, view), code = clEncode(d);
+    $('pv').innerHTML = toSVG(sc, true, 'ตัวอย่างคลิปหนีบเอกสาร ' + (view === 'back' ? 'ด้านหลัง ' + (dv.text ? 'สลัก ' + dv.text : 'ไม่สลัก') : 'ด้านหน้า') + ' คลิปสี' + d.body + ' ตัวอักษรสี' + d.ink);
     $('viewSw').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === view)); });
-    $('pvcap').innerHTML = '<b>คลิปสี' + d.body + ' · ตัวอักษรสี' + d.ink + '</b> · ' + (d.text ? 'สลักหลัง "' + esc(d.text) + '"' : 'ไม่สลัก');
+    $('pvcap').innerHTML = '<b>คลิปสี' + d.body + ' · ตัวอักษรสี' + d.ink + '</b> · ' + (dv.text ? 'สลักหลัง "' + esc(dv.text) + '"' + (ok ? '' : ' <b style="color:var(--accent-text)">(ยาวเกิน)</b>') : 'ไม่สลัก');
     var pr = $('pairs'); pr.textContent = '';
     PAIRS.forEach(function (p) { pr.append(el('button', { type: 'button', class: 'pair', 'aria-pressed': String(d.body === p.body && d.ink === p.ink), onclick: function () { d.body = p.body; d.ink = p.ink; render(); }, html: pairSvg(p) + '<span>' + p.lbl + '</span>' })); });
     $('bodyName').textContent = d.body; $('inkName').textContent = d.ink;
     dotRow($('bodyDots'), 'body', 'คลิปสี', 'ink'); dotRow($('inkDots'), 'ink', 'ตัวอักษรสี', 'body');
     $('colWarn').textContent = Math.abs(lum(KC_HEX[d.body]) - lum(KC_HEX[d.ink])) < 0.15 ? 'สีคลิปกับสีตัวอักษรใกล้กัน ตัวอักษรอาจอ่านยาก' : '';
-    $('cn').textContent = [...d.text].length + '/' + CL_MAXLEN;
+    $('cn').textContent = [...raw].length + '/' + CL_MAXLEN; $('cn').classList.toggle('over', !ok);
+    $('txWarn').textContent = tooLong ? 'ข้อความยาวเกิน ' + CL_MAXLEN + ' ตัว (นับสระ/วรรณยุกต์ด้วย) กรุณาย่อ' : !bf.fits ? 'ข้อความยาวเกินแถบ กรุณาย่อ' : '';
     var tot = clPrice(qty);
     $('perPiece').textContent = 'เซ็ตละ ' + fmt(CL_PRICE) + ' (20 อัน)';
     $('total').textContent = fmt(tot);
@@ -342,11 +366,13 @@ function clLabel(d){return 'คลิปหนีบเอกสาร 1 เซ�
     L.append(el('div', {}, el('span', {}, 'คลิป ' + qty + ' เซ็ต (' + (qty * 20) + ' อัน) × ' + fmt(CL_PRICE)), el('span', {}, fmt(tot))));
     L.append(el('div', {}, el('span', {}, d.text ? 'สลักด้านหลัง "' + d.text + '"' : 'ไม่สลักด้านหลัง'), el('span', {}, 'ฟรี')));
     L.append(el('div', { class: 'tot' }, el('span', {}, 'รวม (ยังไม่รวมค่าส่ง)'), el('span', {}, fmt(tot))));
-    $('code').textContent = code;
-    var ob = $('orderBtn'); ob.href = ORDER_URL + '&cl=' + encodeURIComponent(code) + '&qty=' + qty + (SALE ? '&sale=' + encodeURIComponent(SALE) : ''); ob.textContent = 'สั่งซื้อแบบนี้ · ' + fmt(tot);
+    $('code').textContent = ok ? code : '—';
+    var ob = $('orderBtn');
+    if (ok) { ob.href = ORDER_URL + '&cl=' + encodeURIComponent(code) + '&qty=' + qty + (SALE ? '&sale=' + encodeURIComponent(SALE) : ''); ob.textContent = 'สั่งซื้อแบบนี้ · ' + fmt(tot); ob.removeAttribute('aria-disabled'); ob.removeAttribute('tabindex'); }
+    else { ob.removeAttribute('href'); ob.textContent = 'ย่อข้อความสลักก่อนสั่งซื้อ'; ob.setAttribute('aria-disabled', 'true'); ob.setAttribute('tabindex', '-1'); }
     $('chatBtn').href = CL_CHAT;
     $('chatBtn').textContent = qty >= CL_MAXQTY ? 'ต้องการ 10 เซ็ตขึ้นไป? ทักแชตขอราคา' : 'สั่ง 10 เซ็ตขึ้นไป · ทักแชตขอราคา';
-    try { localStorage.setItem('fxClDraft', code); } catch (e) {}
+    if (ok) try { localStorage.setItem('fxClDraft', code); } catch (e) {}
     clearTimeout(tt); tt = setTimeout(function () { toCanvas(scene(d, 'front'), 360, '#F3ECE4', function (c) { if (c) thumb = { code: code, url: c.toDataURL('image/jpeg', 0.85) }; }); }, 200);
   }
 
@@ -369,7 +395,8 @@ function clLabel(d){return 'คลิปหนีบเอกสาร 1 เซ�
     toCanvas(sc, 1400, '#F3ECE4', function (c) { if (!c) return; var a = document.createElement('a'); a.download = 'fixtory-clips-' + d.body + '-' + d.ink + '.png'; a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); });
   };
   // picture for the order page's cart (same site: shared localStorage), like xmasorn.html / namepop.html
-  $('orderBtn').addEventListener('click', function () {
+  $('orderBtn').addEventListener('click', function (e) {
+    if ($('orderBtn').getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
     try {
       var c = clEncode(d); if (thumb.code !== c || !thumb.url) return;
       var K = 'fxClImgs', list = JSON.parse(localStorage.getItem(K) || '[]').filter(function (x) { return x !== c; });
@@ -379,7 +406,11 @@ function clLabel(d){return 'คลิปหนีบเอกสาร 1 เซ�
   }, true);
 
   render();
-  if (document.fonts && document.fonts.load) document.fonts.load('600 24px "Prompt"').then(render, function () {});
+  // ฟอนต์ Prompt แยกไฟล์ละติน/ไทย (unicode-range) — วัดใหม่ทุกครั้งที่ฟอนต์โหลดเสร็จ ไม่งั้นขนาดที่ย่อจะคำนวณจากฟอนต์สำรอง
+  if (document.fonts) {
+    if (document.fonts.load) document.fonts.load('600 24px "Prompt"', 'กขฟ์ีุ Aa').then(render, function () {});
+    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { render(); });
+  }
 })();
 </script>
 </body>
