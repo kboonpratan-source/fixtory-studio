@@ -118,7 +118,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
   <div class="app">
     <section class="viz" aria-label="รูปสินค้า">
       <div class="pvbox">
-        <img class="photo" id="photo" src="cat/gingerhouse-1.jpg" alt="บ้านขิง ด้านหน้า" width="1200" height="1593">
+        <img class="photo" id="photo" src="cat/gingerhouse-1.jpg" alt="บ้านขิง มุมเฉียง" width="1200" height="1500">
         <div class="thumbs" id="thumbs"></div>
         <div class="pvcap" id="pvcap"></div>
       </div>
@@ -153,8 +153,9 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
     <div>
       <h2>รูปจริง</h2>
       <div class="gal" id="gal">
-        <button type="button" data-i="0" aria-label="ดูรูปใหญ่: บ้านขิง ด้านหน้า"><img src="cat/gingerhouse-1.jpg" alt="บ้านขิง ด้านหน้า" loading="lazy"></button>
-        <button type="button" data-i="1" aria-label="ดูรูปใหญ่: บ้านขิง มองจากด้านบน ด้านในเป็นช่องเปิด"><img src="cat/gingerhouse-2.jpg" alt="บ้านขิง มองจากด้านบน ด้านในเป็นช่องเปิด" loading="lazy"></button>
+        <button type="button" data-i="0" aria-label="ดูรูปใหญ่: บ้านขิง มุมเฉียง"><img src="cat/gingerhouse-1.jpg" alt="บ้านขิง มุมเฉียง" loading="lazy"></button>
+        <button type="button" data-i="1" aria-label="ดูรูปใหญ่: บ้านขิง ด้านหน้า"><img src="cat/gingerhouse-2.jpg" alt="บ้านขิง ด้านหน้า" loading="lazy"></button>
+        <button type="button" data-i="2" aria-label="ดูรูปใหญ่: บ้านขิง มองจากด้านบน"><img src="cat/gingerhouse-3.jpg" alt="บ้านขิง มองจากด้านบน" loading="lazy"></button>
       </div>
       <p class="hint" style="margin-top:8px">แตะรูปเพื่อดูรูปใหญ่ด้านบน</p>
     </div>
@@ -180,7 +181,7 @@ function ghLabel(){return GH_NAME+' (สีตามรูป)'}
   // ---- end copy ----
 
   var P = { id: GH_ID, unit: GH_UNIT, unitName: GH_UNITNAME, max: GH_MAXQTY, chat: GH_CHAT, label: GH_NAME, price: function (n) { return ghPrice([{ qty: n }]); },
-    photos: [{"src": "cat/gingerhouse-1.jpg", "alt": "บ้านขิง ด้านหน้า"}, {"src": "cat/gingerhouse-2.jpg", "alt": "บ้านขิง มองจากด้านบน ด้านในเป็นช่องเปิด"}] };
+    photos: [{"src": "cat/gingerhouse-1.jpg", "alt": "บ้านขิง มุมเฉียง"}, {"src": "cat/gingerhouse-2.jpg", "alt": "บ้านขิง ด้านหน้า"}, {"src": "cat/gingerhouse-3.jpg", "alt": "บ้านขิง มองจากด้านบน"}] };
 
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return '฿' + Number(n).toLocaleString('th-TH'); };

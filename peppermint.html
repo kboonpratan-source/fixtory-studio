@@ -118,7 +118,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
   <div class="app">
     <section class="viz" aria-label="รูปสินค้า">
       <div class="pvbox">
-        <img class="photo" id="photo" src="cat/peppermint-1.jpg" alt="ถาดลูกอมเปปเปอร์มินต์ ด้านหน้า" width="1200" height="1593">
+        <img class="photo" id="photo" src="cat/peppermint-1.jpg" alt="ถาดลูกอมเปปเปอร์มินต์ มองจากด้านบน" width="1200" height="1500">
         <div class="thumbs" id="thumbs"></div>
         <div class="pvcap" id="pvcap"></div>
       </div>
@@ -151,7 +151,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
     <div>
       <h2>รูปจริง</h2>
       <div class="gal" id="gal">
-        <button type="button" data-i="0" aria-label="ดูรูปใหญ่: ถาดลูกอมเปปเปอร์มินต์ ด้านหน้า"><img src="cat/peppermint-1.jpg" alt="ถาดลูกอมเปปเปอร์มินต์ ด้านหน้า" loading="lazy"></button>
+        <button type="button" data-i="0" aria-label="ดูรูปใหญ่: ถาดลูกอมเปปเปอร์มินต์ มองจากด้านบน"><img src="cat/peppermint-1.jpg" alt="ถาดลูกอมเปปเปอร์มินต์ มองจากด้านบน" loading="lazy"></button>
         <button type="button" data-i="1" aria-label="ดูรูปใหญ่: ถาดลูกอมเปปเปอร์มินต์ มุมเฉียง"><img src="cat/peppermint-2.jpg" alt="ถาดลูกอมเปปเปอร์มินต์ มุมเฉียง" loading="lazy"></button>
         <button type="button" data-i="2" aria-label="ดูรูปใหญ่: ถาดลูกอมเปปเปอร์มินต์ ด้านข้าง"><img src="cat/peppermint-3.jpg" alt="ถาดลูกอมเปปเปอร์มินต์ ด้านข้าง" loading="lazy"></button>
       </div>
@@ -179,7 +179,7 @@ function pmLabel(){return PM_NAME+' (สีตามรูป)'}
   // ---- end copy ----
 
   var P = { id: PM_ID, unit: PM_UNIT, unitName: PM_UNITNAME, max: PM_MAXQTY, chat: PM_CHAT, label: PM_NAME, price: function (n) { return pmPrice([{ qty: n }]); },
-    photos: [{"src": "cat/peppermint-1.jpg", "alt": "ถาดลูกอมเปปเปอร์มินต์ ด้านหน้า"}, {"src": "cat/peppermint-2.jpg", "alt": "ถาดลูกอมเปปเปอร์มินต์ มุมเฉียง"}, {"src": "cat/peppermint-3.jpg", "alt": "ถาดลูกอมเปปเปอร์มินต์ ด้านข้าง"}] };
+    photos: [{"src": "cat/peppermint-1.jpg", "alt": "ถาดลูกอมเปปเปอร์มินต์ มองจากด้านบน"}, {"src": "cat/peppermint-2.jpg", "alt": "ถาดลูกอมเปปเปอร์มินต์ มุมเฉียง"}, {"src": "cat/peppermint-3.jpg", "alt": "ถาดลูกอมเปปเปอร์มินต์ ด้านข้าง"}] };
 
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return '฿' + Number(n).toLocaleString('th-TH'); };
