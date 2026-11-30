@@ -714,6 +714,8 @@ function stFromLegacy(o){const out=[];if(!o||typeof o!=='object'||Array.isArray(
   Object.keys(o).forEach(k=>{const [t,l]=String(k).split('|'),q=o[k]|0;if(!KC_HEX[t]||q<1)return;const code=stEncode({tree:t,light:l==='หลากสี'?'m':'w'}),ex=out.find(x=>x[0]===code);if(ex)ex[1]+=q;else out.push([code,q])});return out}
 function stCredit(){const c=PRODUCTS.snowtree.credit;return el('p',{class:'hint credit'},'ออกแบบโดย ',el('a',{href:c.url,target:'_blank',rel:'noopener'},c.by),' · '+c.lic)}
 
+// เปิด/ปิดของแต่งบ้านคริสต์มาส 4 ชิ้น (บ้านขิง · ถาดเปปเปอร์มินต์ · ทิชชูแก้วโกโก้ · ทิชชูหมวกซานต้า) — ปิดชั่วคราว 30 พ.ย. 2569 (AU สั่ง) · วันเปิดขาย เปลี่ยนเป็น true ค่าเดียว
+const XMAS_DECOR_OPEN=false;
 // ---------- ของแต่งบ้านคริสต์มาส 4 ชิ้น (สีตายตัวตามรูป ไม่มีตัวเลือก): รับ ?p=<id>&qty=<n> จากหน้าสินค้า gingerhouse / peppermint / towel-cocoa / towel-santa.html ----------
 // บล็อกด้านล่างคัดลอกมาจากแต่ละหน้าทั้งบล็อก (ห้ามแก้ที่นี่ แก้ที่หน้าสินค้าแล้ว copy ใหม่) · ราคาเดียวทุกจำนวน (AU อนุมัติ 30 พ.ย. 2569) · เว็บรับ 1–9 ต่อสินค้า 10+ ทักแชต
   // ---- copied verbatim into shop-order.html (GINGERHOUSE) — fixed product, no options: id, name, price and label must match the order page ----
@@ -766,6 +768,9 @@ const FIX={
   [PM_ID]:{name:PM_NAME,unit:PM_UNIT,unitName:PM_UNITNAME,max:PM_MAXQTY,chat:PM_CHAT,img:PM_IMG,price:pmPrice,label:pmLabel},
   [TC_ID]:{name:TC_NAME,unit:TC_UNIT,unitName:TC_UNITNAME,max:TC_MAXQTY,chat:TC_CHAT,img:TC_IMG,price:tcPrice,label:tcLabel},
   [TS_ID]:{name:TS_NAME,unit:TS_UNIT,unitName:TS_UNITNAME,max:TS_MAXQTY,chat:TS_CHAT,img:TS_IMG,price:tsPrice,label:tsLabel}};
+const XMAS_DECOR_IDS=[GH_ID,PM_ID,TC_ID,TS_ID];
+// ปิดอยู่ (XMAS_DECOR_OPEN=false): เอา 4 ชิ้นออกจากรายการสินค้า/เมนู และตะกร้า · ?p=<id> ไม่ลงตะกร้า · true = ทำงานเหมือนเดิมทุกอย่าง
+if(!XMAS_DECOR_OPEN)XMAS_DECOR_IDS.forEach(id=>{delete PRODUCTS[id];delete FIX[id]});
 let fixCart=[];            // [{id,qty}] เรียงตามลำดับที่ใส่
 function fixCount(id){return fixCart.filter(x=>!id||x.id===id).reduce((a,b)=>a+b.qty,0)}
 function fixTotal(id){return fixCart.filter(x=>!id||x.id===id).reduce((a,x)=>a+FIX[x.id].price([{qty:x.qty}]),0)}
@@ -913,6 +918,9 @@ if(params.get('st')){addStCode(params.get('st'),params.get('qty'),false);current
   try{const u=new URL(location.href);u.searchParams.delete('st');u.searchParams.delete('qty');u.searchParams.set('p','snowtree');history.replaceState(null,'',u)}catch(e){}}
 // ของแต่งบ้านคริสต์มาส (สีตายตัว): อ่านตะกร้าในเครื่อง แล้วรับ ?p=<id>&qty=<n> จากหน้าสินค้า
 try{const raw=JSON.parse(localStorage.getItem('fxFixCart')||'[]');if(Array.isArray(raw))raw.forEach(x=>{if(!Array.isArray(x)||!FIX[x[0]])return;const id=x[0],n=Math.min(FIX[id].max-fixCount(id),x[1]|0);if(n<1)return;const ex=fixCart.find(y=>y.id===id);if(ex)ex.qty+=n;else fixCart.push({id,qty:n})})}catch(e){fixCart=[]}
+if(!XMAS_DECOR_OPEN){try{if(localStorage.getItem('fxFixCart'))fixSave()}catch(e){}   // บรรทัดของ 4 ชิ้นที่ค้างในเครื่อง ตัดออกเงียบ ๆ
+  if(XMAS_DECOR_IDS.includes(params.get('p'))){const a=$('#inapp');if(a)a.before(el('div',{class:'inapp',id:'notOpen',role:'status'},'สินค้านี้ยังไม่เปิดสั่งซื้อ'))
+    try{const u=new URL(location.href);u.searchParams.delete('p');u.searchParams.delete('qty');history.replaceState(null,'',u)}catch(e){}}}
 if(FIX[params.get('p')]&&params.get('qty')){addFix(params.get('p'),params.get('qty'),false);current=params.get('p');
   // ลบ qty ออกจาก URL ทันที รีเฟรชแล้วไม่เพิ่มซ้ำ (เหมือนต้นคริสต์มาส)
   try{const u=new URL(location.href);u.searchParams.delete('qty');history.replaceState(null,'',u)}catch(e){}}

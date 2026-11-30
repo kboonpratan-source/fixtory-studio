@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>
+// เปิด/ปิดการสั่งซื้อหน้านี้ — ปิดชั่วคราว 30 พ.ย. 2569 (AU สั่ง) · วันเปิดขาย เปลี่ยนเป็น true ค่าเดียว (ปุ่มสั่งซื้อกลับมา + เอา noindex ออกให้เอง)
+const ORDER_OPEN=false;
+if(ORDER_OPEN){var rb=document.querySelector('meta[name="robots"]');if(rb)rb.remove()}
+</script>
 <title>บ้านขิง · กล่องทรงบ้าน ใส่อุปกรณ์ครัว/ปากกา | Fixtory Studio</title>
 <meta name="description" content="บ้านขิง กล่องทรงบ้านด้านบนเปิด ใส่อุปกรณ์ครัวหรือปากกา ตัวบ้านสีน้ำตาลขนมปังขิง หลังคาหิมะขาว ประตูแดง สีตามรูป ฿799/หลัง (เฉพาะช่วงเทศกาล)">
 <meta property="og:title" content="บ้านขิง · Fixtory Studio">
@@ -225,6 +231,12 @@ function ghLabel(){return GH_NAME+' (สีตามรูป)'}
   $('minus').onclick = function () { qty = Math.max(1, qty - 1); render(); };
   $('plus').onclick = function () { qty = Math.min(P.max, qty + 1); render(); };
   show(0); render();
+  // ปิดสั่งซื้อชั่วคราว: ซ่อนจำนวน/ยอดรวม/ปุ่มสั่งซื้อ/ปุ่มแชต แสดง "เปิดสั่งซื้อเร็ว ๆ นี้" แทน (รูปและรายละเอียดคงเดิม)
+  if (!ORDER_OPEN) {
+    [$('qty').closest('.qty').parentNode, document.querySelector('.summary .lines'), $('orderBtn'), $('chatBtn')].forEach(function (x) { if (x) x.style.display = 'none'; });
+    var soon = document.createElement('div'); soon.className = 'fixed'; soon.id = 'soon'; soon.setAttribute('role', 'status'); soon.textContent = 'เปิดสั่งซื้อเร็ว ๆ นี้';
+    $('orderBtn').before(soon);
+  }
 })();
 </script>
 </body>
