@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ที่ตั้งทิชชูม้วน แก้วโกโก้ | Fixtory Studio</title>
+<meta name="description" content="ที่ตั้งทิชชูม้วน แก้วโกโก้ แก้วแดงลายเกล็ดหิมะขาว มาร์ชเมลโลว์ ไม้เท้าลูกกวาด ฐานกลมขาวขอบคลื่นแดง เสาแดง สีตามรูป ฿1,499/ชิ้น (เฉพาะช่วงเทศกาล)">
+<meta property="og:title" content="ที่ตั้งทิชชูม้วน แก้วโกโก้ · Fixtory Studio">
+<meta property="og:description" content="ที่ตั้งทิชชูม้วน แก้วโกโก้ แก้วแดงลายเกล็ดหิมะขาว มาร์ชเมลโลว์ ไม้เท้าลูกกวาด ฐานกลมขาวขอบคลื่นแดง เสาแดง สีตามรูป ฿1,499/ชิ้น (เฉพาะช่วงเทศกาล)">
+<meta property="og:image" content="https://fixtory-studio.pages.dev/cat/towel-cocoa-1.jpg">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Prompt:wght@400;500;600&display=swap">
+<style>
+/* Layout: same storefront look as snowtree.html / phapchoo.html — big real photo on top (sticky on phones), order box beside/below, product info last. No options: colours are fixed as in the photos. */
+:root {
+  --bg: #FAF8F4; --surface: #FFFFFF; --sunk: #F5E8DC; --ink: #2C2420; --muted: #6F6056; --line: #EDE2D6;
+  --accent: #C4714A; --accent-text: #A9572F; --accent-ink: #FFFFFF; --ok: #4E6B3A;
+  --stage: #EFE4D8;
+  --shadow: 0 1px 2px rgba(44,36,32,.06), 0 8px 24px -12px rgba(44,36,32,.22);
+  --f-display: "DM Serif Display", "Prompt", Georgia, serif;
+  --f-body: "DM Sans", "Prompt", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1B1613; --surface: #26201C; --sunk: #322822; --ink: #F5E8DC; --muted: #BFAE9F; --line: #3A302A;
+  --accent: #E08A60; --accent-text: #EFA07A; --accent-ink: #1B1613; --ok: #A7C48A;
+  --stage: #2A231F;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1B1613; --surface: #26201C; --sunk: #322822; --ink: #F5E8DC; --muted: #BFAE9F; --line: #3A302A;
+  --accent: #E08A60; --accent-text: #EFA07A; --accent-ink: #1B1613; --ok: #A7C48A;
+  --stage: #2A231F;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6); color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-direction: column; gap: 4px; }
+.brand { display: flex; align-items: center; gap: 8px; font-family: var(--f-display); letter-spacing: .1em; text-transform: uppercase; font-size: 15px; color: inherit; text-decoration: none; width: fit-content; }
+.brand svg { width: 18px; height: 26px; display: block; }
+.brand em { font-style: normal; color: var(--accent); }
+h1 { margin: 6px 0 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; color: var(--accent-text); text-wrap: balance; }
+.subtitle { margin: 0; font-weight: 600; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--accent-text); background: var(--sunk); border-radius: 999px; padding: 2px 10px; width: fit-content; }
+.other { font-size: 13.5px; color: var(--accent-text); font-weight: 600; width: fit-content; }
+
+.app { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "viz sum"; gap: 20px; align-items: start; }
+.viz { grid-area: viz; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.summary { grid-area: sum; background: var(--surface); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "viz" "sum"; } }
+
+.pvbox { background: var(--stage); border-radius: 20px; box-shadow: var(--shadow); padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.photo { display: block; width: 100%; max-width: 520px; aspect-ratio: 1200 / 1593; height: auto; object-fit: cover; border-radius: 14px; background: var(--sunk); }
+.pvcap { font-size: 13px; color: var(--muted); text-align: center; }
+.thumbs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.thumbs button { border: 0; padding: 0; background: none; border-radius: 10px; cursor: pointer; width: 58px; box-shadow: 0 0 0 1.5px var(--line); overflow: hidden; }
+.thumbs button[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--accent); }
+.thumbs img { display: block; width: 100%; aspect-ratio: 1200 / 1593; object-fit: cover; }
+
+.step-t { display: flex; align-items: baseline; gap: 10px; font-weight: 600; font-size: 15px; flex-wrap: wrap; }
+.hint { font-size: 13px; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none; min-height: 44px; white-space: normal; text-align: center; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.price { font-family: var(--f-display); font-size: 34px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tiers { font-size: 13px; color: var(--muted); }
+.tiers b { color: var(--ink); font-weight: 600; }
+.fixed { font-size: 13.5px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 12px; padding: 8px 12px; }
+.qty { display: inline-flex; align-items: center; gap: 10px; }
+.qty output { min-width: 2ch; text-align: center; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pm { border: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); cursor: pointer; font-size: 18px; line-height: 1; display: grid; place-items: center; }
+.pm:disabled { opacity: .35; cursor: default; }
+.lines { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.lines div { display: flex; justify-content: space-between; gap: 12px; }
+.lines .tot { font-weight: 600; font-size: 16px; border-top: 1px solid var(--line); padding-top: 6px; }
+.order-btn { width: 100%; font-size: 16px; padding-block: 12px; }
+.credit { font-size: 12.5px; color: var(--muted); }
+.credit a { color: var(--accent-text); }
+
+.info { background: var(--surface); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.info h2 { margin: 0 0 6px; font-family: var(--f-display); font-weight: 400; font-size: 22px; color: var(--accent-text); }
+.info ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 2px; }
+.info p { margin: 0 0 8px; }
+.spec { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; margin-top: 10px; }
+.spec dt { color: var(--muted); }
+.spec dd { margin: 0; font-weight: 600; }
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.gal button { border: 0; padding: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; }
+.gal img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: var(--sunk); }
+@media (max-width: 860px) { .info { grid-template-columns: minmax(0, 1fr); } }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 8px; }
+@media (max-width: 860px) {
+  .viz { position: sticky; top: 0; z-index: 5; }
+  .pvbox { padding: 8px; border-radius: 0 0 18px 18px; gap: 6px; }
+  .photo { max-height: 30vh; width: auto; max-width: 100%; }
+  .thumbs button { width: 30px; border-radius: 6px; }
+  .pvcap { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand"><svg viewBox="0 0 40 58" aria-hidden="true"><rect x="15.5" y="0" width="9" height="4.5" rx="1.6" fill="#C4714A"/><rect x="18" y="4" width="4" height="3.5" fill="#A85E3B"/><path d="M20 7.5L36 16.5L20 25.5L4 16.5Z" fill="#C97A53"/><path d="M4 16.5L20 25.5V28.5L4 19.5Z" fill="#A85E3B"/><path d="M36 16.5L20 25.5V28.5L36 19.5Z" fill="#B66A43"/><path d="M4 24.0L20 33.0L36 24.0V28.2L20 37.2L4 28.2Z" fill="#B4663F"/><path d="M4 29.2L20 38.2L36 29.2V33.4L20 42.4L4 33.4Z" fill="#9A5737"/><path d="M4 34.4L20 43.4L36 34.4V38.6L20 47.6L4 38.6Z" fill="#7C4830"/><path d="M4 39.6L20 48.6L36 39.6V43.8L20 52.8L4 43.8Z" fill="#5E3A2A"/><path d="M4 44.8L20 53.8L36 44.8V49.0L20 58.0L4 49.0Z" fill="#432D24"/></svg>FIXTORY<em>.STUDIO</em></span>
+    <h1>ที่ตั้งทิชชูม้วน แก้วโกโก้</h1>
+    <p class="subtitle">ยอดเป็นแก้วโกโก้ลายเกล็ดหิมะ</p>
+    <p class="lede">แก้วแดงลายเกล็ดหิมะขาว มีมาร์ชเมลโลว์และไม้เท้าลูกกวาด ฐานกลมสีขาวขอบคลื่นแดง เสาแดง สีและลายตามรูปจริง</p>
+    <div class="tags"><span class="tag">🎄 เฉพาะช่วงเทศกาล · ฿1,499/ชิ้น</span><span class="tag">ผลิต 2–3 วัน</span></div>
+    <a class="other" id="otherLink" href="towel-santa.html">ดูอีกแบบ: หมวกซานต้า →</a>
+  </header>
+  <div class="app">
+    <section class="viz" aria-label="รูปสินค้า">
+      <div class="pvbox">
+        <img class="photo" id="photo" src="cat/towel-cocoa-1.jpg" alt="ที่ตั้งทิชชูม้วน แก้วโกโก้" width="1200" height="1593">
+        <div class="thumbs" id="thumbs"></div>
+        <div class="pvcap" id="pvcap"></div>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="สั่งซื้อ">
+      <div class="price-row"><span class="hint" id="perPiece"></span><span class="price" id="total">฿0</span></div>
+      <div class="tiers">ราคาเดียว <b>฿1,499/ชิ้น</b> ทุกจำนวน</div>
+      <div class="fixed">สีและลายตามรูปจริง เลือกแค่จำนวน</div>
+      <div><div class="step-t">จำนวน</div>
+        <div class="qty"><button type="button" class="pm" id="minus" aria-label="ลดจำนวน">−</button><output id="qty">1</output><button type="button" class="pm" id="plus" aria-label="เพิ่มจำนวน">+</button></div></div>
+      <div class="lines"><div><span id="l1"></span><span id="l1v"></span></div><div class="tot"><span>รวม (ยังไม่รวมค่าส่ง)</span><span id="ltot"></span></div></div>
+      <a class="btn primary order-btn" id="orderBtn" href="#" target="_blank" rel="noopener">สั่งซื้อ</a>
+      <a class="btn ghost" id="chatBtn" href="https://www.facebook.com/share/1CoEGCMttn/" target="_blank" rel="noopener">สั่ง 10 ชิ้นขึ้นไป · ทักแชตขอราคา</a>
+      <div class="credit" id="credit" hidden></div>
+    </section>
+  </div>
+
+  <section class="info" aria-label="ข้อมูลสินค้า">
+    <div>
+      <h2>ข้อมูลสินค้า</h2>
+      <p>แก้วแดงลายเกล็ดหิมะขาว มีมาร์ชเมลโลว์และไม้เท้าลูกกวาด ฐานกลมสีขาวขอบคลื่นแดง เสาแดง สีและลายตามรูปจริง</p>
+      <ul>
+        <li>ยอดเป็นแก้วสีแดงลายเกล็ดหิมะขาว</li>
+        <li>มาร์ชเมลโลว์ + ไม้เท้าลูกกวาด</li>
+        <li>ฐานกลมสีขาว ขอบคลื่นแดง</li>
+        <li>เสาสีแดง</li>
+        <li>สีและลายตามรูป</li>
+      </ul>
+      <dl class="spec"><dt>วัสดุ</dt><dd>PLA</dd><dt>สี</dt><dd>ตามรูป</dd><dt>ระยะเวลาผลิต</dt><dd>2–3 วัน</dd><dt>ราคา</dt><dd>฿1,499/ชิ้น</dd></dl>
+    </div>
+    <div>
+      <h2>รูปจริง</h2>
+      <div class="gal" id="gal">
+        <button type="button" data-i="0" aria-label="ดูรูปใหญ่: ที่ตั้งทิชชูม้วน แก้วโกโก้"><img src="cat/towel-cocoa-1.jpg" alt="ที่ตั้งทิชชูม้วน แก้วโกโก้" loading="lazy"></button>
+      </div>
+      <p class="hint" style="margin-top:8px">แตะรูปเพื่อดูรูปใหญ่ด้านบน</p>
+    </div>
+  </section>
+  <footer>ผลิตโดย Fixtory Studio · fixtory.studio · 081-336-8232</footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  // เครดิตผู้ออกแบบ (ตำแหน่งเดียวกับเครดิตใน snowtree.html) — ว่าง = ซ่อน · PM เติมทีหลัง
+  var DESIGN_CREDIT = '';
+
+  // ---- copied verbatim into shop-order.html (TOWELCOCOA) — fixed product, no options: id, name, price and label must match the order page ----
+const TC_ID='towelcocoa';            // shop-order.html?p=towelcocoa&qty=<n>
+const TC_NAME='ที่ตั้งทิชชูม้วน แก้วโกโก้';
+const TC_UNIT=1499;   // ฿/ชิ้น ราคาเดียวทุกจำนวน ไม่มีส่วนลด
+const TC_UNITNAME='ชิ้น';
+const TC_MAXQTY=9;   // ≤9 ชิ้น/ออเดอร์ (10+ ทักแชต)
+const TC_CHAT='https://www.facebook.com/share/1CoEGCMttn/';
+const TC_IMG='cat/towel-cocoa-1.jpg';   // รูปย่อในตะกร้า
+function tcPrice(items){return items.reduce((a,x)=>a+TC_UNIT*(x.qty||0),0)}
+function tcLabel(){return TC_NAME+' (สีตามรูป)'}
+  // ---- end copy ----
+
+  var P = { id: TC_ID, unit: TC_UNIT, unitName: TC_UNITNAME, max: TC_MAXQTY, chat: TC_CHAT, label: TC_NAME, price: function (n) { return tcPrice([{ qty: n }]); },
+    photos: [{"src": "cat/towel-cocoa-1.jpg", "alt": "ที่ตั้งทิชชูม้วน แก้วโกโก้"}] };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return '฿' + Number(n).toLocaleString('th-TH'); };
+  var SALE = (function () { try { return new URLSearchParams(location.search).get('sale') || ''; } catch (e) { return ''; } })();
+  var ORDER_URL = (/fixtory-studio\.pages\.dev$|^localhost$/.test(location.hostname) ? 'shop-order.html' : 'https://fixtory-studio.pages.dev/shop-order.html') + '?p=' + P.id;
+  var qty = 1;
+  try { var q0 = parseInt(new URLSearchParams(location.search).get('qty'), 10); if (q0 >= 1) qty = Math.min(P.max, q0); } catch (e) {}
+
+  // credit (hidden while empty — PM fills DESIGN_CREDIT later)
+  if (DESIGN_CREDIT) { $('credit').textContent = 'ออกแบบโดย ' + DESIGN_CREDIT; $('credit').hidden = false; }
+  // keep ?sale= on the link to the other version
+  var ol = $('otherLink'); if (ol && SALE) ol.href = ol.getAttribute('href') + '?sale=' + encodeURIComponent(SALE);
+
+  // photos: thumbnails + gallery switch the big photo
+  var cur = 0;
+  function show(i) {
+    cur = i; var ph = P.photos[i];
+    $('photo').src = ph.src; $('photo').alt = ph.alt; $('pvcap').textContent = ph.alt;
+    document.querySelectorAll('#thumbs button').forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === i)); });
+  }
+  var th = $('thumbs');
+  if (P.photos.length > 1) P.photos.forEach(function (ph, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'ดูรูป: ' + ph.alt);
+    var im = document.createElement('img'); im.src = ph.src; im.alt = ''; im.loading = 'lazy'; b.append(im);
+    b.onclick = function () { show(i); }; th.append(b);
+  }); else th.hidden = true;
+  document.querySelectorAll('#gal button').forEach(function (b) { b.onclick = function () { show(+b.dataset.i); window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
+
+  function render() {
+    var tot = P.price(qty);
+    $('perPiece').textContent = P.unitName + 'ละ ' + fmt(P.unit);
+    $('total').textContent = fmt(tot);
+    $('qty').textContent = qty; $('minus').disabled = qty <= 1; $('plus').disabled = qty >= P.max;
+    $('l1').textContent = P.label + ' · ' + qty + ' ' + P.unitName + ' × ' + fmt(P.unit); $('l1v').textContent = fmt(tot); $('ltot').textContent = fmt(tot);
+    var ob = $('orderBtn');
+    ob.href = ORDER_URL + '&qty=' + qty + (SALE ? '&sale=' + encodeURIComponent(SALE) : '');
+    ob.textContent = 'สั่งซื้อ · ' + fmt(tot);
+    $('chatBtn').href = P.chat;
+    $('chatBtn').textContent = (qty >= P.max ? 'ต้องการ 10 ' + P.unitName + 'ขึ้นไป? ' : 'สั่ง 10 ' + P.unitName + 'ขึ้นไป · ') + 'ทักแชตขอราคา';
+  }
+  $('minus').onclick = function () { qty = Math.max(1, qty - 1); render(); };
+  $('plus').onclick = function () { qty = Math.min(P.max, qty + 1); render(); };
+  show(0); render();
+})();
+</script>
+</body>
+</html>
