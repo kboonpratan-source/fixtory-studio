@@ -142,7 +142,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
 
     <section class="panel" aria-label="ออกแบบ">
       <div class="step">
-        <div class="step-t"><i>1</i>สีแนะนำ <span class="hint">6 สีพาสเทลเดิม → สีใกล้สุดใน 16 สี</span></div>
+        <div class="step-t"><i>1</i>สีแนะนำ <span class="hint">สีพาสเทลยอดนิยม</span></div>
         <div class="pairs" id="pairs"></div>
       </div>
       <div class="step">
@@ -172,7 +172,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
         <li>ใส่ทิชชูม้วนมาตรฐาน จนถึงม้วนยาวพิเศษ 3 เท่า</li>
         <li>ขาเป็นข้อต่อ ขยับท่าได้</li>
         <li>นั่งห้อยขาริมชั้นหรือโต๊ะได้</li>
-        <li>เลือกสีตัวได้ 16 สี (มีปุ่มลัด 6 สีพาสเทลเดิม)</li>
+        <li>เลือกสีตัวได้ 16 สี</li>
       </ul>
       <dl class="spec"><dt>วัสดุ</dt><dd>PLA</dd><dt>ระยะเวลาผลิต</dt><dd>1 วัน</dd><dt>ที่มาของแบบ</dt><dd>ร้านออกแบบเอง</dd></dl>
     </div>
@@ -187,7 +187,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
         <img src="pc/pc-yellow.jpg" alt="น้องพับชู่ สีเหลือง" loading="lazy">
         <img src="pc/pc-cream.jpg" alt="น้องพับชู่ สีครีม" loading="lazy">
       </div>
-      <p class="hint" style="margin-top:8px">รูปจริงเป็นสีพาสเทลรุ่นแรก สีใหม่ใช้เส้นชุดเดียวกับ Alphabet Clicker</p>
+      <p class="hint" style="margin-top:8px">รูปจริงตัวอย่างสีพาสเทล · สีอื่นดูได้จากพรีวิวด้านบน</p>
     </div>
   </section>
   <footer>ออกแบบและผลิตโดย Fixtory Studio · fixtory.studio · 081-336-8232</footer>
@@ -313,7 +313,7 @@ function pcLabel(d){return 'น้องพับชู่ · สีตัว'+d
     var sc = scene(d.color), code = pcEncode(d);
     $('pv').innerHTML = toSVG(sc, true, 'ตัวอย่างน้องพับชู่ สี' + d.color + ' ใส่ทิชชูม้วน นั่งห้อยขาริมชั้น');
     var rec = PC_PASTEL.filter(function (p) { return p[3] === d.color; })[0];
-    $('pvcap').innerHTML = '<b>สีตัว' + d.color + '</b>' + (rec ? ' · ใกล้สีพาสเทล' + rec[0] + 'เดิม' : '');
+    $('pvcap').innerHTML = '<b>สีตัว' + d.color + '</b>' + (rec ? ' · ใกล้สีพาสเทล' + rec[0] : '');
     var pr = $('pairs'); pr.textContent = '';
     PC_PASTEL.forEach(function (p) { pr.append(el('button', { type: 'button', class: 'pair', 'aria-pressed': String(d.color === p[3]), 'aria-label': 'สีพาสเทล' + p[0] + ' ใช้สี' + p[3], onclick: function () { d.color = p[3]; render(); }, html: chipSvg(p[1]) + '<span>' + p[0] + '</span><small>→ ' + p[3] + ' <i style="display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;background:' + KC_HEX[p[3]] + ';box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)"></i></small>' })); });
     $('colName').textContent = 'สี' + d.color;
