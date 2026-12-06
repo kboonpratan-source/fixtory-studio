@@ -34,11 +34,14 @@ button:disabled{opacity:.45;cursor:default}
 .empty{color:var(--muted);text-align:center;padding:24px 8px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .bar .in{max-width:640px;margin:0 auto;display:flex;gap:8px}.bar button{flex:1}
+@media (max-width:900px){.bar{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:12px;border-bottom:1px solid var(--line)}.wrap{padding-bottom:190px}} /* เมนูล่างของหลังร้าน (nav.js) สูง ~64px — ยกแถบปุ่มขึ้นไม่ให้ถูกบัง */
 .prev{display:grid;gap:14px}.prev figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}
 .prev img{width:100%;display:block;border-radius:6px;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .prev figcaption{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}
 .prev figcaption span{flex:1}.prev figcaption button{padding:7px 14px;font-size:13.5px}
 .help{font-size:13px;color:var(--muted);line-height:1.6}
+.fl{display:grid;gap:4px;font-size:13.5px;font-weight:600}.fl small{font-weight:400;color:var(--muted)}
+.fl select,.fl textarea{width:100%;font:inherit;font-weight:400;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -61,6 +64,23 @@ button:disabled{opacity:.45;cursor:default}
       <label class="tg"><input type="checkbox" id="showAll"> แสดงออเดอร์ที่ยังไม่จ่าย/ส่งแล้วด้วย</label>
       <label class="tg"><input type="checkbox" id="rvQr"> ใส่ QR รีวิวสินค้าบนใบปะหน้า</label>
       <div id="list"></div>
+    </div>
+    <div class="card">
+      <div class="row"><b class="grow">ออเดอร์นอกชีต</b><button id="manBtn" style="padding:7px 14px;font-size:13.5px">กรอกเอง</button></div>
+      <p class="help" style="margin:6px 0 0">สำหรับออเดอร์จาก LINE หรือขายตรง ที่ไม่อยู่ในชีต · พิมพ์อย่างเดียว ไม่บันทึกลงชีต</p>
+      <form id="man" hidden autocomplete="off" style="display:grid;gap:10px;margin-top:12px">
+        <label class="fl">ชื่อผู้รับ<input type="text" id="mName" required></label>
+        <label class="fl">เบอร์โทร<input type="text" id="mPhone" inputmode="tel" required></label>
+        <label class="fl">ที่อยู่ <small>บ้านเลขที่ หมู่บ้าน ซอย ถนน</small><input type="text" id="mAddr" required></label>
+        <label class="fl">รหัสไปรษณีย์<input type="text" id="mZip" inputmode="numeric" maxlength="5" required></label>
+        <label class="fl">ตำบล / อำเภอ <small>เลือกจากรหัสไปรษณีย์</small><select id="mTam" disabled><option value="">ใส่รหัสไปรษณีย์ก่อน</option></select></label>
+        <label class="fl" id="mSubW" hidden>ตำบล / อำเภอ (พิมพ์เอง)<input type="text" id="mSub"></label>
+        <label class="fl">จังหวัด<input type="text" id="mProv" required></label>
+        <label class="fl">รายการสินค้า <small>ไม่บังคับ · บรรทัดละรายการ</small><textarea id="mItems" rows="3"></textarea></label>
+        <label class="fl">หมายเหตุ <small>ไม่บังคับ</small><input type="text" id="mNote"></label>
+        <div class="row"><button type="button" id="mClear">ล้างฟอร์ม</button><button type="submit" class="pri grow">สร้างใบปะหน้า</button></div>
+        <div class="msg" id="manMsg"></div>
+      </form>
     </div>
     <p class="help">ติ๊กไว้ให้แล้ว: ออเดอร์ที่ "จ่ายแล้ว" และยังไม่ "จัดส่งแล้ว" ออเดอร์นัดรับและที่ยกเลิกไม่แสดง</p>
     <button id="logout" style="font-size:13px;padding:6px 12px">ออกจากระบบ</button>
@@ -131,12 +151,12 @@ function drawLabel(o,S){
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#000';g.strokeStyle='#000';g.textBaseline='alphabetic';
   // หัว: แบรนด์ + ผู้ส่ง | เลขออเดอร์
-  g.font=F(800,72);g.textAlign='right';g.fillText(o.no,W-M,M+62);
-  g.font=F(600,26);g.fillText(o.date||'',W-M,M+98);
-  const noW=(()=>{g.font=F(800,72);return g.measureText(o.no).width})();
+  // ไม่มีเลขออเดอร์ (โหมดกรอกเอง) → ไม่วาดเลขและวันที่มุมขวาบน ผู้ส่งใช้ความกว้างเต็ม
+  let noW=0;
+  if(o.no){g.font=F(800,72);g.textAlign='right';g.fillText(o.no,W-M,M+62);g.font=F(600,26);g.fillText(o.date||'',W-M,M+98);g.font=F(800,72);noW=Math.max(g.measureText(o.no).width,(g.font=F(600,26),g.measureText(o.date||'').width))}
   g.textAlign='left';g.font=F(800,34);g.fillText('FIXTORY.STUDIO',M,M+34);
   g.font=F(400,26);let y=M+70;
-  const from=wrap(g,'ผู้ส่ง  '+S.name+' · โทร '+S.phone+(S.address?' · '+S.address:''),W-2*M-noW-24,3);
+  const from=wrap(g,'ผู้ส่ง  '+S.name+' · โทร '+S.phone+(S.address?' · '+S.address:''),W-2*M-(noW?noW+24:0),4);
   from.forEach(l=>{g.fillText(l,M,y);y+=32});
   y=Math.max(y,M+112)+6;g.fillRect(M,y,W-2*M,4);y+=22;
   // ผู้รับ
@@ -157,11 +177,11 @@ function drawLabel(o,S){
   const noteH=noteL.length?noteL.length*34+24:0,noteTop=bandTop-(bandH?14:0)-noteH-(noteL.length?14:0);
   // รายการสินค้า
   g.setLineDash([12,8]);g.lineWidth=3;g.beginPath();g.moveTo(M,y-8);g.lineTo(W-M,y-8);g.stroke();g.setLineDash([]);
-  y+=30;g.font=F(700,30);g.fillText('รายการสินค้า ('+o.items.length+' ชิ้น)',M,y);y+=40;
+  y+=30;g.font=F(700,30);g.fillText(o.items.length&&!o.manual?'รายการสินค้า ('+o.items.length+' ชิ้น)':'รายการสินค้า',M,y);y+=40;
   g.font=F(400,27);const limit=noteTop-10;let shown=0;
   for(const it of o.items){
-    const ls=wrap(g,(shown+1)+'. '+it.name+(it.detail?' — '+it.detail:''),W-2*M-12,2);
-    if(y+ls.length*34>limit-(shown<o.items.length-1?34:0)){g.font=F(700,27);g.fillText('+ อีก '+(o.items.length-shown)+' ชิ้น (ดูในชีต)',M+12,y);break}
+    const ls=wrap(g,(o.manual&&o.items.length===1?'':(shown+1)+'. ')+it.name+(it.detail?' — '+it.detail:''),W-2*M-12,2);
+    if(y+ls.length*34>limit-(shown<o.items.length-1?34:0)){g.font=F(700,27);g.fillText('+ อีก '+(o.items.length-shown)+(o.manual?' รายการ':' ชิ้น (ดูในชีต)'),M+12,y);break}
     ls.forEach(l=>{g.fillText(l,M+12,y);y+=34});shown++;
   }
   if(noteL.length){g.lineWidth=3;rrect(g,M,noteTop,W-2*M,noteH,12);g.stroke();let ny=noteTop+12+27;noteL.forEach(l=>{g.fillText(l,M+16,ny);ny+=34})}
@@ -185,16 +205,17 @@ async function make(){
   for(const o of pick){const c=drawLabel(Object.assign({},o,{rv:links&&links[o.no]||''}),D.sender||{name:'Fixtory Studio',phone:''});made.push({o,url:c.toDataURL('image/png'),blob:await toBlob(c)})}
   $('#prev').innerHTML=made.map((m,i)=>`<figure><img src="${m.url}" alt="ใบปะหน้า ${esc(m.o.no)}"><figcaption><span>${esc(m.o.no)} · ${esc(m.o.name)}</span><button data-i="${i}" class="one">แชร์</button></figcaption></figure>`).join('');
   document.querySelectorAll('.one').forEach(b=>b.onclick=()=>share([made[+b.dataset.i]]));
-  if(!$('#rvQr').checked||links)$('#outMsg').textContent='';$('#ship').disabled=false;$('#ship').textContent='เปลี่ยนสถานะเป็นจัดส่งแล้ว';
+  if(!$('#rvQr').checked||links)$('#outMsg').textContent='';$('#ship').hidden=false;$('#ship').disabled=false;$('#ship').textContent='เปลี่ยนสถานะเป็นจัดส่งแล้ว';
   btn.innerHTML='สร้างใบปะหน้า (<span id="cnt">'+made.length+'</span>)';btn.disabled=false;show('out');
 }
-const fileOf=m=>new File([m.blob],'label-'+m.o.no+'.png',{type:'image/png'});
+const fname=m=>'label-'+(m.o.no||String(m.o.name||'manual').replace(/[\\/:*?"<>|\s]+/g,'-').slice(0,30))+'.png';
+const fileOf=m=>new File([m.blob],fname(m),{type:'image/png'});
 async function share(list){
   const files=list.map(fileOf);
   if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:'ใบปะหน้า Fixtory'});return}catch(e){if(e.name==='AbortError')return}}
   save(list);msg('มือถือนี้แชร์ไฟล์ไม่ได้ จึงบันทึกรูปให้แทน เปิดรูปจากแอปเครื่องพิมพ์ได้เลย','ok');
 }
-function save(list){list.forEach((m,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=m.url;a.download='label-'+m.o.no+'.png';document.body.appendChild(a);a.click();a.remove()},i*400))}
+function save(list){list.forEach((m,i)=>setTimeout(()=>{const a=document.createElement('a');a.href=m.url;a.download=fname(m);document.body.appendChild(a);a.click();a.remove()},i*400))}
 function msg(t,c){$('#outMsg').textContent=t;$('#outMsg').className='msg '+(c||'')}
 
 $('#go').onclick=()=>{KEY=$('#key').value.trim();if(KEY){$('#loginMsg').textContent='';load()}};
@@ -212,6 +233,40 @@ $('#ship').onclick=async()=>{
     b.textContent='บันทึกแล้ว ✓';msg('เปลี่ยนสถานะ '+nos.length+' ออเดอร์เป็น "จัดส่งแล้ว"','ok')}
   catch(e){b.disabled=false;b.textContent='เปลี่ยนสถานะเป็นจัดส่งแล้ว';msg('บันทึกไม่สำเร็จ'+(e.message?': '+e.message:''),'bad')}
 };
+
+// ---------- โหมดกรอกเอง (ออเดอร์นอกชีต): พิมพ์อย่างเดียว ไม่บันทึกลงชีต ----------
+let PC=null;const pcLoad=()=>PC?Promise.resolve(PC):fetch('th-postcodes.json').then(r=>r.json()).then(d=>PC=d).catch(()=>null);
+const MF=['mName','mPhone','mAddr','mZip','mTam','mSub','mProv','mItems','mNote'];
+function mSave(){const v={};MF.forEach(k=>v[k]=$('#'+k).value);store.set('fxLabelManual',JSON.stringify(v))}
+async function mZip(keepTam){
+  const z=$('#mZip').value.replace(/\D/g,'').slice(0,5),t=$('#mTam');
+  if(z.length<5){t.disabled=true;t.innerHTML='<option value="">ใส่รหัสไปรษณีย์ก่อน</option>';$('#mSubW').hidden=true;return}
+  const d=await pcLoad(),rows=d&&d.z[z]||[];
+  const bkk=pv=>pv==='กรุงเทพมหานคร';
+  t.disabled=false;t.innerHTML=(rows.length?'<option value="">เลือกตำบล ('+rows.length+')</option>':'')+rows.map(r=>{const pv=d.p[r[2]],txt=(bkk(pv)?'แขวง':'ต.')+r[0]+' '+(bkk(pv)?'เขต':'อ.')+r[1];return `<option value="${esc(txt+'|'+pv)}">${esc(txt)}</option>`}).join('')+'<option value="other">ไม่มีในรายการ (พิมพ์เอง)</option>';
+  if(keepTam&&t.querySelector(`option[value="${CSS.escape(keepTam)}"]`))t.value=keepTam;else if(rows.length===1)t.selectedIndex=1;else if(!rows.length)t.value='other';
+  mTam();
+}
+function mTam(){const v=$('#mTam').value;$('#mSubW').hidden=v!=='other';if(v&&v!=='other'){$('#mProv').value=v.split('|')[1]}}
+$('#manBtn').onclick=()=>{const f=$('#man');f.hidden=!f.hidden;if(!f.hidden){$('#mName').focus();pcLoad()}};
+$('#mZip').addEventListener('input',()=>mZip());$('#mTam').onchange=()=>{mTam();mSave()};
+$('#man').addEventListener('input',mSave);
+$('#mClear').onclick=()=>{MF.forEach(k=>$('#'+k).value='');store.set('fxLabelManual','');mZip();$('#manMsg').textContent=''};
+$('#man').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const zip=$('#mZip').value.replace(/\D/g,'');
+  if(zip.length!==5){$('#manMsg').className='msg bad';$('#manMsg').textContent='รหัสไปรษณีย์ต้องมี 5 หลัก';return}
+  const tv=$('#mTam').value,sub=tv&&tv!=='other'?tv.split('|')[0]:$('#mSub').value.trim();
+  const o={manual:true,no:'',date:'',name:$('#mName').value.trim(),phone:$('#mPhone').value.trim(),addr:[$('#mAddr').value.trim(),sub].filter(Boolean).join(' '),
+    prov:$('#mProv').value.trim().replace(/^จ\.\s*/,''),zip,note:$('#mNote').value.trim(),items:$('#mItems').value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>({name:x}))};
+  try{await Promise.all([document.fonts.load(F(400,30)),document.fonts.load(F(700,30)),document.fonts.load(F(800,30))])}catch(e){}
+  const c=drawLabel(o,(D&&D.sender)||{name:'Fixtory Studio',phone:''});
+  made=[{o,url:c.toDataURL('image/png'),blob:await toBlob(c)}];
+  $('#prev').innerHTML=`<figure><img src="${made[0].url}" alt="ใบปะหน้า ${esc(o.name)}"><figcaption><span>กรอกเอง · ${esc(o.name)}</span><button data-i="0" class="one">แชร์</button></figcaption></figure>`;
+  document.querySelectorAll('.one').forEach(b=>b.onclick=()=>share([made[+b.dataset.i]]));
+  $('#outMsg').textContent='';$('#ship').hidden=true;show('out');
+});
+try{const v=JSON.parse(store.get('fxLabelManual')||'null');if(v){MF.forEach(k=>{if(k!=='mTam'&&v[k]!=null)$('#'+k).value=v[k]});if(v.mZip)mZip(v.mTam)}}catch(e){}
 
 KEY=store.get('fxLabelKey');if(KEY)load();else show('login');
 </script>
