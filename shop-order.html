@@ -346,7 +346,7 @@ const PRODUCTS={
       gallery:['kc/keycap-set.jpg','kc/keycap-tor.jpg','kc/keycap-kao.jpg','kc/keycap-tui.jpg','kc/col-1.jpg','kc/col-2.jpg','kc/col-4.jpg','kc/col-3.jpg','kc/col-5.jpg']}}
   ,letter:{name:'Fixtory Letter',sub:'พวงกุญแจตัวอักษรตัวโต',img:'letter.jpg'+IMG_V,from:69,perPiece:true/* เปิดขาย 20 พ.ย. 2569 (AU สั่งผ่าน PM) */,
     info:{summary:'พวงกุญแจตัวอักษรตัวโต มีชื่อเต็มฝังเรียบในเนื้อ เลือกสไตล์น่ารักหรือเท่ ตัวอักษรไทยหรืออังกฤษ และสีได้เอง แถมจี้ดอกไม้ทุกชิ้น',
-      points:['ออกแบบและดูภาพ 3 มิติบนหน้า Fixtory Letter แล้วกด "สั่งซื้อแบบนี้" รหัสแบบจะมาลงตะกร้าเอง','1–4 ชิ้น ชิ้นละ 69 บาท · 5–9 ชิ้น ชิ้นละ 55 บาท · 10 ชิ้นขึ้นไป ชิ้นละ 49 บาท (คิดรวมทุกชื่อในออเดอร์)','สูงประมาณ 6.5 ซม. หนา 5 มม.'],
+      points:['ออกแบบและดูภาพ 3 มิติบนหน้า Fixtory Letter แล้วกด "สั่งซื้อแบบนี้" รหัสแบบจะมาลงตะกร้าเอง','1–4 ชิ้น ชิ้นละ 69 บาท · 5–9 ชิ้น ชิ้นละ 55 บาท · 10 ชิ้นขึ้นไป ชิ้นละ 49 บาท เมื่อใช้รวมกันไม่เกิน 4 สี (เกิน 4 สี ชิ้นละ 55 บาท) · คิดรวมทุกชื่อในออเดอร์','สั่งหลายชื่อได้ในครั้งเดียว: แท็บ "สั่งหลายชื่อ" บนหน้า Fixtory Letter','สูงประมาณ 6.5 ซม. หนา 5 มม.'],
       spec:[['ขนาด','สูง ~6.5 ซม. · หนา 5 มม.'],['วัสดุ','PLA ด้าน 2 สี'],['ผลิต','ภายใน 1 วันทำการ']]}}
   ,switchframe:{name:'กรอบสวิตช์ไฟแบบคันโยก',sub:'Lever Switch Cover',img:'switchframe_poster_th.jpg'+IMG_V,from:199,
     info:{summary:'กรอบครอบสวิตช์ไฟแบบปุ่มกระดก เปลี่ยนเป็นคันโยกหัวกลม ดันขึ้นเปิด ดันลงปิด ติดด้วยเทป 2 หน้า ไม่ต้องเจาะ',
@@ -399,7 +399,11 @@ const PRODUCTS={
 const LETTER_DESIGN_URL='letter.html';   // หน้าออกแบบบนเว็บนี้เอง (เก็บรูปตัวอย่างแต่ละแบบไว้ใน localStorage ให้หน้านี้ดึงไปโชว์)
 const LETTER_PALETTE=[["Mercerized White","ขาวครีม","#E6E0CF"],["Honey","น้ำผึ้ง","#E8DFC0"],["Milkshake","ขาวมิลค์เชค","#DCCDAF"],["Vanilla","วานิลลา","#CFC3A8"],["Oat","ข้าวโอ๊ต","#CBBD9E"],["Soft Cream","ครีมแมตต์นุ่ม","#DCCFBE"],["Beige","เบจ","#E2CB9E"],["Amber Nude","อำพัน","#D1B3A0"],["Pink Frost","ชมพูขาว","#EADADA"],["Cream Pink","ชมพูครีม","#E8D8E0"],["Lotus Pink","ชมพูแป้งบัว","#EDB3BF"],["Rose Lilac","ชมพูโรส","#DCAED2"],["Peach Pink","ชมพูพีช","#D49A88"],["Rose Red","แดงโรส","#B8475A"],["Burgundy","เบอร์กันดี","#6E2430"],["Ceramic Orange","ส้มเซรามิก","#DDB79F"],["Pumpkin","ส้มฟักทอง","#E2923A"],["Lemon","เหลืองเลมอน","#E8E45A"],["Lime","เหลืองเขียว","#CCDC52"],["Sea Green","เขียวทะเล","#8CD9B9"],["Pine Green","เขียวสน","#459255"],["Emerald","เขียวมรกต","#24493A"],["Olive Green","เขียวมะกอก","#5C6650"],["Grey Green","เทาเขียว","#6E8384"],["Sky Blue","ฟ้า","#A8D8E4"],["Light Blue","ฟ้าอ่อน","#A8CDE0"],["Cobalt Blue","น้ำเงินโคบอลต์","#2E5B93"],["Purple","ม่วง","#9381B8"],["Lavender Mist","ม่วงหมอก","#C6B9C0"],["Mahogany","มะฮอกกานี","#83635A"],["Sandalwood","น้ำตาลไม้จันทน์","#A3896F"],["Pigeon Grey","เทานกพิราบ","#B2B1AC"],["Cool Grey","เทาเย็น","#C6C6C6"],["Dark Grey","เทาเข้ม","#787878"],["Graphite","เทากราไฟต์","#45464A"]];
 const LETTER_MAX=30;
-function letterUnit(n){return n>=10?49:n>=5?55:69}
+// 10 ชิ้นขึ้นไป ฿49 เฉพาะเมื่อทั้งออเดอร์ใช้สีรวมกันไม่เกิน 4 สี (สีพื้น + สีตัวอักษร ทุกชิ้นนับรวม) · เกิน 4 สี ฿55 — ต้องตรงกับ letterUnit ใน letter.html (AU อนุมัติ 8 ธ.ค. 2569)
+const LETTER_MAX_COLORS=4;
+function letterColorCount(){const s=new Set();letterCart.forEach(t=>{s.add(t.ink[0]);s.add(t.base[0])});return s.size}
+function letterUnit(n,c){if(c==null)c=letterColorCount();return n>=10?(c<=LETTER_MAX_COLORS?49:55):n>=5?55:69}
+function letterColorNote(){const n=letterCart.length,c=letterColorCount();return n>=10&&c>LETTER_MAX_COLORS?'ตอนนี้ใช้ '+c+' สี ถ้าลดเหลือไม่เกิน '+LETTER_MAX_COLORS+' สี จะได้ราคาชิ้นละ ฿49':''}
 function letterParse(raw){
   const code=String(raw||'').trim().replace(/\s+/g,'');const p=code.split('.');
   if(p.length!==5||p[0]!=='MN2')return null;
@@ -1043,11 +1047,12 @@ function renderConf(){
       el('div',{class:'pv-wrap'},
         el('figure',{class:'pv'},el('img',{src:'letter.jpg'+IMG_V,alt:'Fixtory Letter'})),
         el('div',{},
-          el('p',{class:'hint',style:'margin-top:0'},'ออกแบบชื่อ ตัวอักษรหลัก Font และสีบนหน้า Fixtory Letter แล้วกด "สั่งซื้อแบบนี้" แบบจะมาลงตะกร้าให้เอง สั่งหลายชื่อ: กลับไปออกแบบชิ้นต่อไปได้เลย ตะกร้าจำชิ้นเดิมไว้'),
+          el('p',{class:'hint',style:'margin-top:0'},'ออกแบบชื่อ ตัวอักษรหลัก Font และสีบนหน้า Fixtory Letter แล้วกด "สั่งซื้อแบบนี้" แบบจะมาลงตะกร้าให้เอง สั่งหลายชื่อ: ใช้แท็บ "สั่งหลายชื่อ" บนหน้าออกแบบ วางรายชื่อแล้วลงตะกร้าได้ทีเดียว'),
           el('a',{class:'btn primary full',style:'text-decoration:none',href:LETTER_DESIGN_URL+(saleRef?'?sale='+encodeURIComponent(saleRef):''),target:'_blank',rel:'noopener'},n?'ออกแบบชิ้นต่อไป':'ไปหน้าออกแบบ'),
           el('label',{class:'lbl',for:'letterCode'},'หรือวางรหัสแบบ',el('small',{},'ขึ้นต้นด้วย MN2.')),inp,
           el('button',{type:'button',class:'btn ghost full',style:'margin-top:8px',onclick:add},'+ เพิ่มลงตะกร้า'),
-          el('div',{class:'note'},'ราคาต่อชิ้นคิดจากจำนวนรวม: 1–4 ชิ้น ฿69 · 5–9 ชิ้น ฿55 · 10 ชิ้นขึ้นไป ฿49'+(n?' · ตอนนี้ '+n+' ชิ้น ชิ้นละ '+fmt(u):'')+' · แถมจี้ดอกไม้ทุกชิ้น'))));
+          el('div',{class:'note'},'ราคาต่อชิ้นคิดจากจำนวนรวม: 1–4 ชิ้น ฿69 · 5–9 ชิ้น ฿55 · 10 ชิ้นขึ้นไป ชิ้นละ ฿49 เมื่อใช้รวมกันไม่เกิน 4 สี (เกิน 4 สี ฿55)'+(n?' · ตอนนี้ '+n+' ชิ้น '+letterColorCount()+' สี ชิ้นละ '+fmt(u):'')+' · แถมจี้ดอกไม้ทุกชิ้น'),
+          letterColorNote()?el('div',{class:'note',style:'color:var(--accent-text,#A9572F);font-weight:600'},letterColorNote()):'')));
   }else if(current==='switchframe'){
     const n=sfCount(),u=sfUnit(Math.max(n,1));
     const inp=el('input',{type:'text',id:'sfCode',placeholder:'เช่น SF2.mln',autocomplete:'off',spellcheck:'false',style:'font-family:ui-monospace,Menlo,monospace'});
@@ -1307,7 +1312,8 @@ function renderCart(){
       el('div',{class:'step'},el('button',{type:'button','aria-label':'ลดจำนวน',onclick:()=>step(t,-1)},'−'),el('b',{},String(t.qty)),el('button',{type:'button','aria-label':'เพิ่มจำนวน',onclick:()=>step(t,1)},'+')))),
       el('div',{style:'white-space:nowrap'},fmt(clPrice(t.qty)),el('button',{type:'button',class:'x',onclick:()=>{clCart.splice(i,1);clSave();if(current==='clips')renderConf();renderCart()}},'ลบ'))))})}
   if(letterCart.length){const u=letterUnit(letterCart.length);letterCart.forEach((t,i)=>{c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},letterTile(t,64),el('div',{style:'min-width:0'},el('b',{},'Fixtory Letter · '+t.letter+' "'+t.name+'"'),el('div',{class:'hint',style:'margin:0'},'Font '+t.style+' · สีหลัก'+t.base[1]+' · สีชื่อ'+t.ink[1]))),
-    el('div',{style:'white-space:nowrap'},fmt(u),el('button',{type:'button',class:'x',onclick:()=>{letterCart.splice(i,1);letterSave();if(current==='letter')renderConf();renderCart()}},'ลบ'))))})}
+    el('div',{style:'white-space:nowrap'},fmt(u),el('button',{type:'button',class:'x',onclick:()=>{letterCart.splice(i,1);letterSave();if(current==='letter')renderConf();renderCart()}},'ลบ'))))});
+    if(letterColorNote())c.append(el('div',{class:'hint',style:'margin:2px 0 6px;color:var(--accent-text,#A9572F)'},'Fixtory Letter: '+letterColorNote()))}
   if(sfCart.length){const n=sfCount();
     const step=(t,d)=>{if(d>0&&sfCount()>=SF_MAX){showErr('กรอบสวิตช์ 10 ชิ้นขึ้นไป ทักแชตร้านเพื่อขอราคาได้เลย');return}t.qty+=d;if(t.qty<1)sfCart.splice(sfCart.indexOf(t),1);sfSave();if(current==='switchframe')renderConf();renderCart()};
     sfCart.forEach((t,i)=>{const u=sfUnit(n);c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},sfTile(t,64),el('div',{style:'min-width:0'},el('b',{},'กรอบสวิตช์ไฟ · '+t.frame[0]+' × '+t.stem[0]+' × '+t.ball[0]),el('div',{class:'hint',style:'margin:0'},(t.pair?'ชุดสีแนะนำ':'เลือกสีเอง')+' · '+t.qty+' ชิ้น × '+fmt(u)),
