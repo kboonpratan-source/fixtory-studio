@@ -775,6 +775,10 @@ const FIX={
 const XMAS_DECOR_IDS=[GH_ID,PM_ID,TC_ID,TS_ID];
 // ปิดอยู่ (XMAS_DECOR_OPEN=false): เอา 4 ชิ้นออกจากรายการสินค้า/เมนู และตะกร้า · ?p=<id> ไม่ลงตะกร้า · true = ทำงานเหมือนเดิมทุกอย่าง
 if(!XMAS_DECOR_OPEN)XMAS_DECOR_IDS.forEach(id=>{delete PRODUCTS[id];delete FIX[id]});
+// เปิด/ปิด Sip Buddy — ปิด 9 ธ.ค. 2569 (AU สั่ง: สินค้าลิขสิทธิ์ที่ต้องสมัครสมาชิก) · false = ไม่อยู่ในรายการ/เมนู/ตะกร้า และ ?sb= ไม่ลงตะกร้า · true = ทำงานเหมือนเดิมทุกอย่าง
+// ออเดอร์ Sip Buddy ที่ส่งเข้าระบบแล้วไม่กระทบ (หลังร้านทำต่อตามปกติ)
+const SIPBUDDY_OPEN=false;
+if(!SIPBUDDY_OPEN)delete PRODUCTS.sipbuddy;
 let fixCart=[];            // [{id,qty}] เรียงตามลำดับที่ใส่
 function fixCount(id){return fixCart.filter(x=>!id||x.id===id).reduce((a,b)=>a+b.qty,0)}
 function fixTotal(id){return fixCart.filter(x=>!id||x.id===id).reduce((a,x)=>a+FIX[x.id].price([{qty:x.qty}]),0)}
@@ -891,7 +895,7 @@ const params=new URLSearchParams(location.search);
 try{if(params.get('sale'))sessionStorage.setItem('fixtorySaleRef',params.get('sale'))}catch(e){}
 let saleRef='';try{saleRef=sessionStorage.getItem('fixtorySaleRef')||''}catch(e){}
 
-let current=PRODUCTS[params.get('p')]?params.get('p'):'sipbuddy';
+let current=PRODUCTS[params.get('p')]?params.get('p'):PRODUCTS.sipbuddy?'sipbuddy':(Object.keys(PRODUCTS).find(k=>!PRODUCTS[k].hidden)||Object.keys(PRODUCTS)[0]);
 let letterCart=[];         // Fixtory Letter: 1 รายการ = 1 ชิ้น (จำไว้ในเครื่อง ลูกค้าออกแบบทีละชิ้นแล้วกลับมาเพิ่มได้)
 try{(JSON.parse(localStorage.getItem('fxLetterCart')||'[]')||[]).forEach(c=>{const it=letterParse(c);if(it)letterCart.push(it)})}catch(e){}
 let sfCart=[];             // กรอบสวิตช์ไฟ: 1 รายการ = 1 แบบ (รหัส SF2.) + จำนวน (จำไว้ในเครื่อง)
@@ -937,11 +941,14 @@ function cartLoad(key,parse,enc,legacy,cart,max,count){
     raw.forEach(x=>{if(!Array.isArray(x))return;const [c,q]=x,d=parse(c);if(!d)return;const code=enc(d),n=Math.max(0,Math.min(max-count(),q|0));if(n<1)return;const ex=cart.find(y=>y.code===code);if(ex)ex.qty+=n;else cart.push({...d,code,qty:n})})}catch(e){cart.length=0}
 }
 cartLoad('fxClCart',clParse,clEncode,clFromLegacy,clCart,CL_MAXQTY,clCount);try{if(localStorage.getItem('fxClCart'))clSave()}catch(e){}
-cartLoad('fxSbCart',sbParse,sbEncode,sbFromLegacy,sbCart,SB_MAXQTY,sbCount);try{if(localStorage.getItem('fxSbCart'))sbSave()}catch(e){}
+if(SIPBUDDY_OPEN){cartLoad('fxSbCart',sbParse,sbEncode,sbFromLegacy,sbCart,SB_MAXQTY,sbCount);try{if(localStorage.getItem('fxSbCart'))sbSave()}catch(e){}}
+else{try{localStorage.removeItem('fxSbCart')}catch(e){}   // ตะกร้า Sip Buddy ที่ค้างในเครื่อง ตัดออกเงียบ ๆ
+  if(params.get('sb')||params.get('p')==='sipbuddy'){const a=$('#inapp');if(a)a.before(el('div',{class:'inapp',id:'notOpen',role:'status'},'สินค้านี้ยังไม่เปิดสั่งซื้อ'))
+    try{const u=new URL(location.href);u.searchParams.delete('sb');u.searchParams.delete('qty');u.searchParams.delete('p');history.replaceState(null,'',u)}catch(e){}}}
 if(params.get('cl')){addClCode(params.get('cl'),params.get('qty'),false);current='clips';
   // ลบ cl/qty ออกจาก URL ทันที รีเฟรชแล้วไม่เพิ่มซ้ำ (เหมือนน้องพับชู่)
   try{const u=new URL(location.href);u.searchParams.delete('cl');u.searchParams.delete('qty');u.searchParams.set('p','clips');history.replaceState(null,'',u)}catch(e){}}
-if(params.get('sb')){addSbCode(params.get('sb'),params.get('qty'),false);current='sipbuddy';
+if(SIPBUDDY_OPEN&&params.get('sb')){addSbCode(params.get('sb'),params.get('qty'),false);current='sipbuddy';
   // ลบ sb/qty ออกจาก URL ทันที รีเฟรชแล้วไม่เพิ่มซ้ำ (เหมือนน้องพับชู่)
   try{const u=new URL(location.href);u.searchParams.delete('sb');u.searchParams.delete('qty');u.searchParams.set('p','sipbuddy');history.replaceState(null,'',u)}catch(e){}}
 // น้องพับชู่ (PC1): อ่านตะกร้าในเครื่อง + ตะกร้าเก่า phapQty (6 สีพาสเทลเดิม) แปลงเป็นรหัส PC1 สีแนะนำ

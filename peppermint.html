@@ -8,6 +8,9 @@
 // เปิด/ปิดการสั่งซื้อหน้านี้ — ปิดชั่วคราว 30 พ.ย. 2569 (AU สั่ง) · วันเปิดขาย เปลี่ยนเป็น true ค่าเดียว (ปุ่มสั่งซื้อกลับมา + เอา noindex ออกให้เอง)
 const ORDER_OPEN=false;
 if(ORDER_OPEN){var rb=document.querySelector('meta[name="robots"]');if(rb)rb.remove()}
+else if(!/[?&]preview=1(&|$)/.test(location.search)){   // ปิดอยู่: ลูกค้าเปิดลิงก์ตรงแล้วไปหน้าแคตตาล็อกแทน (คง ?sale=) · ร้านดูหน้าได้ด้วย ?preview=1 (AU สั่ง 9 ธ.ค. 2569)
+  var _m=location.search.match(/[?&]sale=([^&#]*)/);location.replace('catalog'+(_m?'?sale='+_m[1]:''));
+}
 </script>
 <title>ถาดลูกอมเปปเปอร์มินต์ | Fixtory Studio</title>
 <meta name="description" content="ถาดลูกอมเปปเปอร์มินต์ ถาดกลมลายเกลียวลูกอมแดงขาว หูจับขาว 2 ข้าง สีตามรูป ฿499/ใบ (เฉพาะช่วงเทศกาล)">

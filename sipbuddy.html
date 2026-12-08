@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>
+// เปิด/ปิดการสั่งซื้อหน้านี้ — ปิด 9 ธ.ค. 2569 (AU สั่ง: เก็บสินค้าลิขสิทธิ์ที่ต้องสมัครสมาชิกไว้ก่อน) · เปิดกลับ: true ที่นี่ + SIPBUDDY_OPEN ใน shop-order.html + status live ในแคตตาล็อก
+const ORDER_OPEN=false;
+if(ORDER_OPEN){var rb=document.querySelector('meta[name="robots"]');if(rb)rb.remove()}
+else if(!/[?&]preview=1(&|$)/.test(location.search)){   // ปิดอยู่: ลูกค้าเปิดลิงก์ตรงแล้วไปหน้าแคตตาล็อกแทน (คง ?sale=) · ร้านดูหน้าได้ด้วย ?preview=1 (AU สั่ง 9 ธ.ค. 2569)
+  var _m=location.search.match(/[?&]sale=([^&#]*)/);location.replace('catalog'+(_m?'?sale='+_m[1]:''));
+}
+</script>
 <title>Sip Buddy · เลือกแบบที่ใส่กล่องนมรูปสัตว์ | Fixtory Studio</title>
 <meta name="description" content="Sip Buddy ที่ใส่กล่องนมและน้ำผลไม้รูปสัตว์ 13 แบบ พิมพ์เส้นสีรุ้ง ทุกใบไม่ซ้ำ เลือกสีหน้า Color Pop และสลักชื่อด้านหลังได้ สีเดียว 590 · Color Pop 690 · Color Pop + สลักชื่อ 790">
 <meta property="og:title" content="Sip Buddy · เลือกแบบ เลือกสีหน้า สลักชื่อ · Fixtory Studio">
