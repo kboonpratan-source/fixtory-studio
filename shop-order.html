@@ -911,12 +911,44 @@ try{(JSON.parse(localStorage.getItem('fxLetterCart')||'[]')||[]).forEach(c=>{con
 let sfCart=[];             // กรอบสวิตช์ไฟ: 1 รายการ = 1 แบบ (รหัส SF2.) + จำนวน (จำไว้ในเครื่อง)
 try{(JSON.parse(localStorage.getItem('fxSwitchCart')||'[]')||[]).forEach(([c,q])=>{const it=sfParse(c);if(it&&!sfCart.some(x=>x.code===it.code)){it.qty=Math.max(1,Math.min(SF_MAX,q|0));sfCart.push(it)}})}catch(e){}
 // ---------- ปลอกขวดยา 2 ขนาด (AU สั่ง 12 ธ.ค. 2569) · ราคาเดียวทุกช่องทาง · เลือกสีจาก KC_HEX 16 สี (ชุดเดียวกับหน้าอื่น) ----------
-// ยังไม่มีหน้าออกแบบ (งาน Design design-oilsleeve-page-20261212) → เลือกสี/ชื่อในหน้านี้เลย · ตะกร้าจำไว้ในเครื่อง fxOsCart
+// หน้าออกแบบ oilsleeve.html (ดูตัวอย่างสด) ส่งรหัส OS1. มาที่ ?p=oilsleeve|oilsleeve-short&os=<รหัส>&qty=<n>(&sale=) · ยังเลือกสี/ชื่อในหน้านี้ได้เหมือนเดิม · ตะกร้าจำไว้ในเครื่อง fxOsCart
+// บล็อก OSD คัดลอกมาจาก oilsleeve.html ทั้งบล็อก (ห้ามแก้ที่นี่ แก้ที่ oilsleeve.html แล้ว copy ใหม่) · ห่อใน OSD เพราะชื่อ osLabel ชนกับของหน้านี้
+const OSD=(()=>{
+  // ---- copied verbatim into shop-order.html (ปลอกขวดยา OILSLEEVE) — colours, code and price must match the order page (uses the page's existing KC_HEX) ----
+const OS_COLORS=Object.keys(KC_HEX);   // index (base 36, 1 ตัว) ใช้ในรหัส OS1
+const OS_SIZES={
+  l:{id:'oilsleeve',name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',price:129,bottle:'ขวดลูกกลิ้ง 8 ซีซี ทรงยาว',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ'},
+  s:{id:'oilsleeve-short',name:'ปลอกขวดยาเตี้ย',price:109,bottle:'ขวดแก้วฝาเกลียว 3 ซีซี',set:'ตัวปลอก + ฝา + ห่วงพวงกุญแจ'}
+};   // ราคาเดียวทุกจำนวน · ไม่รวมขวด
+const OS_MAXLEN=12;    // ชื่อบนป้าย (ขวดยาว) ภาษาอังกฤษ ≤12 ตัว ฟอนต์ Great Vibes
+const OS_MAXQTY=9;     // ≤9 ชุด/ออเดอร์ทางเว็บ (10+ ทักแชต)
+const OS_CHAT='https://www.facebook.com/share/1CoEGCMttn/';
+// รหัสแบบ: ขวดยาว OS1.l.<ตัวปลอก><ฝา><พื้นป้าย><ตัวอักษร>.<ชื่อ>  · ขวดเตี้ย OS1.s.<ตัวปลอก><ฝา>
+// สี = index b36 ใน KC_HEX · ตัวปลอกกับฝาสีเดียวกันได้ · พื้นป้ายกับตัวอักษรต้องไม่ซ้ำกัน · ชื่อ encodeURIComponent (ขวดยาวต้องมีชื่อ)
+// ลิงก์จากหน้าออกแบบ: shop-order.html?p=oilsleeve|oilsleeve-short&os=<รหัส>&qty=<n>(&sale=…)
+function osClean(t){return String(t||'').replace(/[^A-Za-z0-9 .'&-]/g,'').replace(/\s+/g,' ').trim().slice(0,OS_MAXLEN)}
+function osEncode(d){const c=k=>OS_COLORS.indexOf(d[k]).toString(36);
+  if(d.size==='s')return 'OS1.s.'+c('body')+c('cap');
+  return 'OS1.l.'+c('body')+c('cap')+c('plate')+c('ink')+'.'+encodeURIComponent(osClean(d.name))}
+function osParse(code){
+  code=String(code||'').trim();const N=OS_COLORS.length,ix=ch=>{const v=parseInt(ch,36);return v<N?OS_COLORS[v]:null};
+  let m=/^OS1\.s\.([0-9a-z])([0-9a-z])$/.exec(code);
+  if(m){const b=ix(m[1]),c=ix(m[2]);return b&&c?{size:'s',body:b,cap:c}:null}
+  m=/^OS1\.l\.([0-9a-z])([0-9a-z])([0-9a-z])([0-9a-z])\.(.+)$/.exec(code);if(!m)return null;
+  const b=ix(m[1]),c=ix(m[2]),p=ix(m[3]),k=ix(m[4]);if(!b||!c||!p||!k||p===k)return null;
+  let n;try{n=decodeURIComponent(m[5])}catch(e){return null}if(!n||n!==osClean(n))return null;
+  return {size:'l',body:b,cap:c,plate:p,ink:k,name:n};
+}
+function osPrice(size,n){return OS_SIZES[size].price*n}
+function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · ตัวปลอกสี'+d.body+' ฝาสี'+d.cap+(d.size==='l'?' · ป้ายสี'+d.plate+' ตัวอักษรสี'+d.ink+' · ชื่อ: '+d.name:'')}
+  // ---- end copy ----
+return {osParse,osEncode,osClean,OS_MAXLEN};})();
+const OS_DESIGN_URL='oilsleeve.html';
 const OS={oilsleeve:{name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',unit:129,img:'cat/oilsleeve-1.jpg',
     slots:[['body','สีตัวปลอก','น้ำตาล'],['cap','สีฝาครอบ','ทราย'],['plate','สีพื้นป้ายชื่อ','ดำ'],['ink','สีตัวอักษร','ขาว']],named:true},
   'oilsleeve-short':{name:'ปลอกขวดยาเตี้ย 3 ซีซี',unit:109,img:'cat/oilsleeve-short-1.jpg',
     slots:[['body','สีตัวปลอก','น้ำเงิน'],['cap','สีฝา','น้ำเงิน']],named:false}};
-const OS_MAX=30, OS_NAME_MAX=12, OS_NAME_RE=/^[A-Za-z][A-Za-z .'-]*$/;
+const OS_MAX=30, OS_NAME_MAX=12, OS_NAME_RE=/^[A-Za-z0-9 .'&-]*[A-Za-z0-9][A-Za-z0-9 .'&-]*$/;   // ตรงกับ osClean ของหน้าออกแบบ
 let osCart=[];             // [{id,body,cap,plate,ink,name,qty}]
 const osSel={};            // ตัวเลือกที่กำลังเลือกอยู่ แยกตามสินค้า
 function osDefault(id){const o={qty:1,name:''};OS[id].slots.forEach(([k,,d])=>o[k]=d);return o}
@@ -926,9 +958,20 @@ function osLabel(t){return OS[t.id].slots.map(([k,l])=>l+' '+t[k]).join(' · ')+
 function osKey(t){return [t.id].concat(OS[t.id].slots.map(([k])=>t[k]),[t.name||'']).join('|')}
 try{const raw=JSON.parse(localStorage.getItem('fxOsCart')||'[]');if(Array.isArray(raw))raw.forEach(x=>{if(!x||!OS[x.id])return;const t={id:x.id,qty:Math.max(1,Math.min(OS_MAX,x.qty|0)),name:OS[x.id].named?String(x.name||'').slice(0,OS_NAME_MAX):''};
   if(OS[x.id].slots.some(([k])=>!KC_HEX[x[k]]))return;OS[x.id].slots.forEach(([k])=>t[k]=x[k]);if(OS[x.id].named&&!OS_NAME_RE.test(t.name))return;if(osCount()+t.qty<=OS_MAX)osCart.push(t)})}catch(e){osCart=[]}
+function osCode(t){try{const d={size:t.id==='oilsleeve'?'l':'s',body:t.body,cap:t.cap,plate:t.plate,ink:t.ink,name:t.name};return OSD.osEncode(d)}catch(e){return ''}}
+function osImg(t){try{return localStorage.getItem('fxOsImg:'+osCode(t))||''}catch(e){return ''}}
+function addOsCode(code,q){const d=OSD.osParse(code);if(!d)return false;const id=d.size==='l'?'oilsleeve':'oilsleeve-short';
+  const t={id,qty:Math.max(1,Math.min(OS_MAX,parseInt(q,10)||1)),name:d.size==='l'?d.name:''};OS[id].slots.forEach(([k])=>t[k]=d[k]);
+  if(OS[id].named&&!OS_NAME_RE.test(t.name))return false;
+  t.qty=Math.min(t.qty,OS_MAX-osCount());if(t.qty<1)return false;
+  const ex=osCart.find(x=>osKey(x)===osKey(t));if(ex)ex.qty+=t.qty;else osCart.push(t);osSave();return id}
+if(params.get('os')){const id=addOsCode(params.get('os'),params.get('qty'));if(id)current=id;
+  // ลบ os/qty ออกจาก URL ทันที รีเฟรชแล้วไม่เพิ่มซ้ำ (เหมือนต้นคริสต์มาส)
+  try{const u=new URL(location.href);u.searchParams.delete('os');u.searchParams.delete('qty');if(id)u.searchParams.set('p',id);history.replaceState(null,'',u)}catch(e){}}
 function osTile(t,size){const P=OS[t.id],d=el('div',{style:'width:'+size+'px;height:'+size+'px;border-radius:10px;overflow:hidden;position:relative;flex:none;background:var(--sunk)'});
-  d.append(el('img',{src:P.img+IMG_V,alt:'',style:'width:100%;height:100%;object-fit:cover'}));
+  const im=osImg(t);d.append(el('img',{src:im||P.img+IMG_V,alt:'',style:'width:100%;height:100%;object-fit:'+(im?'contain':'cover')}));
   d.append(el('div',{style:'position:absolute;left:4px;bottom:4px;display:flex;gap:2px'},...P.slots.map(([k])=>el('i',{style:'width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1.5px #fff;background:'+KC_HEX[t[k]]}))));return d}
+function osDesignHref(id){const q=[];if(id==='oilsleeve-short')q.push('size=s');if(saleRef)q.push('sale='+encodeURIComponent(saleRef));return OS_DESIGN_URL+(q.length?'?'+q.join('&'):'')}
 function osConf(box,id){
   const P=OS[id],S=osSel[id]||(osSel[id]=osDefault(id)),n=osCount(id);
   const nm=P.named?el('input',{type:'text',id:'osName',maxlength:String(OS_NAME_MAX),autocomplete:'off',spellcheck:'false',placeholder:'เช่น Warrock',value:S.name}):null;
@@ -937,6 +980,8 @@ function osConf(box,id){
     el('div',{class:'pv-wrap'},
       el('figure',{class:'pv'},el('img',{src:P.img+IMG_V,alt:P.name,style:'cursor:zoom-in',onclick:()=>openDetail(id)})),
       el('div',{},
+        el('a',{class:'btn primary full',style:'text-decoration:none',href:osDesignHref(id),target:'_blank',rel:'noopener'},'ออกแบบ ดูตัวอย่างก่อนสั่ง'),
+        el('p',{class:'hint'},'หรือเลือกสี'+(P.named?'และใส่ชื่อ':'')+'ในหน้านี้ได้เลย'),
         ...P.slots.map(([k,l])=>el('div',{},el('span',{class:'lbl',style:k===P.slots[0][0]?'margin-top:0':''},l,el('small',{},S[k])),
           el('div',{class:'dots'},Object.keys(KC_HEX).map(c=>el('button',{type:'button',class:'dot',style:'background:'+KC_HEX[c],'aria-label':l+' '+c,'aria-pressed':String(S[k]===c),onclick:()=>{S[k]=c;renderConf()}}))))),
         nm?el('label',{class:'lbl',for:'osName'},'ชื่อบนป้าย',el('small',{},'ภาษาอังกฤษ ไม่เกิน '+OS_NAME_MAX+' ตัวอักษร · ตัวอักษรลายมือ')):null,nm,
@@ -947,7 +992,7 @@ function osConf(box,id){
     el('button',{type:'button',class:'btn primary full',onclick:()=>{
       const name=P.named?String(S.name||'').trim().replace(/\s+/g,' '):'';
       if(P.named&&!name){showErr('กรุณาใส่ชื่อบนป้าย');nm.focus();return}
-      if(P.named&&(name.length>OS_NAME_MAX||!OS_NAME_RE.test(name))){showErr('ชื่อบนป้ายใช้ตัวอักษรภาษาอังกฤษ ไม่เกิน '+OS_NAME_MAX+' ตัว');nm.focus();return}
+      if(P.named&&(name.length>OS_NAME_MAX||!OS_NAME_RE.test(name))){showErr('ชื่อบนป้ายใช้ตัวอักษรภาษาอังกฤษ ตัวเลข เว้นวรรค และ . \' & - ไม่เกิน '+OS_NAME_MAX+' ตัว');nm.focus();return}
       if(osCount()+S.qty>OS_MAX){showErr('สั่งมากกว่านี้ โปรดติดต่อร้านโดยตรง');return}
       const t={id,qty:S.qty,name};P.slots.forEach(([k])=>t[k]=S[k]);
       const ex=osCart.find(x=>osKey(x)===osKey(t));if(ex)ex.qty+=t.qty;else osCart.push(t);
@@ -1335,8 +1380,9 @@ function lines(){ // แต่ละชิ้น = 1 แถวใน Sheet (ต�
     const im=stImg(t.code);
     Object.defineProperty(it,'_pic',{value:im?{src:im,h:150}:{svg:stSVG(t,300),h:110},enumerable:false});out.push(it)}});
   osCart.forEach(t=>{const P=OS[t.id];for(let i=0;i<t.qty;i++){
-    const it={productName:P.name,detail:osLabel(t),price:P.unit+' บาท',priceValue:P.unit};
-    Object.defineProperty(it,'_pic',{value:{src:P.img+IMG_V,h:150},enumerable:false});out.push(it)}});
+    const code=osCode(t),it={productName:P.name,detail:osLabel(t)+(code?' · รหัส '+code:''),price:P.unit+' บาท',priceValue:P.unit};
+    const im=osImg(t);
+    Object.defineProperty(it,'_pic',{value:{src:im||P.img+IMG_V,h:150},enumerable:false});out.push(it)}});
   fixCart.forEach(t=>{const P=FIX[t.id];for(let i=0;i<t.qty;i++){
     const it={productName:P.name,detail:P.name,price:P.unit+' บาท',priceValue:P.unit};
     Object.defineProperty(it,'_pic',{value:{src:P.img+IMG_V,h:150},enumerable:false});out.push(it)}});
