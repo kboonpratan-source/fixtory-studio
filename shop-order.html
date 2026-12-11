@@ -392,6 +392,16 @@ const PRODUCTS={
       gallery:['cat/towel-santa-1.jpg']}}
   ,santastand:{name:'ที่วางมือถือ Santa Edition',sub:'ธีมคริสต์มาส',img:'santa-stand.svg'+IMG_V,from:199,perPiece:true,tag:'ฟรี! ใส่ชื่อได้',hidden:true/* ยังไม่เปิดขาย (รอ license + รูปจริง) — เปิดขายเมื่อไรให้ลบ hidden ออก */,
     info:{summary:'ที่วางมือถือธีมซานต้า สลักชื่อได้ฟรี (ไม่ใส่ก็ได้) ราคาเท่ากัน',points:['฿199 / ชิ้น · 2–3 ชิ้น ฿179 · 4–9 ชิ้น ฿169 · 10 ชิ้นขึ้นไป ฿119 (คิดรวมทั้งออเดอร์)','สลักชื่อฟรี ไม่บังคับ','สั่ง 20 ชิ้นขึ้นไป ทักแชตขอราคา'],spec:[]}}
+  ,oilsleeve:{name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',sub:'ขวดลูกกลิ้ง 8 ซีซี',img:'cat/oilsleeve-1.jpg'+IMG_V,from:129,perPiece:true,unit:'ชุด',tag:'ใส่ชื่อได้',
+    info:{summary:'ปลอกสวมขวดยาดมแบบลูกกลิ้ง มีฝาครอบ ป้ายชื่อของคุณ และห่วงพวงกุญแจ ห้อยกระเป๋าได้',
+      points:['ใช้กับขวดลูกกลิ้ง 8 ซีซี ทรงยาว (ไม่รวมขวด)','ในชุด: ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ · แพ็กซอง','เลือกสีตัวปลอก สีฝา สีพื้นป้าย และสีตัวอักษรได้ 16 สี','ชื่อภาษาอังกฤษ ไม่เกิน 12 ตัวอักษร ตัวอักษรลายมือ','ราคาเดียว ฿129 / ชุด'],
+      spec:[['ใช้กับ','ขวดลูกกลิ้ง 8 ซีซี ทรงยาว'],['ในชุด','ตัวปลอก · ฝาครอบ · ป้ายชื่อ · ห่วงพวงกุญแจ'],['ไม่รวม','ขวด'],['แพ็ก','ซอง'],['ที่มาของแบบ','ออกแบบและผลิตโดย Fixtory Studio']],
+      gallery:['cat/oilsleeve-1.jpg']}}
+  ,'oilsleeve-short':{name:'ปลอกขวดยาเตี้ย 3 ซีซี',sub:'ขวดแก้วฝาเกลียว 3 ซีซี',img:'cat/oilsleeve-short-1.jpg'+IMG_V,from:109,perPiece:true,unit:'ชุด',
+    info:{summary:'ปลอกสวมขวดยาเตี้ยแบบฝาเกลียว มีฝาและห่วงพวงกุญแจ พกง่าย ห้อยกระเป๋าได้',
+      points:['ใช้กับขวดแก้วฝาเกลียว 3 ซีซี (ไม่รวมขวด)','ในชุด: ตัวปลอก + ฝา + ห่วงพวงกุญแจ · แพ็กซอง','เลือกสีตัวปลอกและสีฝาได้ 16 สี','ราคาเดียว ฿109 / ชุด'],
+      spec:[['ใช้กับ','ขวดแก้วฝาเกลียว 3 ซีซี'],['ในชุด','ตัวปลอก · ฝา · ห่วงพวงกุญแจ'],['ไม่รวม','ขวด'],['แพ็ก','ซอง'],['ที่มาของแบบ','ออกแบบและผลิตโดย Fixtory Studio']],
+      gallery:['cat/oilsleeve-short-1.jpg','cat/oilsleeve-short-2.jpg']}}
   ,clips:{name:'คลิปหนีบเอกสาร',sub:'เซ็ต 20 อัน',img:'clips.jpg'+IMG_V,from:99,perPiece:true,unit:'เซ็ต',
     info:{summary:'คลิปหนีบเอกสารมีป้ายบอก ช่วยแยกเอกสารง่าย และชี้จุดที่ต้องลงนามให้ชัด มาพร้อมกล่องเก็บ',points:['1 เซ็ต 20 อัน: "โปรดลงนาม" 11 อัน และ "เอกสารแนบ 1–9" หมายเลขละ 1 อัน','เลือกสีคลิปและสีตัวอักษรได้ 16 สี','สลักชื่อหรือข้อความด้านหลังได้ ฟรี','มีกล่องเก็บคลิป','ออกแบบบนหน้าคลิปหนีบเอกสาร แล้วกด "สั่งซื้อแบบนี้" ลงตะกร้าได้เลย · เซ็ตละ ฿99 · 10 เซ็ตขึ้นไป ทักแชต'],spec:[['วัสดุ','PLA'],['ระยะเวลาผลิต','1 วัน'],['ที่มาของแบบ','ร้านออกแบบเอง']]}}
 };
@@ -900,6 +910,49 @@ let letterCart=[];         // Fixtory Letter: 1 รายการ = 1 ชิ้
 try{(JSON.parse(localStorage.getItem('fxLetterCart')||'[]')||[]).forEach(c=>{const it=letterParse(c);if(it)letterCart.push(it)})}catch(e){}
 let sfCart=[];             // กรอบสวิตช์ไฟ: 1 รายการ = 1 แบบ (รหัส SF2.) + จำนวน (จำไว้ในเครื่อง)
 try{(JSON.parse(localStorage.getItem('fxSwitchCart')||'[]')||[]).forEach(([c,q])=>{const it=sfParse(c);if(it&&!sfCart.some(x=>x.code===it.code)){it.qty=Math.max(1,Math.min(SF_MAX,q|0));sfCart.push(it)}})}catch(e){}
+// ---------- ปลอกขวดยา 2 ขนาด (AU สั่ง 12 ธ.ค. 2569) · ราคาเดียวทุกช่องทาง · เลือกสีจาก KC_HEX 16 สี (ชุดเดียวกับหน้าอื่น) ----------
+// ยังไม่มีหน้าออกแบบ (งาน Design design-oilsleeve-page-20261212) → เลือกสี/ชื่อในหน้านี้เลย · ตะกร้าจำไว้ในเครื่อง fxOsCart
+const OS={oilsleeve:{name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',unit:129,img:'cat/oilsleeve-1.jpg',
+    slots:[['body','สีตัวปลอก','น้ำตาล'],['cap','สีฝาครอบ','ทราย'],['plate','สีพื้นป้ายชื่อ','ดำ'],['ink','สีตัวอักษร','ขาว']],named:true},
+  'oilsleeve-short':{name:'ปลอกขวดยาเตี้ย 3 ซีซี',unit:109,img:'cat/oilsleeve-short-1.jpg',
+    slots:[['body','สีตัวปลอก','น้ำเงิน'],['cap','สีฝา','น้ำเงิน']],named:false}};
+const OS_MAX=30, OS_NAME_MAX=12, OS_NAME_RE=/^[A-Za-z][A-Za-z .'-]*$/;
+let osCart=[];             // [{id,body,cap,plate,ink,name,qty}]
+const osSel={};            // ตัวเลือกที่กำลังเลือกอยู่ แยกตามสินค้า
+function osDefault(id){const o={qty:1,name:''};OS[id].slots.forEach(([k,,d])=>o[k]=d);return o}
+function osCount(id){return osCart.filter(x=>!id||x.id===id).reduce((a,b)=>a+b.qty,0)}
+function osSave(){try{if(osCart.length)localStorage.setItem('fxOsCart',JSON.stringify(osCart));else localStorage.removeItem('fxOsCart')}catch(e){}}
+function osLabel(t){return OS[t.id].slots.map(([k,l])=>l+' '+t[k]).join(' · ')+(t.name?' · ชื่อ: '+t.name:'')}
+function osKey(t){return [t.id].concat(OS[t.id].slots.map(([k])=>t[k]),[t.name||'']).join('|')}
+try{const raw=JSON.parse(localStorage.getItem('fxOsCart')||'[]');if(Array.isArray(raw))raw.forEach(x=>{if(!x||!OS[x.id])return;const t={id:x.id,qty:Math.max(1,Math.min(OS_MAX,x.qty|0)),name:OS[x.id].named?String(x.name||'').slice(0,OS_NAME_MAX):''};
+  if(OS[x.id].slots.some(([k])=>!KC_HEX[x[k]]))return;OS[x.id].slots.forEach(([k])=>t[k]=x[k]);if(OS[x.id].named&&!OS_NAME_RE.test(t.name))return;if(osCount()+t.qty<=OS_MAX)osCart.push(t)})}catch(e){osCart=[]}
+function osTile(t,size){const P=OS[t.id],d=el('div',{style:'width:'+size+'px;height:'+size+'px;border-radius:10px;overflow:hidden;position:relative;flex:none;background:var(--sunk)'});
+  d.append(el('img',{src:P.img+IMG_V,alt:'',style:'width:100%;height:100%;object-fit:cover'}));
+  d.append(el('div',{style:'position:absolute;left:4px;bottom:4px;display:flex;gap:2px'},...P.slots.map(([k])=>el('i',{style:'width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1.5px #fff;background:'+KC_HEX[t[k]]}))));return d}
+function osConf(box,id){
+  const P=OS[id],S=osSel[id]||(osSel[id]=osDefault(id)),n=osCount(id);
+  const nm=P.named?el('input',{type:'text',id:'osName',maxlength:String(OS_NAME_MAX),autocomplete:'off',spellcheck:'false',placeholder:'เช่น Warrock',value:S.name}):null;
+  if(nm)nm.addEventListener('input',()=>{S.name=nm.value});
+  box.append(
+    el('div',{class:'pv-wrap'},
+      el('figure',{class:'pv'},el('img',{src:P.img+IMG_V,alt:P.name,style:'cursor:zoom-in',onclick:()=>openDetail(id)})),
+      el('div',{},
+        ...P.slots.map(([k,l])=>el('div',{},el('span',{class:'lbl',style:k===P.slots[0][0]?'margin-top:0':''},l,el('small',{},S[k])),
+          el('div',{class:'dots'},Object.keys(KC_HEX).map(c=>el('button',{type:'button',class:'dot',style:'background:'+KC_HEX[c],'aria-label':l+' '+c,'aria-pressed':String(S[k]===c),onclick:()=>{S[k]=c;renderConf()}}))))),
+        nm?el('label',{class:'lbl',for:'osName'},'ชื่อบนป้าย',el('small',{},'ภาษาอังกฤษ ไม่เกิน '+OS_NAME_MAX+' ตัวอักษร · ตัวอักษรลายมือ')):null,nm,
+        el('span',{class:'lbl'},'จำนวน',el('small',{},'฿'+P.unit+' / ชุด ราคาเดียว')),
+        el('div',{class:'step'},el('button',{type:'button','aria-label':'ลดจำนวน',onclick:()=>{if(S.qty>1){S.qty--;renderConf()}}},'−'),el('b',{},String(S.qty)),
+          el('button',{type:'button','aria-label':'เพิ่มจำนวน',onclick:()=>{if(osCount()+S.qty>=OS_MAX){showErr('สั่งมากกว่านี้ โปรดติดต่อร้านโดยตรง');return}S.qty++;renderConf()}},'+')),
+        el('p',{class:'hint'},'ไม่รวมขวด · แพ็กซอง'+(P.named?' · ชื่อต่างกันในแต่ละชุด: เพิ่มลงตะกร้าทีละชื่อ':'')+(n?' · ในตะกร้าตอนนี้ '+n+' ชุด':'')))),
+    el('button',{type:'button',class:'btn primary full',onclick:()=>{
+      const name=P.named?String(S.name||'').trim().replace(/\s+/g,' '):'';
+      if(P.named&&!name){showErr('กรุณาใส่ชื่อบนป้าย');nm.focus();return}
+      if(P.named&&(name.length>OS_NAME_MAX||!OS_NAME_RE.test(name))){showErr('ชื่อบนป้ายใช้ตัวอักษรภาษาอังกฤษ ไม่เกิน '+OS_NAME_MAX+' ตัว');nm.focus();return}
+      if(osCount()+S.qty>OS_MAX){showErr('สั่งมากกว่านี้ โปรดติดต่อร้านโดยตรง');return}
+      const t={id,qty:S.qty,name};P.slots.forEach(([k])=>t[k]=S[k]);
+      const ex=osCart.find(x=>osKey(x)===osKey(t));if(ex)ex.qty+=t.qty;else osCart.push(t);
+      osSave();S.qty=1;S.name='';hideErr();renderConf();renderCart();$('#cart').scrollIntoView({behavior:'smooth',block:'center'})}},'+ เพิ่มลงตะกร้า'));
+}
 let santaCart=[];          // ที่วางมือถือ Santa: 1 รายการ = 1 ชิ้น {name}
 let santaSel={qty:1,name:''};
 const SANTA_MAX=19;          // 20 ชิ้นขึ้นไป ให้ทักแชตขอราคา (ราคาภายใน ไม่ขึ้นเว็บ)
@@ -1029,6 +1082,8 @@ function renderConf(){
         if(santaCart.length+santaSel.qty>SANTA_MAX){showErr('สั่ง 20 ชิ้นขึ้นไป ทักแชตขอราคาได้เลย');return}
         const t=(santaSel.name||'').trim();for(let i=0;i<santaSel.qty;i++)santaCart.push({name:t});
         santaSel={qty:1,name:''};hideErr();renderConf();renderCart();$('#cart').scrollIntoView({behavior:'smooth',block:'center'})}},'+ เพิ่มลงตะกร้า'));
+  }else if(OS[current]){
+    osConf(box,current);
   }else if(current==='clips'){
     // คลิปหนีบเอกสาร: เลือกสีคลิป + สีตัวอักษร (KC_HEX 16 สี) และข้อความสลักบนหน้า clips.html แล้วกด "สั่งซื้อแบบนี้" แบบลงตะกร้าเอง (แบบน้องพับชู่) · 10 เซ็ตขึ้นไป ทักแชต
     const n=clCount();
@@ -1279,6 +1334,9 @@ function lines(){ // แต่ละชิ้น = 1 แถวใน Sheet (ต�
     const it={productName:'ต้นคริสต์มาสเกล็ดหิมะ',detail:stLabel(t)+' · รหัส '+t.code,price:ST_UNIT+' บาท',priceValue:ST_UNIT};
     const im=stImg(t.code);
     Object.defineProperty(it,'_pic',{value:im?{src:im,h:150}:{svg:stSVG(t,300),h:110},enumerable:false});out.push(it)}});
+  osCart.forEach(t=>{const P=OS[t.id];for(let i=0;i<t.qty;i++){
+    const it={productName:P.name,detail:osLabel(t),price:P.unit+' บาท',priceValue:P.unit};
+    Object.defineProperty(it,'_pic',{value:{src:P.img+IMG_V,h:150},enumerable:false});out.push(it)}});
   fixCart.forEach(t=>{const P=FIX[t.id];for(let i=0;i<t.qty;i++){
     const it={productName:P.name,detail:P.name,price:P.unit+' บาท',priceValue:P.unit};
     Object.defineProperty(it,'_pic',{value:{src:P.img+IMG_V,h:150},enumerable:false});out.push(it)}});
@@ -1298,7 +1356,7 @@ function shipFee(){return $('#selfDeliver').checked||!lines().length?0:SHIP_FEE_
 function renderCart(){
   const c=$('#cart');c.replaceChildren();
   const phapN=pcCount();
-  if(!phapN&&!sbCount()&&!kcCart.length&&!clCount()&&!letterCart.length&&!sfCart.length&&!santaCart.length&&!npCart.length&&!xmCart.length&&!stCount()&&!fixCount()){c.append(el('p',{class:'empty'},'ยังไม่มีสินค้าในตะกร้า'))}
+  if(!phapN&&!sbCount()&&!kcCart.length&&!clCount()&&!letterCart.length&&!sfCart.length&&!santaCart.length&&!npCart.length&&!xmCart.length&&!stCount()&&!fixCount()&&!osCount()){c.append(el('p',{class:'empty'},'ยังไม่มีสินค้าในตะกร้า'))}
   if(phapN){
     const step=(t,d)=>{if(d>0&&pcCount()>=PC_MAXQTY){showErr('น้องพับชู่ 10 ชิ้นขึ้นไป ทักแชตร้านเพื่อขอราคาได้เลย');return}if(d>0&&totalPieces()>=MAX_PIECES){showErr('สั่งมากกว่า '+MAX_PIECES+' ชิ้น โปรดติดต่อร้านโดยตรง');return}hideErr();t.qty+=d;if(t.qty<1)pcCart.splice(pcCart.indexOf(t),1);pcSave();if(current==='phapchoo')renderConf();renderCart()};
     pcCart.forEach((t,i)=>{c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},pcTile(t,64),el('div',{style:'min-width:0'},el('b',{},'น้องพับชู่ · สีตัว'+t.color),el('div',{class:'hint',style:'margin:0'},'รหัส '+t.code+' · '+t.qty+' ชิ้น'),
@@ -1310,6 +1368,11 @@ function renderCart(){
     sbCart.forEach((t,i)=>{const u=sbUnit(t.opt);c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},sbTile(t,64),el('div',{style:'min-width:0'},el('b',{},'Sip Buddy · '+String(t.design+1).padStart(2,'0')+' '+SB_DESIGNS[t.design]),el('div',{class:'hint',style:'margin:0;overflow-wrap:anywhere'},SB_OPTS[t.opt][0]+(t.face?' · สีหน้า'+t.face:'')+(t.name?' · ชื่อ "'+t.name+'"':'')+' · '+t.qty+' ชิ้น × '+fmt(u)),
       el('div',{class:'step'},el('button',{type:'button','aria-label':'ลดจำนวน',onclick:()=>step(t,-1)},'−'),el('b',{},String(t.qty)),el('button',{type:'button','aria-label':'เพิ่มจำนวน',onclick:()=>step(t,1)},'+')))),
       el('div',{style:'white-space:nowrap'},fmt(u*t.qty),el('button',{type:'button',class:'x',onclick:()=>{sbCart.splice(i,1);sbSave();if(current==='sipbuddy')renderConf();renderCart()}},'ลบ'))))})}
+  if(osCart.length){
+    const step=(t,d)=>{if(d>0&&osCount()>=OS_MAX){showErr('สั่งมากกว่านี้ โปรดติดต่อร้านโดยตรง');return}hideErr();t.qty+=d;if(t.qty<1)osCart.splice(osCart.indexOf(t),1);osSave();if(OS[current])renderConf();renderCart()};
+    osCart.forEach((t,i)=>{const P=OS[t.id];c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},osTile(t,64),el('div',{style:'min-width:0'},el('b',{},P.name),el('div',{class:'hint',style:'margin:0'},osLabel(t)),
+      el('div',{class:'step'},el('button',{type:'button','aria-label':'ลดจำนวน',onclick:()=>step(t,-1)},'−'),el('b',{},String(t.qty)),el('button',{type:'button','aria-label':'เพิ่มจำนวน',onclick:()=>step(t,1)},'+')))),
+      el('div',{style:'white-space:nowrap'},fmt(P.unit*t.qty),el('button',{type:'button',class:'x',onclick:()=>{osCart.splice(i,1);osSave();if(OS[current])renderConf();renderCart()}},'ลบ'))))})}
   if(santaCart.length){const u=santaUnit(santaCart.length);
     santaCart.forEach((t,i)=>c.append(el('div',{class:'cart-item'},el('div',{},el('b',{},'ที่วางมือถือ Santa Edition'),el('div',{class:'hint',style:'margin:0'},t.name?'สลักชื่อ: '+t.name:'ไม่สลักชื่อ')),
       el('div',{style:'white-space:nowrap'},fmt(u),el('button',{type:'button',class:'x',onclick:()=>{santaCart.splice(i,1);if(current==='santastand')renderConf();renderCart()}},'ลบ')))))}
@@ -1602,7 +1665,7 @@ $('#slipBtn').addEventListener('click',async()=>{if(!slipData||!lastOrder||!last
   catch(e){btn.textContent='ส่งแล้ว';slipMsg('ส่งสลิปแล้ว แต่ระบบยืนยันกลับไม่ได้ ถ้าร้านไม่ได้รับจะทักกลับไปค่ะ','ok');return}
   if(data&&data.result==='success'){btn.textContent='ส่งสลิปแล้ว ✓';slipMsg('ร้านได้รับสลิปแล้ว จะตรวจยอดและเริ่มผลิตให้ค่ะ ถ้าโอนเพิ่มเลือกรูปใหม่แล้วส่งได้อีก','ok');slipData=null;$('#slipFile').value='';return}
   btn.disabled=false;btn.textContent='ลองส่งอีกครั้ง';slipMsg('ส่งสลิปไม่สำเร็จ: '+((data&&data.message)||'ลองใหม่อีกครั้ง')+' หรือส่งทาง TikTok / Facebook แทนได้','bad')});
-$('#againBtn').addEventListener('click',()=>{pcCart=[];pcSave();sbCart=[];sbSave();kcCart=[];kcSave();santaCart=[];clCart=[];clSave();letterCart=[];letterSave();sfCart=[];sfSave();npCart=[];npSave();xmCart=[];xmSave();stCart=[];stSave();fixCart=[];fixSave();$('#doneView').hidden=true;$('#formView').hidden=false;$('#bar').hidden=false;renderConf();renderCart();scrollTo({top:0})});
+$('#againBtn').addEventListener('click',()=>{osCart=[];osSave();pcCart=[];pcSave();sbCart=[];sbSave();kcCart=[];kcSave();santaCart=[];clCart=[];clSave();letterCart=[];letterSave();sfCart=[];sfSave();npCart=[];npSave();xmCart=[];xmSave();stCart=[];stSave();fixCart=[];fixSave();$('#doneView').hidden=true;$('#formView').hidden=false;$('#bar').hidden=false;renderConf();renderCart();scrollTo({top:0})});
 
 renderTabs();renderConf();renderCart();
 </script>
