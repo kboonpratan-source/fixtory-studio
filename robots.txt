@@ -1,0 +1,59 @@
+# Fixtory Studio — https://fixtory-studio.pages.dev
+# ยินดีให้เสิร์ชเอนจินและผู้ช่วย AI ทุกเจ้าอ่านหน้าร้าน (แคตตาล็อก หน้าสินค้า เกี่ยวกับร้าน)
+# ปิดเฉพาะหน้าหลังร้าน หน้าของลูกค้าแต่ละคน และสินค้าที่ปิดขายอยู่
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /agents
+Disallow: /dashboard
+Disallow: /insights
+Disallow: /labels
+Disallow: /ops
+Disallow: /orders
+Disallow: /reviews
+Disallow: /review
+Disallow: /track
+Disallow: /shop-order-next
+Disallow: /api/
+Disallow: /tools/
+Disallow: /sipbuddy
+Disallow: /gingerhouse
+Disallow: /peppermint
+Disallow: /towel-cocoa
+Disallow: /towel-santa
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+Disallow: /agents
+Disallow: /dashboard
+Disallow: /insights
+Disallow: /labels
+Disallow: /ops
+Disallow: /orders
+Disallow: /reviews
+Disallow: /review
+Disallow: /track
+Disallow: /shop-order-next
+Disallow: /api/
+Disallow: /tools/
+Disallow: /sipbuddy
+Disallow: /gingerhouse
+Disallow: /peppermint
+Disallow: /towel-cocoa
+Disallow: /towel-santa
+
+Sitemap: https://fixtory-studio.pages.dev/sitemap.xml
