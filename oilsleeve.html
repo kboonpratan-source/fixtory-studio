@@ -138,6 +138,14 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
 .size span { font-size: 12.5px; color: var(--muted); }
 .size em { font-style: normal; font-weight: 600; color: var(--accent-text); font-variant-numeric: tabular-nums; }
 .size[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--accent); background: var(--sunk); }
+.btl { display: flex; align-items: center; gap: 12px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 14px; padding: 10px 12px; cursor: pointer; }
+.btl:has(input:checked) { box-shadow: inset 0 0 0 2.5px var(--accent); background: var(--sunk); }
+.btl input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--accent); }
+.btl .bt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; line-height: 1.4; }
+.btl .bt b { font-size: 15px; }
+.btl .bt b em { font-style: normal; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.btl .bt span { font-size: 12.5px; color: var(--muted); }
+.btl img { flex: none; width: 45px; height: 96px; display: block; }   /* รูป 300×640 ทั้งสองขนาด แสดงสูงเท่ากัน = เห็นขนาดขวดต่างกันจริง (ไม่ยืด) */
 .lin input#nm { font-family: "Great Vibes", "DM Sans", cursive; font-size: 26px; font-weight: 400; padding-block: 4px; }
 </style>
 </head>
@@ -147,7 +155,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
     <span class="brand"><svg viewBox="0 0 40 58" aria-hidden="true"><rect x="15.5" y="0" width="9" height="4.5" rx="1.6" fill="#C4714A"/><rect x="18" y="4" width="4" height="3.5" fill="#A85E3B"/><path d="M20 7.5L36 16.5L20 25.5L4 16.5Z" fill="#C97A53"/><path d="M4 16.5L20 25.5V28.5L4 19.5Z" fill="#A85E3B"/><path d="M36 16.5L20 25.5V28.5L36 19.5Z" fill="#B66A43"/><path d="M4 24.0L20 33.0L36 24.0V28.2L20 37.2L4 28.2Z" fill="#B4663F"/><path d="M4 29.2L20 38.2L36 29.2V33.4L20 42.4L4 33.4Z" fill="#9A5737"/><path d="M4 34.4L20 43.4L36 34.4V38.6L20 47.6L4 38.6Z" fill="#7C4830"/><path d="M4 39.6L20 48.6L36 39.6V43.8L20 52.8L4 43.8Z" fill="#5E3A2A"/><path d="M4 44.8L20 53.8L36 44.8V49.0L20 58.0L4 49.0Z" fill="#432D24"/></svg>FIXTORY<em>.STUDIO</em></span>
     <h1>ปลอกขวดยาดม · ใส่ชื่อได้</h1>
     <p class="lede">ปลอกพวงกุญแจสำหรับขวดยาดม มีฝาครอบและห่วงพวงกุญแจ เลือกขนาด เลือกสีตัวปลอกและฝาเอง แบบขวดยาวใส่ชื่อบนป้ายด้านหน้าได้ หรือกด 🎲 ให้สุ่มสีให้</p>
-    <span class="tag">ไม่รวมขวด · ร้านออกแบบเอง</span>
+    <span class="tag">ร้านออกแบบเอง</span>
   </header>
   <div class="app">
     <section class="viz" aria-label="ภาพตัวอย่าง">
@@ -170,6 +178,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
           <button type="button" class="size" data-s="l" aria-pressed="true"><b>ขวดยาว · ใส่ชื่อ</b><span>ขวดลูกกลิ้ง 8 ซีซี</span><em>฿129</em></button>
           <button type="button" class="size" data-s="s" aria-pressed="false"><b>ขวดเตี้ย</b><span>ขวดแก้วฝาเกลียว 3 ซีซี · ไม่ใส่ชื่อ</span><em>฿109</em></button>
         </div>
+        <label class="btl" for="btl"><input type="checkbox" id="btl"><span class="bt"><b>รับขวดยาด้วย <em id="btlPrice">+฿65 / ชุด</em></b><span id="btlNote">ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก</span></span><img id="btlImg" src="cat/bottle-8cc.png" width="45" height="96" alt="ขวดยาดมลูกกลิ้ง 8 ซีซี"></label>
       </div>
       <div class="step">
         <div class="step-t"><i>2</i>สี <span class="hint">กดชุดสีแนะนำ หรือเลือกเองทีละส่วน</span></div>
@@ -207,7 +216,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
       <ul>
         <li><b>ขวดยาว ใส่ชื่อ ฿129 / ชุด</b>: ใช้กับขวดลูกกลิ้ง 8 ซีซี ทรงยาว · ในชุดมีตัวปลอก ฝาครอบ ป้ายชื่อ และห่วงพวงกุญแจ</li>
         <li><b>ขวดเตี้ย ฿109 / ชุด</b>: ใช้กับขวดแก้วฝาเกลียว 3 ซีซี · ในชุดมีตัวปลอก ฝา และห่วงพวงกุญแจ · ไม่ใส่ชื่อ</li>
-        <li>ไม่รวมขวด · แพ็กใส่ซองพร้อมให้</li>
+        <li>ไม่รวมขวด · ติ๊ก "รับขวดยาด้วย" เพิ่มได้ (ขวดยาว +฿65 / ขวดเตี้ย +฿25 ต่อชุด) · แพ็กใส่ซองพร้อมให้</li>
       </ul>
       <dl class="spec"><dt>เลือกสีได้</dt><dd>16 สี ทุกส่วน</dd><dt>ที่มาของแบบ</dt><dd>ร้านออกแบบเอง</dd></dl>
     </div>
@@ -235,30 +244,33 @@ const KC_HEX={"ฟ้า":"#7FC4E0","ชมพู":"#EFA9C6","ม่วง":"#B7
   // ---- copied verbatim into shop-order.html (ปลอกขวดยา OILSLEEVE) — colours, code and price must match the order page (uses the page's existing KC_HEX) ----
 const OS_COLORS=Object.keys(KC_HEX);   // index (base 36, 1 ตัว) ใช้ในรหัส OS1
 const OS_SIZES={
-  l:{id:'oilsleeve',name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',price:129,bottle:'ขวดลูกกลิ้ง 8 ซีซี ทรงยาว',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ'},
-  s:{id:'oilsleeve-short',name:'ปลอกขวดยาเตี้ย',price:109,bottle:'ขวดแก้วฝาเกลียว 3 ซีซี',set:'ตัวปลอก + ฝา + ห่วงพวงกุญแจ'}
-};   // ราคาเดียวทุกจำนวน · ไม่รวมขวด
+  l:{id:'oilsleeve',name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',price:129,bottle:'ขวดลูกกลิ้ง 8 ซีซี ทรงยาว',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:65,bImg:'cat/bottle-8cc.png',bAlt:'ขวดยาดมลูกกลิ้ง 8 ซีซี',bNote:'ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก'},
+  s:{id:'oilsleeve-short',name:'ปลอกขวดยาเตี้ย',price:109,bottle:'ขวดแก้วฝาเกลียว 3 ซีซี',set:'ตัวปลอก + ฝา + ห่วงพวงกุญแจ',bPrice:25,bImg:'cat/bottle-3cc.png',bAlt:'ขวดยา 3 ซีซี',bNote:'ขวดยาพร้อมใช้ ใส่มาในปลอก'}
+};   // ราคาเดียวทุกจำนวน · ไม่รวมขวด · ติ๊ก "รับขวดยาด้วย" บวก bPrice ต่อชุด (AU 12 ธ.ค.: ตัวเลือกของสินค้าเดิม ไม่ใช่สินค้าแยก → ชุดละ 194 / 134)
 const OS_MAXLEN=12;    // ชื่อบนป้าย (ขวดยาว) ภาษาอังกฤษ ≤12 ตัว ฟอนต์ Great Vibes
 const OS_MAXQTY=9;     // ≤9 ชุด/ออเดอร์ทางเว็บ (10+ ทักแชต)
 const OS_CHAT='https://www.facebook.com/share/1CoEGCMttn/';
-// รหัสแบบ: ขวดยาว OS1.l.<ตัวปลอก><ฝา><พื้นป้าย><ตัวอักษร>.<ชื่อ>  · ขวดเตี้ย OS1.s.<ตัวปลอก><ฝา>
+// รหัสแบบ: ขวดยาว OS1.l.<ตัวปลอก><ฝา><พื้นป้าย><ตัวอักษร>.<ชื่อ>  · ขวดเตี้ย OS1.s.<ตัวปลอก><ฝา>  · รับขวดยาด้วย = ต่อท้าย .b (รหัสเก่าไม่มี .b ยังอ่านได้ = ไม่รับขวด)
+// จุดในชื่อเข้ารหัสเป็น %2E เพื่อให้ .b ท้ายรหัสไม่ปนกับชื่อ (รหัสเก่าที่มีจุดในชื่อยังอ่านได้)
 // สี = index b36 ใน KC_HEX · ตัวปลอกกับฝาสีเดียวกันได้ · พื้นป้ายกับตัวอักษรต้องไม่ซ้ำกัน · ชื่อ encodeURIComponent (ขวดยาวต้องมีชื่อ)
 // ลิงก์จากหน้าออกแบบ: shop-order.html?p=oilsleeve|oilsleeve-short&os=<รหัส>&qty=<n>(&sale=…)
 function osClean(t){return String(t||'').replace(/[^A-Za-z0-9 .'&-]/g,'').replace(/\s+/g,' ').trim().slice(0,OS_MAXLEN)}
-function osEncode(d){const c=k=>OS_COLORS.indexOf(d[k]).toString(36);
-  if(d.size==='s')return 'OS1.s.'+c('body')+c('cap');
-  return 'OS1.l.'+c('body')+c('cap')+c('plate')+c('ink')+'.'+encodeURIComponent(osClean(d.name))}
+function osEncode(d){const c=k=>OS_COLORS.indexOf(d[k]).toString(36),bt=d.bottle?'.b':'';
+  if(d.size==='s')return 'OS1.s.'+c('body')+c('cap')+bt;
+  return 'OS1.l.'+c('body')+c('cap')+c('plate')+c('ink')+'.'+encodeURIComponent(osClean(d.name)).replace(/\./g,'%2E')+bt}
 function osParse(code){
   code=String(code||'').trim();const N=OS_COLORS.length,ix=ch=>{const v=parseInt(ch,36);return v<N?OS_COLORS[v]:null};
+  let bottle=false;if(/\.b$/.test(code)){bottle=true;code=code.slice(0,-2)}
   let m=/^OS1\.s\.([0-9a-z])([0-9a-z])$/.exec(code);
-  if(m){const b=ix(m[1]),c=ix(m[2]);return b&&c?{size:'s',body:b,cap:c}:null}
+  if(m){const b=ix(m[1]),c=ix(m[2]);return b&&c?{size:'s',body:b,cap:c,bottle}:null}
   m=/^OS1\.l\.([0-9a-z])([0-9a-z])([0-9a-z])([0-9a-z])\.(.+)$/.exec(code);if(!m)return null;
   const b=ix(m[1]),c=ix(m[2]),p=ix(m[3]),k=ix(m[4]);if(!b||!c||!p||!k||p===k)return null;
   let n;try{n=decodeURIComponent(m[5])}catch(e){return null}if(!n||n!==osClean(n))return null;
-  return {size:'l',body:b,cap:c,plate:p,ink:k,name:n};
+  return {size:'l',body:b,cap:c,plate:p,ink:k,name:n,bottle};
 }
-function osPrice(size,n){return OS_SIZES[size].price*n}
-function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · ตัวปลอกสี'+d.body+' ฝาสี'+d.cap+(d.size==='l'?' · ป้ายสี'+d.plate+' ตัวอักษรสี'+d.ink+' · ชื่อ: '+d.name:'')}
+function osUnit(size,b){const z=OS_SIZES[size];return z.price+(b?z.bPrice:0)}   // ราคาต่อชุด (รวมขวดยาถ้าติ๊ก)
+function osPrice(size,n,b){return osUnit(size,b)*n}
+function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · ตัวปลอกสี'+d.body+' ฝาสี'+d.cap+(d.size==='l'?' · ป้ายสี'+d.plate+' ตัวอักษรสี'+d.ink+' · ชื่อ: '+d.name:'')+(d.bottle?' + ขวดยา':'')}
   // ---- end copy ----
 
   // ---------- drawing: scene = SVG parts + text items (texts are redrawn on canvas so the saved picture keeps the web font) ----------
@@ -420,13 +432,16 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
     $('colWarn').textContent = L_ && Math.abs(lum(KC_HEX[d.plate]) - lum(KC_HEX[d.ink])) < 0.15 ? 'สีพื้นป้ายกับสีตัวอักษรใกล้กัน ชื่ออาจอ่านยาก' : '';
     $('cn').textContent = [...raw].length + '/' + OS_MAXLEN; $('cn').classList.toggle('over', L_ && !!raw && !ok);
     $('nmWarn').textContent = ns.msg;
-    var tot = osPrice(d.size, qty);
-    $('perPiece').textContent = 'ชุดละ ' + fmt(Z.price);
-    $('tiers').innerHTML = '<b>' + Z.name + '</b> · ใช้กับ' + Z.bottle + ' · ในชุด: ' + Z.set + ' · ไม่รวมขวด · ราคาเดียวทุกจำนวน';
+    d.bottle = !!d.bottle; $('btl').checked = d.bottle;
+    $('btlPrice').textContent = '+' + fmt(Z.bPrice) + ' / ชุด'; var bi = $('btlImg'); if (bi.getAttribute('src') !== Z.bImg) bi.src = Z.bImg; bi.alt = Z.bAlt; $('btlNote').textContent = Z.bNote;
+    var U = osUnit(d.size, d.bottle), tot = osPrice(d.size, qty, d.bottle);
+    $('perPiece').textContent = 'ชุดละ ' + fmt(U);
+    $('tiers').innerHTML = '<b>' + Z.name + '</b> · ใช้กับ' + Z.bottle + ' · ในชุด: ' + Z.set + (d.bottle ? ' + ขวดยา' : ' · ไม่รวมขวด') + ' · ราคาเดียวทุกจำนวน';
     $('total').textContent = fmt(tot);
     $('qty').textContent = qty; $('minus').disabled = qty <= 1; $('plus').disabled = qty >= OS_MAXQTY;
     var Ls = $('lines'); Ls.textContent = '';
-    Ls.append(el('div', {}, el('span', {}, (L_ ? 'ปลอกขวดยาว ใส่ชื่อ' : 'ปลอกขวดเตี้ย') + ' ' + qty + ' ชุด × ' + fmt(Z.price)), el('span', {}, fmt(tot))));
+    Ls.append(el('div', {}, el('span', {}, (L_ ? 'ปลอกขวดยาว ใส่ชื่อ' : 'ปลอกขวดเตี้ย') + (d.bottle ? ' + ขวดยา' : '') + ' ' + qty + ' ชุด × ' + fmt(U)), el('span', {}, fmt(tot))));
+    if (d.bottle) Ls.append(el('div', {}, el('span', {}, 'รวมขวดยา (+' + fmt(Z.bPrice) + ' / ชุด)'), el('span', {}, '')));
     if (L_ && d.name && ok) Ls.append(el('div', {}, el('span', {}, 'ชื่อบนป้าย "' + d.name + '"'), el('span', {}, 'รวมในราคา')));
     Ls.append(el('div', { class: 'tot' }, el('span', {}, 'รวม (ยังไม่รวมค่าส่ง)'), el('span', {}, fmt(tot))));
     $('code').textContent = code || '—';
@@ -443,6 +458,7 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
     var b = e.target.closest('.size'); if (!b || b.dataset.s === d.size) return;
     d.size = b.dataset.s; render();
   });
+  $('btl').addEventListener('change', function (e) { d.bottle = e.target.checked; render(); });
   $('minus').onclick = function () { qty = Math.max(1, qty - 1); render(); };
   $('plus').onclick = function () { qty = Math.min(OS_MAXQTY, qty + 1); render(); };
   $('reset').onclick = function () { Object.assign(d, DEF[d.size]); render(); };
