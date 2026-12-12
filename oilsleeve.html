@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ปลอกขวดยาดม · เลือกสี ใส่ชื่อได้ | Fixtory Studio</title>
-<meta name="description" content="ปลอกพวงกุญแจสำหรับขวดยาดม 3 ขนาด: ขวดลูกกลิ้ง 8 ซีซี ใส่ชื่อบนป้าย 129 บาท · ขวดลูกกลิ้ง 5 ซีซี ใส่ชื่อบนป้าย 119 บาท · ขวดแก้วฝาเกลียว 3 ซีซี 109 บาท เลือกสีตัวปลอก ฝา ป้ายและตัวอักษรได้ 16 สี ไม่รวมขวด · Fixtory Studio งานพิมพ์ 3 มิติ กรุงเทพฯ ส่งทั่วประเทศ">
+<meta name="description" content="ปลอกพวงกุญแจสำหรับขวดยาดม 3 ขนาด: ขวดลูกกลิ้ง 8 ซีซี ใส่ชื่อบนป้าย 129 บาท · ขวดลูกกลิ้ง 5 ซีซี ใส่ชื่อบนป้าย 119 บาท · ขวดแก้วฝาเกลียว 3 ซีซี 109 บาท เลือกสีตัวปลอก ฝา ป้ายและตัวอักษรได้ 34 สี ไม่รวมขวด · Fixtory Studio งานพิมพ์ 3 มิติ กรุงเทพฯ ส่งทั่วประเทศ">
 <link rel="canonical" href="https://fixtory-studio.pages.dev/oilsleeve">
 <meta property="og:title" content="ปลอกขวดยาดม · เลือกสีเอง ใส่ชื่อได้ · Fixtory Studio">
 <meta property="og:description" content="เลือกขนาด เลือกสีทุกส่วน ใส่ชื่อบนป้าย ดูตัวอย่างสด ชุดละ 129 / 119 / 109 บาท">
@@ -220,7 +220,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
         <li><b>ขวดเตี้ย ฿109 / ชุด</b>: ใช้กับขวดแก้วฝาเกลียว 3 ซีซี · ในชุดมีตัวปลอก ฝา และห่วงพวงกุญแจ · ไม่ใส่ชื่อ</li>
         <li>ไม่รวมขวด · ติ๊ก "รับขวดยาด้วย" เพิ่มได้ (ขวดยาว +฿65 / ขวด 5 ซีซี +฿42 / ขวดเตี้ย +฿25 ต่อชุด) · แพ็กใส่ซองพร้อมให้</li>
       </ul>
-      <dl class="spec"><dt>เลือกสีได้</dt><dd>16 สี ทุกส่วน</dd><dt>ที่มาของแบบ</dt><dd>ร้านออกแบบเอง</dd></dl>
+      <dl class="spec"><dt>เลือกสีได้</dt><dd>34 สี ทุกส่วน</dd><dt>ที่มาของแบบ</dt><dd>ร้านออกแบบเอง</dd></dl>
     </div>
     <div>
       <h2>รูปจริง</h2>
@@ -240,11 +240,19 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
   var el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [x, v] of Object.entries(a)) { if (v == null || v === false) continue; if (x === 'class') e.className = v; else if (x === 'html') e.innerHTML = v; else if (x.startsWith('on')) e.addEventListener(x.slice(2), v); else e.setAttribute(x, v === true ? '' : v) } for (const c of k.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(c)) } return e };
   var fmt = n => '฿' + Number(n).toLocaleString('th-TH');
 
-  // KC_HEX — same 16 colours as the other designer pages (shop-order.html already declares it; do NOT copy this line into the block below)
+  // KC_HEX — the old 16 colours, kept only to read old OS1 codes (shop-order.html already declares it; do NOT copy this line into the block below)
 const KC_HEX={"ฟ้า":"#7FC4E0","ชมพู":"#EFA9C6","ม่วง":"#B7A3E0","เหลือง":"#F2D34D","เนื้อ":"#E6C09C","ขาว":"#F5F5F2","ดำ":"#2B2B2B","ส้ม":"#F0954A","แดง":"#E0435A","เขียว":"#7FC97F","มิ้นท์":"#8FDDC6","ทราย":"#D8C6A8","น้ำเงิน":"#3F63C7","น้ำตาล":"#9A6B44","ชมพูอมแดง":"#E85C7A","เขียวอมฟ้า":"#3FB6B0"};
 
-  // ---- copied verbatim into shop-order.html (ปลอกขวดยา OILSLEEVE) — colours, code and price must match the order page (uses the page's existing KC_HEX) ----
-const OS_COLORS=Object.keys(KC_HEX);   // index (base 36, 1 ตัว) ใช้ในรหัส OS1
+  // ---- copied verbatim into shop-order.html (ปลอกขวดยา OILSLEEVE) — colours, code and price must match the order page (uses the page's existing KC_HEX for old OS1 codes) ----
+// ชุดสี (AU สั่ง 13 ธ.ค. 2569): ใช้ชุดเดียวกับ Fixtory Letter = PALETTE ใน letter.html คัดลอกทั้งแถว (ห้ามสลับ/ลบ/แก้ค่า · ลำดับ = index ในรหัส OS2 · เพิ่มสีให้เติมท้ายตาม letter)
+const OS_PAL=[["Mercerized White", "ขาวเมอร์เซอไรซ์", "#E6E0CF"], ["Honey", "น้ำผึ้ง", "#E8DFC0"], ["Milkshake", "ขาวมิลค์เชค", "#DCCDAF"], ["Vanilla", "วานิลลา", "#CFC3A8"], ["Oat", "ข้าวโอ๊ต", "#CBBD9E"], ["Soft Cream", "ครีมแมตต์นุ่ม", "#DCCFBE"], ["Beige", "เบจ", "#E2CB9E"], ["Amber Nude", "อำพัน", "#D1B3A0"], ["Pink Frost", "ชมพูขาว", "#EADADA"], ["Cream Pink", "ชมพูครีม", "#E8D8E0"], ["Lotus Pink", "ชมพูแป้งบัว", "#EDB3BF"], ["Rose Lilac", "ชมพูโรส", "#DCAED2"], ["Peach Pink", "ชมพูพีช", "#D49A88"], ["Rose Red", "แดงโรส", "#B8475A"], ["Burgundy", "เบอร์กันดี", "#6E2430"], ["Ceramic Orange", "ส้มเซรามิก", "#DDB79F"], ["Pumpkin", "ส้มฟักทอง", "#E2923A"], ["Lemon", "เหลืองเลมอน", "#E8E45A"], ["Lime", "เหลืองเขียว", "#CCDC52"], ["Sea Green", "เขียวทะเล", "#8CD9B9"], ["Pine Green", "เขียวสน", "#459255"], ["Emerald", "เขียวมรกต", "#24493A"], ["Olive Green", "เขียวมะกอก", "#5C6650"], ["Grey Green", "เทาเขียว", "#6E8384"], ["Sky Blue", "ฟ้า", "#A8D8E4"], ["Light Blue", "ฟ้าอ่อน", "#A8CDE0"], ["Cobalt Blue", "น้ำเงินโคบอลต์", "#2E5B93"], ["Purple", "ม่วง", "#9381B8"], ["Lavender Mist", "ม่วงหมอก", "#C6B9C0"], ["Mahogany", "มะฮอกกานี", "#83635A"], ["Sandalwood", "น้ำตาลไม้จันทน์", "#A3896F"], ["Pigeon Grey", "เทานกพิราบ", "#B2B1AC"], ["Cool Grey", "เทาเย็น", "#C6C6C6"], ["Dark Grey", "เทาเข้ม", "#787878"], ["Graphite", "เทากราไฟต์", "#45464A"]];
+const OS_TH={},OS_HEX={};OS_PAL.forEach(c=>{OS_TH[c[0]]=c[1];OS_HEX[c[0]]=c[2]});OS_TH['Mercerized White']='ขาวครีม';   // ชื่อไทยที่แสดง = แบบเดียวกับ letter.html
+const OS_HIDDEN=['Sky Blue'];   // ตาม HIDDEN ใน letter.html (ไม่มีให้เลือกตอนนี้ · รหัสที่มีสีนี้ยังอ่านได้) — letter เปลี่ยนเมื่อไหร่ แก้ตรงนี้ด้วย
+const OS_COLORS=OS_PAL.map(c=>c[0]);   // index (base 36, 1 ตัว) ใช้ในรหัส OS2 · ค่าสีในข้อมูล = ชื่ออังกฤษ (ไม่ชนกับชื่อไทยของ KC_HEX)
+const OS_PICK=OS_COLORS.filter(c=>OS_HIDDEN.indexOf(c)<0);   // สีที่ให้ลูกค้าเลือก
+const OS1_COLORS=Object.keys(KC_HEX);  // รหัส OS1 เก่า (ก่อน 13 ธ.ค. · สี KC_HEX 16 สี) อ่านและลงตะกร้าได้ตามเดิม
+function osHex(c){return OS_HEX[c]||KC_HEX[c]||'#cccccc'}
+function osTh(c){return OS_TH[c]||c}   // ชื่อสีไทย (สี OS1 เก่าเป็นชื่อไทยอยู่แล้ว)
 const OS_SIZES={
   l:{id:'oilsleeve',name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',price:129,bottle:'ขวดลูกกลิ้ง 8 ซีซี ทรงยาว',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:65,bImg:'cat/bottle-8cc.png',bAlt:'ขวดยาดมลูกกลิ้ง 8 ซีซี',bNote:'ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก',named:true,maxLen:12},
   m:{id:'oilsleeve-m',name:'ปลอกยาดมลูกกลิ้ง ใส่ชื่อ · ขวด 5 ซีซี',price:119,bottle:'ขวดลูกกลิ้ง 5 ซีซี',fit:'ขวดแก้ว Ø18 มม. ยาวรวมฝาประมาณ 7 ซม.',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:42,bImg:'cat/bottle-5cc.png',bAlt:'ขวดยาดมลูกกลิ้ง 5 ซีซี',bNote:'ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก',named:true,maxLen:8},
@@ -253,27 +261,28 @@ const OS_SIZES={
 const OS_MAXLEN=12;    // ชื่อบนป้าย ภาษาอังกฤษ ฟอนต์ Great Vibes · ยาวสุด 12 ตัว (ขวดยาว) · ขวด 5 ซีซี ป้ายสั้นกว่า ≤8 ตัว (OS_SIZES.m.maxLen)
 const OS_MAXQTY=9;     // ≤9 ชุด/ออเดอร์ทางเว็บ (10+ ทักแชต)
 const OS_CHAT='https://www.facebook.com/share/1CoEGCMttn/';
-// รหัสแบบ: ขวดยาว OS1.l.<ตัวปลอก><ฝา><พื้นป้าย><ตัวอักษร>.<ชื่อ>  · ขวด 5 ซีซี OS1.m.<ตัวปลอก><ฝา><พื้นป้าย><ตัวอักษร>.<ชื่อ≤8>  · ขวดเตี้ย OS1.s.<ตัวปลอก><ฝา>  · รับขวดยาด้วย = ต่อท้าย .b (รหัสเก่าไม่มี .b ยังอ่านได้ = ไม่รับขวด)
-// จุดในชื่อเข้ารหัสเป็น %2E เพื่อให้ .b ท้ายรหัสไม่ปนกับชื่อ (รหัสเก่าที่มีจุดในชื่อยังอ่านได้)
-// สี = index b36 ใน KC_HEX · ตัวปลอกกับฝาสีเดียวกันได้ · พื้นป้ายกับตัวอักษรต้องไม่ซ้ำกัน · ชื่อ encodeURIComponent (ขวดยาว/5 ซีซี ต้องมีชื่อ)
+// รหัสแบบ (ชุดสี letter): ขวดยาว OS2.l.<ตัวปลอก><ฝา><พื้นป้าย><ตัวอักษร>.<ชื่อ>  · ขวด 5 ซีซี OS2.m.<ตัวปลอก><ฝา><พื้นป้าย><ตัวอักษร>.<ชื่อ≤8>  · ขวดเตี้ย OS2.s.<ตัวปลอก><ฝา>  · รับขวดยาด้วย = ต่อท้าย .b
+// สี = index b36 ใน OS_COLORS · รหัส OS1.… (สี = index ใน KC_HEX) ยังอ่านได้ และเข้ารหัสกลับเป็น OS1 ได้ถ้าทุกสีเป็นสีเก่า (ตะกร้าที่ค้างอยู่)
+// จุดในชื่อเข้ารหัสเป็น %2E เพื่อให้ .b ท้ายรหัสไม่ปนกับชื่อ (รหัสเก่าที่มีจุดในชื่อยังอ่านได้) · รหัสเก่าไม่มี .b = ไม่รับขวด
+// ตัวปลอกกับฝาสีเดียวกันได้ · พื้นป้ายกับตัวอักษรต้องไม่ซ้ำกัน · ชื่อ encodeURIComponent (ขวดยาว/5 ซีซี ต้องมีชื่อ)
 // ลิงก์จากหน้าออกแบบ: shop-order.html?p=oilsleeve|oilsleeve-m|oilsleeve-short&os=<รหัส>&qty=<n>(&sale=…)
 function osClean(t,max){return String(t||'').replace(/[^A-Za-z0-9 .'&-]/g,'').replace(/\s+/g,' ').trim().slice(0,max||OS_MAXLEN)}
-function osEncode(d){const c=k=>OS_COLORS.indexOf(d[k]).toString(36),bt=d.bottle?'.b':'';
-  if(d.size==='s')return 'OS1.s.'+c('body')+c('cap')+bt;
-  const z=d.size==='m'?'m':'l';return 'OS1.'+z+'.'+c('body')+c('cap')+c('plate')+c('ink')+'.'+encodeURIComponent(osClean(d.name,OS_SIZES[z].maxLen)).replace(/\./g,'%2E')+bt}
+function osEncode(d){const ks=d.size==='s'?['body','cap']:['body','cap','plate','ink'],v2=ks.every(k=>OS_HEX[d[k]]),L=v2?OS_COLORS:OS1_COLORS,V=v2?'OS2.':'OS1.',bt=d.bottle?'.b':'',c=k=>L.indexOf(d[k]).toString(36);
+  if(d.size==='s')return V+'s.'+c('body')+c('cap')+bt;
+  const z=d.size==='m'?'m':'l';return V+z+'.'+c('body')+c('cap')+c('plate')+c('ink')+'.'+encodeURIComponent(osClean(d.name,OS_SIZES[z].maxLen)).replace(/\./g,'%2E')+bt}
 function osParse(code){
-  code=String(code||'').trim();const N=OS_COLORS.length,ix=ch=>{const v=parseInt(ch,36);return v<N?OS_COLORS[v]:null};
-  let bottle=false;if(/\.b$/.test(code)){bottle=true;code=code.slice(0,-2)}
-  let m=/^OS1\.s\.([0-9a-z])([0-9a-z])$/.exec(code);
+  code=String(code||'').trim();let bottle=false;if(/\.b$/.test(code)){bottle=true;code=code.slice(0,-2)}
+  const vm=/^OS([12])\./.exec(code);if(!vm)return null;const L=vm[1]==='2'?OS_COLORS:OS1_COLORS,ix=ch=>{const v=parseInt(ch,36);return v<L.length?L[v]:null};code=code.slice(4);
+  let m=/^s\.([0-9a-z])([0-9a-z])$/.exec(code);
   if(m){const b=ix(m[1]),c=ix(m[2]);return b&&c?{size:'s',body:b,cap:c,bottle}:null}
-  m=/^OS1\.([lm])\.([0-9a-z])([0-9a-z])([0-9a-z])([0-9a-z])\.(.+)$/.exec(code);if(!m)return null;
+  m=/^([lm])\.([0-9a-z])([0-9a-z])([0-9a-z])([0-9a-z])\.(.+)$/.exec(code);if(!m)return null;
   const z=m[1],b=ix(m[2]),c=ix(m[3]),p=ix(m[4]),k=ix(m[5]);if(!b||!c||!p||!k||p===k)return null;
   let n;try{n=decodeURIComponent(m[6])}catch(e){return null}if(!n||n!==osClean(n,OS_SIZES[z].maxLen))return null;
   return {size:z,body:b,cap:c,plate:p,ink:k,name:n,bottle};
 }
 function osUnit(size,b){const z=OS_SIZES[size];return z.price+(b?z.bPrice:0)}   // ราคาต่อชุด (รวมขวดยาถ้าติ๊ก)
 function osPrice(size,n,b){return osUnit(size,b)*n}
-function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · ตัวปลอกสี'+d.body+' ฝาสี'+d.cap+(z.named?' · ป้ายสี'+d.plate+' ตัวอักษรสี'+d.ink+' · ชื่อ: '+d.name:'')+(d.bottle?' + ขวดยา':'')}
+function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · ตัวปลอกสี'+osTh(d.body)+' ฝาสี'+osTh(d.cap)+(z.named?' · ป้ายสี'+osTh(d.plate)+' ตัวอักษรสี'+osTh(d.ink)+' · ชื่อ: '+d.name:'')+(d.bottle?' + ขวดยา':'')}
   // ---- end copy ----
 
   // ---------- drawing: scene = SVG parts + text items (texts are redrawn on canvas so the saved picture keeps the web font) ----------
@@ -333,7 +342,7 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
   }
   function scene(d) {
     var sc = { w: 300, h: 456, defs: ['<filter id="osBl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>'], parts: [] }, P = function (s) { sc.parts.push(s); };
-    var B = KC_HEX[d.body], C = KC_HEX[d.cap];
+    var B = osHex(d.body), C = osHex(d.cap);
     if (d.size === 'l' || d.size === 'm') {
       // same scale for both named sizes (≈4.1 units/mm) so the 5 cc sleeve really looks shorter:
       // 8 cc body 61.5 mm, plate 12×42 · 5 cc body 24×24 h 45.5, cap 41 incl. loop, plate 12×26
@@ -347,7 +356,7 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
       P('<path d="' + rrect(bx0, by0, bx1, by1, 9) + '" fill="' + sideGrad(sc, B) + '" stroke="' + edge(B) + '" stroke-width="1.5"/>');
       P(grooves(bx0 + 10, bx1 - 10, G.g1[0], G.g1[1], 9, B) + grooves(bx0 + 10, bx1 - 10, G.g2[0], G.g2[1], 9, B));
       // name plate
-      var Pl = KC_HEX[d.plate], K = KC_HEX[d.ink], px0 = G.px0, px1 = G.px1, py0 = G.py0, py1 = G.py1;
+      var Pl = osHex(d.plate), K = osHex(d.ink), px0 = G.px0, px1 = G.px1, py0 = G.py0, py1 = G.py1;
       P('<path d="' + rrect(px0, py0 + 2, px1, py1 + 2, 9) + '" fill="#000" opacity=".22"/><path d="' + rrect(px0, py0, px1, py1, 9) + '" fill="' + Pl + '" stroke="' + edge(Pl) + '" stroke-width="1.3"/><path d="M' + (px0 + 6) + ' ' + (py0 + 3) + 'H' + (px1 - 6) + '" stroke="#fff" stroke-opacity=".25" stroke-width="1.4" stroke-linecap="round"/>');
       var nm = d.name || 'Name', len = py1 - py0 - 22, fs = 40, w = textW(nm, fs);
       if (w > len) fs = fs * len / w;
@@ -371,29 +380,36 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
   }
 
   // ---------- state ----------
-  var DEF = { l: { body: 'น้ำตาล', cap: 'ทราย', plate: 'ดำ', ink: 'ขาว' }, m: { body: 'น้ำตาล', cap: 'ทราย', plate: 'ดำ', ink: 'ขาว' }, s: { body: 'น้ำเงิน', cap: 'น้ำเงิน' } };   // like the real photos
+  var W = 'Mercerized White', GR = 'Graphite';
+  var DEF = { l: { body: 'Mahogany', cap: 'Soft Cream', plate: GR, ink: W }, m: { body: 'Mahogany', cap: 'Soft Cream', plate: GR, ink: W }, s: { body: 'Cobalt Blue', cap: 'Cobalt Blue' } };   // like the real photos (letter palette, AU 13 ธ.ค.)
   var PAIRS = {
     l: [
-      { lbl: 'ตามรูปจริง', body: 'น้ำตาล', cap: 'ทราย', plate: 'ดำ', ink: 'ขาว' },
-      { lbl: 'ชมพูหวาน', body: 'ชมพู', cap: 'ขาว', plate: 'ขาว', ink: 'ชมพูอมแดง' },
-      { lbl: 'ฟ้าใส', body: 'ฟ้า', cap: 'ขาว', plate: 'น้ำเงิน', ink: 'ขาว' },
-      { lbl: 'มิ้นท์', body: 'มิ้นท์', cap: 'ขาว', plate: 'เขียวอมฟ้า', ink: 'ขาว' },
-      { lbl: 'ลาเวนเดอร์', body: 'ม่วง', cap: 'ขาว', plate: 'ขาว', ink: 'ม่วง' },
-      { lbl: 'มินิมอลดำ', body: 'ดำ', cap: 'ดำ', plate: 'ขาว', ink: 'ดำ' },
-      { lbl: 'ส้มสดใส', body: 'ส้ม', cap: 'ขาว', plate: 'ขาว', ink: 'ส้ม' },
-      { lbl: 'ผึ้งน้อย', body: 'เหลือง', cap: 'ดำ', plate: 'ดำ', ink: 'เหลือง' }
+      { lbl: 'ตามรูปจริง', body: 'Mahogany', cap: 'Soft Cream', plate: GR, ink: W },
+      { lbl: 'ชมพูหวาน', body: 'Lotus Pink', cap: W, plate: W, ink: 'Rose Red' },
+      { lbl: 'ฟ้าใส', body: 'Light Blue', cap: W, plate: 'Cobalt Blue', ink: W },
+      { lbl: 'เขียวทะเล', body: 'Sea Green', cap: W, plate: 'Emerald', ink: W },
+      { lbl: 'ลาเวนเดอร์', body: 'Purple', cap: W, plate: W, ink: 'Purple' },
+      { lbl: 'มินิมอลเทา', body: GR, cap: GR, plate: W, ink: GR },
+      { lbl: 'ส้มฟักทอง', body: 'Pumpkin', cap: W, plate: GR, ink: 'Pumpkin' },
+      { lbl: 'ผึ้งน้อย', body: 'Lemon', cap: GR, plate: GR, ink: 'Lemon' }
     ],
     m: null,   // = l (set below)
     s: [
-      { lbl: 'ตามรูปจริง', body: 'น้ำเงิน', cap: 'น้ำเงิน' }, { lbl: 'ฟ้าขาว', body: 'ฟ้า', cap: 'ขาว' },
-      { lbl: 'ชมพูขาว', body: 'ชมพู', cap: 'ขาว' }, { lbl: 'มิ้นท์ขาว', body: 'มิ้นท์', cap: 'ขาว' },
-      { lbl: 'ม่วงล้วน', body: 'ม่วง', cap: 'ม่วง' }, { lbl: 'ดำส้ม', body: 'ดำ', cap: 'ส้ม' },
-      { lbl: 'เหลืองขาว', body: 'เหลือง', cap: 'ขาว' }, { lbl: 'แดงดำ', body: 'แดง', cap: 'ดำ' }
+      { lbl: 'ตามรูปจริง', body: 'Cobalt Blue', cap: 'Cobalt Blue' }, { lbl: 'ฟ้าขาว', body: 'Light Blue', cap: W },
+      { lbl: 'ชมพูขาว', body: 'Lotus Pink', cap: W }, { lbl: 'เขียวทะเลขาว', body: 'Sea Green', cap: W },
+      { lbl: 'ม่วงล้วน', body: 'Purple', cap: 'Purple' }, { lbl: 'เทาส้ม', body: GR, cap: 'Pumpkin' },
+      { lbl: 'เหลืองขาว', body: 'Lemon', cap: W }, { lbl: 'แดงเทา', body: 'Rose Red', cap: GR }
     ]
   };
-  PAIRS.m = PAIRS.l.map(function (p) { return p.lbl === 'ตามรูปจริง' ? Object.assign({}, p, { lbl: 'น้ำตาลทราย' }) : p; });   // no real 5 cc photo yet
+  PAIRS.m = PAIRS.l.map(function (p) { return p.lbl === 'ตามรูปจริง' ? Object.assign({}, p, { lbl: 'น้ำตาลครีม' }) : p; });   // no real 5 cc photo yet
   var d = Object.assign({ size: 'l', name: '' }, DEF.l), qty = 1;
-  try { var q0 = osParse(new URLSearchParams(location.search).get('os')) || osParse(localStorage.getItem('fxOsDraft') || ''); if (q0) d = Object.assign({}, DEF.l, q0); } catch (e) {}
+  function rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }
+  function near(c) {   // old OS1 colour (KC_HEX) → closest colour of the letter palette that can be picked now
+    if (OS_PICK.indexOf(c) >= 0) return c; var a = rgb(osHex(c)), best = OS_PICK[0], bd = 1e9;
+    OS_PICK.forEach(function (k) { var b = rgb(OS_HEX[k]), dd = Math.pow(a[0] - b[0], 2) + Math.pow(a[1] - b[1], 2) + Math.pow(a[2] - b[2], 2); if (dd < bd) { bd = dd; best = k; } });
+    return best;
+  }
+  try { var q0 = osParse(new URLSearchParams(location.search).get('os')) || osParse(localStorage.getItem('fxOsDraft') || ''); if (q0) { ['body', 'cap', 'plate', 'ink'].forEach(function (k) { if (q0[k]) q0[k] = near(q0[k]); }); d = Object.assign({}, DEF.l, q0); } } catch (e) {}
   try { var sz = new URLSearchParams(location.search).get('size'); if (!new URLSearchParams(location.search).get('os')) { if (sz === 's' || sz === 'short') { d.size = 's'; d.body = DEF.s.body; d.cap = DEF.s.cap; } else if (sz === 'm' || sz === '5cc') { d.size = 'm'; } else if (sz === 'l') { d.size = 'l'; } } } catch (e) {}
   var SALE = (function () { try { return new URLSearchParams(location.search).get('sale') || ''; } catch (e) { return ''; } })();
   var ORDER_BASE = /fixtory-studio\.pages\.dev$|^localhost$/.test(location.hostname) ? 'shop-order.html' : 'https://fixtory-studio.pages.dev/shop-order.html';
@@ -403,15 +419,15 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
   $('nm').addEventListener('input', function (e) { raw = rawClean(e.target.value); d.name = osClean(raw); render(); });
 
   function pairSvg(p, size) {
-    var B = KC_HEX[p.body], C = KC_HEX[p.cap];
-    if (size === 'm') { var Pm = KC_HEX[p.plate], Km = KC_HEX[p.ink]; return '<svg viewBox="0 0 22 50" width="20" height="44" aria-hidden="true"><rect x="2" y="22" width="18" height="26" rx="3" fill="' + B + '" stroke="' + edge(B) + '"/><rect x="6" y="27" width="10" height="16" rx="2" fill="' + Pm + '"/><path d="M11 40V30" stroke="' + Km + '" stroke-width="2" stroke-linecap="round"/><rect x="1" y="6" width="20" height="18" rx="3" fill="' + C + '" stroke="' + edge(C) + '"/></svg>'; }
+    var B = osHex(p.body), C = osHex(p.cap);
+    if (size === 'm') { var Pm = osHex(p.plate), Km = osHex(p.ink); return '<svg viewBox="0 0 22 50" width="20" height="44" aria-hidden="true"><rect x="2" y="22" width="18" height="26" rx="3" fill="' + B + '" stroke="' + edge(B) + '"/><rect x="6" y="27" width="10" height="16" rx="2" fill="' + Pm + '"/><path d="M11 40V30" stroke="' + Km + '" stroke-width="2" stroke-linecap="round"/><rect x="1" y="6" width="20" height="18" rx="3" fill="' + C + '" stroke="' + edge(C) + '"/></svg>'; }
     if (size === 's') return '<svg viewBox="0 0 30 40" width="26" height="34" aria-hidden="true"><rect x="3" y="15" width="24" height="23" rx="3" fill="' + B + '" stroke="' + edge(B) + '"/><rect x="2" y="3" width="26" height="14" rx="3" fill="' + C + '" stroke="' + edge(C) + '"/></svg>';
-    var Pl = KC_HEX[p.plate], K = KC_HEX[p.ink];
+    var Pl = osHex(p.plate), K = osHex(p.ink);
     return '<svg viewBox="0 0 22 50" width="20" height="44" aria-hidden="true"><rect x="2" y="14" width="18" height="34" rx="3" fill="' + B + '" stroke="' + edge(B) + '"/><rect x="6" y="20" width="10" height="22" rx="2" fill="' + Pl + '"/><path d="M11 39V23" stroke="' + K + '" stroke-width="2" stroke-linecap="round"/><rect x="1" y="2" width="20" height="14" rx="3" fill="' + C + '" stroke="' + edge(C) + '"/></svg>';
   }
   function dotRow(box, key, label, blockKey) {
     box.textContent = '';
-    OS_COLORS.forEach(function (c) { box.append(el('button', { type: 'button', class: 'dot', style: 'background-color:' + KC_HEX[c], title: c, 'aria-label': label + c, 'aria-pressed': String(d[key] === c), disabled: blockKey && c === d[blockKey], onclick: function () { d[key] = c; render(); } })); });
+    OS_PICK.forEach(function (c) { box.append(el('button', { type: 'button', class: 'dot', style: 'background-color:' + osHex(c), title: osTh(c), 'aria-label': label + osTh(c), 'aria-pressed': String(d[key] === c), disabled: blockKey && c === d[blockKey], onclick: function () { d[key] = c; render(); } })); });
   }
   function nameState() {   // → {ok, msg}
     var mx = OS_SIZES[d.size].maxLen;
@@ -426,23 +442,23 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
     var Z = OS_SIZES[d.size], L_ = Z.named, MX = Z.maxLen || OS_MAXLEN;
     d.name = osClean(raw, MX);
     if (!d.plate) d.plate = DEF.l.plate; if (!d.ink) d.ink = DEF.l.ink;
-    if (d.ink === d.plate) d.ink = d.plate === 'ขาว' ? 'ดำ' : 'ขาว';
+    if (d.ink === d.plate) d.ink = d.plate === W ? GR : W;
     document.querySelectorAll('[data-long]').forEach(function (n) { n.hidden = !L_; });
     $('sizes').querySelectorAll('.size').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.s === d.size)); });
     var ns = nameState(), ok = ns.ok;
     var dv = L_ && raw && !ok ? Object.assign({}, d, { name: raw.slice(0, 24) }) : d;
     var code = ok ? osEncode(d) : '';
-    $('pv').innerHTML = toSVG(scene(dv), true, 'ตัวอย่าง' + Z.name + ' ตัวปลอกสี' + d.body + ' ฝาสี' + d.cap + (L_ ? ' ป้ายสี' + d.plate + ' ตัวอักษรสี' + d.ink + (d.name ? ' ชื่อ ' + d.name : '') : ''));
-    $('pvcap').innerHTML = '<b>' + Z.name + '</b> · ตัวปลอกสี' + d.body + ' · ฝาสี' + d.cap + (L_ ? ' · ป้ายสี' + d.plate + ' ตัวอักษรสี' + d.ink : '');
+    $('pv').innerHTML = toSVG(scene(dv), true, 'ตัวอย่าง' + Z.name + ' ตัวปลอกสี' + osTh(d.body) + ' ฝาสี' + osTh(d.cap) + (L_ ? ' ป้ายสี' + osTh(d.plate) + ' ตัวอักษรสี' + osTh(d.ink) + (d.name ? ' ชื่อ ' + d.name : '') : ''));
+    $('pvcap').innerHTML = '<b>' + Z.name + '</b> · ตัวปลอกสี' + osTh(d.body) + ' · ฝาสี' + osTh(d.cap) + (L_ ? ' · ป้ายสี' + osTh(d.plate) + ' ตัวอักษรสี' + osTh(d.ink) : '');
     var pr = $('pairs'); pr.textContent = '';
     PAIRS[d.size].forEach(function (p) {
       var on = d.body === p.body && d.cap === p.cap && (!L_ || (d.plate === p.plate && d.ink === p.ink));
       pr.append(el('button', { type: 'button', class: 'pair', 'aria-pressed': String(on), onclick: function () { Object.assign(d, { body: p.body, cap: p.cap }, L_ ? { plate: p.plate, ink: p.ink } : {}); render(); }, html: pairSvg(p, d.size) + '<span>' + p.lbl + '</span>' }));
     });
-    $('bodyName').textContent = d.body; $('capName').textContent = d.cap; $('plateName').textContent = d.plate; $('inkName').textContent = d.ink;
+    $('bodyName').textContent = osTh(d.body); $('capName').textContent = osTh(d.cap); $('plateName').textContent = osTh(d.plate); $('inkName').textContent = osTh(d.ink);
     dotRow($('bodyDots'), 'body', 'ตัวปลอกสี'); dotRow($('capDots'), 'cap', 'ฝาสี');
     dotRow($('plateDots'), 'plate', 'ป้ายสี', 'ink'); dotRow($('inkDots'), 'ink', 'ตัวอักษรสี', 'plate');
-    $('colWarn').textContent = L_ && Math.abs(lum(KC_HEX[d.plate]) - lum(KC_HEX[d.ink])) < 0.15 ? 'สีพื้นป้ายกับสีตัวอักษรใกล้กัน ชื่ออาจอ่านยาก' : '';
+    $('colWarn').textContent = L_ && Math.abs(lum(osHex(d.plate)) - lum(osHex(d.ink))) < 0.15 ? 'สีพื้นป้ายกับสีตัวอักษรใกล้กัน ชื่ออาจอ่านยาก' : '';
     $('nmHint').textContent = 'ภาษาอังกฤษ ไม่เกิน ' + MX + ' ตัว · ตัวเขียนลายมือ';
     $('cn').textContent = [...raw].length + '/' + MX; $('cn').classList.toggle('over', L_ && !!raw && !ok);
     $('nmWarn').textContent = ns.msg;
@@ -476,15 +492,15 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
   $('minus').onclick = function () { qty = Math.max(1, qty - 1); render(); };
   $('plus').onclick = function () { qty = Math.min(OS_MAXQTY, qty + 1); render(); };
   $('reset').onclick = function () { Object.assign(d, DEF[d.size]); render(); };
-  function pick() { return OS_COLORS[Math.floor(Math.random() * OS_COLORS.length)]; }
+  function pick() { return OS_PICK[Math.floor(Math.random() * OS_PICK.length)]; }
   $('dice').onclick = function () {   // body/cap free · plate vs letters need light/dark contrast so the name reads
     d.body = pick(); d.cap = Math.random() < 0.35 ? d.body : pick();
-    if (OS_SIZES[d.size].named) { var n = 0, p, k; do { p = pick(); k = pick(); n++; } while ((p === k || Math.abs(lum(KC_HEX[p]) - lum(KC_HEX[k])) < 0.35) && n < 400); d.plate = p; d.ink = k; }
+    if (OS_SIZES[d.size].named) { var n = 0, p, k; do { p = pick(); k = pick(); n++; } while ((p === k || Math.abs(lum(osHex(p)) - lum(osHex(k))) < 0.35) && n < 400); d.plate = p; d.ink = k; }
     render();
   };
   $('save').onclick = function () {
     var sc = scene(d); if (nameState().ok === false && OS_SIZES[d.size].named && raw) sc = scene(Object.assign({}, d, { name: raw.slice(0, 24) }));
-    toCanvas(sc, 900, '#F3ECE4', function (c) { if (!c) return; var a = document.createElement('a'); a.download = 'fixtory-oilsleeve-' + ({ l: 'long', m: '5cc', s: 'short' })[d.size] + '-' + d.body + '-' + d.cap + '.png'; a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); });
+    toCanvas(sc, 900, '#F3ECE4', function (c) { if (!c) return; var a = document.createElement('a'); a.download = 'fixtory-oilsleeve-' + ({ l: 'long', m: '5cc', s: 'short' })[d.size] + '-' + (d.body + '-' + d.cap).replace(/ /g, '') + '.png'; a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); });
   };
   // picture for the order page's cart (same site: shared localStorage), like clips.html / snowtree.html
   $('orderBtn').addEventListener('click', function (e) {
