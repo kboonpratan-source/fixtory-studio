@@ -44,7 +44,13 @@ for i, p in enumerate(live, 1):
     prod = {'@type': 'Product', 'name': p['name'], 'description': p.get('summary', '').strip(),
             'image': [absu(u) for u in p.get('images', [])[:3]] or [BASE + 'og-catalog.jpg'],
             'brand': {'@type': 'Brand', 'name': 'Fixtory Studio'}, 'category': p.get('category', ''), 'url': url}
-    if p.get('price'):
+    if p.get('price') and p.get('priceMax') and p['priceMax'] > p['price']:
+        # สินค้าหลายขนาดในการ์ดเดียว (เช่น ปลอกขวดยาดม 109–129) → ช่วงราคา
+        prod['offers'] = {'@type': 'AggregateOffer', 'lowPrice': str(p['price']), 'highPrice': str(p['priceMax']),
+                          'priceCurrency': 'THB', 'offerCount': str(len([l for l in (p.get('tiers') or '').split('\n') if '|' in l]) or 2),
+                          'availability': 'https://schema.org/InStock', 'url': url,
+                          'seller': {'@id': BASE + '#store'}}
+    elif p.get('price'):
         prod['offers'] = {'@type': 'Offer', 'price': str(p['price']), 'priceCurrency': 'THB',
                           'availability': 'https://schema.org/InStock', 'url': url,
                           'seller': {'@id': BASE + '#store'}}
@@ -59,7 +65,7 @@ head = ('<!--seo:start-->\n<title>' + e(TITLE) + '</title>\n'
         '<meta property="og:description" content="' + e(OGD) + '">\n'
         '<script type="application/ld+json">' + LD + '</script>\n<!--seo:end-->')
 lis = ''.join('<li><h2><a href="' + e(p.get('orderUrl') or 'catalog') + '">' + e(p['name']) + '</a></h2><p>' + e(p.get('summary', '').strip())
-              + '</p><p>ราคา ฿' + e(p.get('price')) + (' · ' + e(p['priceNote']) if p.get('priceNote') else '') + '</p></li>' for p in live)
+              + '</p><p>ราคา ฿' + e(p.get('price')) + (' – ' + e(p['priceMax']) if (p.get('priceMax') or 0) > (p.get('price') or 0) else '') + (' · ' + e(p['priceNote']) if p.get('priceNote') else '') + '</p></li>' for p in live)
 body = ('<!--seo-body:start--><noscript><main><h1>Fixtory Studio · แคตตาล็อกสินค้า</h1><p>' + e(shop.get('tagline'))
         + '</p><ul>' + lis + '</ul><p>' + e(shop.get('contact')) + '</p></main></noscript>'
         '<footer class="fx-about"><a href="about">เกี่ยวกับ Fixtory Studio</a> · <a href="tel:0813368232">โทร 081-336-8232</a></footer>'
