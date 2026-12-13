@@ -346,8 +346,8 @@ const PRODUCTS={
       gallery:['kc/keycap-set.jpg','kc/keycap-tor.jpg','kc/keycap-kao.jpg','kc/keycap-tui.jpg','kc/col-1.jpg','kc/col-2.jpg','kc/col-4.jpg','kc/col-3.jpg','kc/col-5.jpg']}}
   ,letter:{name:'Fixtory Letter',sub:'พวงกุญแจตัวอักษรตัวโต',img:'letter.jpg'+IMG_V,from:69,perPiece:true/* เปิดขาย 20 พ.ย. 2569 (AU สั่งผ่าน PM) */,
     info:{summary:'พวงกุญแจตัวอักษรตัวโต มีชื่อเต็มฝังเรียบในเนื้อ เลือกสไตล์น่ารักหรือเท่ ตัวอักษรไทยหรืออังกฤษ และสีได้เอง แถมจี้ดอกไม้ทุกชิ้น',
-      points:['ออกแบบและดูภาพ 3 มิติบนหน้า Fixtory Letter แล้วกด "สั่งซื้อแบบนี้" รหัสแบบจะมาลงตะกร้าเอง','1–4 ชิ้น ชิ้นละ 69 บาท · 5–9 ชิ้น ชิ้นละ 55 บาท · 10 ชิ้นขึ้นไป ชิ้นละ 49 บาท เมื่อใช้รวมกันไม่เกิน 4 สี (เกิน 4 สี ชิ้นละ 55 บาท) · คิดรวมทุกชื่อในออเดอร์','สั่งหลายชื่อได้ในครั้งเดียว: แท็บ "สั่งหลายชื่อ" บนหน้า Fixtory Letter','สูงประมาณ 6.5 ซม. หนา 5 มม.'],
-      spec:[['ขนาด','สูง ~6.5 ซม. · หนา 5 มม.'],['วัสดุ','PLA ด้าน 2 สี'],['ผลิต','ภายใน 1 วันทำการ']]}}
+      points:['ออกแบบและดูภาพ 3 มิติบนหน้า Fixtory Letter แล้วกด "สั่งซื้อแบบนี้" รหัสแบบจะมาลงตะกร้าเอง','1–4 ชิ้น ชิ้นละ 69 บาท · 5–9 ชิ้น ชิ้นละ 55 บาท · 10 ชิ้นขึ้นไป ชิ้นละ 49 บาท เมื่อใช้รวมกันไม่เกิน 4 สี (เกิน 4 สี ชิ้นละ 55 บาท) · คิดรวมทุกชื่อในออเดอร์','สั่งหลายชื่อได้ในครั้งเดียว: แท็บ "สั่งหลายชื่อ" บนหน้า Fixtory Letter','สูงประมาณ 6.5 ซม. หนา 5 มม.','แถมจี้ดอกไม้ฟรี (สีสุ่มจากร้าน เลือกไม่ได้)'],
+      spec:[['ขนาด','สูง ~6.5 ซม. · หนา 5 มม.'],['วัสดุ','PLA ด้าน 2 สี'],['ของแถม','จี้ดอกไม้ (สีสุ่ม)'],['ผลิต','ภายใน 1 วันทำการ']]}}
   ,switchframe:{name:'กรอบสวิตช์ไฟแบบคันโยก',sub:'Lever Switch Cover',img:'switchframe_poster_th.jpg'+IMG_V,from:199,
     info:{summary:'กรอบครอบสวิตช์ไฟแบบปุ่มกระดก เปลี่ยนเป็นคันโยกหัวกลม ดันขึ้นเปิด ดันลงปิด ติดด้วยเทป 2 หน้า ไม่ต้องเจาะ',
       points:['เลือกสี 3 ส่วน กรอบ / ก้าน / หัวกลม บนหน้าออกแบบ แล้วกด "สั่งซื้อแบบนี้" แบบจะมาลงตะกร้าเอง','1 ชิ้น ฿199 · 2–3 ชิ้น ฿169 / ชิ้น · 4–9 ชิ้น ฿149 / ชิ้น (คิดรวมทุกแบบในออเดอร์)','ชุดสีแนะนำเป็นไกด์ · 10 ชิ้นขึ้นไป ทักแชตขอราคา','ใช้กับสวิตช์ปุ่มกระดกเดี่ยว หน้ากากไม่เกิน 88 × 88 มม.'],
@@ -416,6 +416,7 @@ const PRODUCTS={
 const LETTER_DESIGN_URL='letter.html';   // หน้าออกแบบบนเว็บนี้เอง (เก็บรูปตัวอย่างแต่ละแบบไว้ใน localStorage ให้หน้านี้ดึงไปโชว์)
 const LETTER_PALETTE=[["Mercerized White","ขาวครีม","#E6E0CF"],["Honey","น้ำผึ้ง","#E8DFC0"],["Milkshake","ขาวมิลค์เชค","#DCCDAF"],["Vanilla","วานิลลา","#CFC3A8"],["Oat","ข้าวโอ๊ต","#CBBD9E"],["Soft Cream","ครีมแมตต์นุ่ม","#DCCFBE"],["Beige","เบจ","#E2CB9E"],["Amber Nude","อำพัน","#D1B3A0"],["Pink Frost","ชมพูขาว","#EADADA"],["Cream Pink","ชมพูครีม","#E8D8E0"],["Lotus Pink","ชมพูแป้งบัว","#EDB3BF"],["Rose Lilac","ชมพูโรส","#DCAED2"],["Peach Pink","ชมพูพีช","#D49A88"],["Rose Red","แดงโรส","#B8475A"],["Burgundy","เบอร์กันดี","#6E2430"],["Ceramic Orange","ส้มเซรามิก","#DDB79F"],["Pumpkin","ส้มฟักทอง","#E2923A"],["Lemon","เหลืองเลมอน","#E8E45A"],["Lime","เหลืองเขียว","#CCDC52"],["Sea Green","เขียวทะเล","#8CD9B9"],["Pine Green","เขียวสน","#459255"],["Emerald","เขียวมรกต","#24493A"],["Olive Green","เขียวมะกอก","#5C6650"],["Grey Green","เทาเขียว","#6E8384"],["Sky Blue","ฟ้า","#A8D8E4"],["Light Blue","ฟ้าอ่อน","#A8CDE0"],["Cobalt Blue","น้ำเงินโคบอลต์","#2E5B93"],["Purple","ม่วง","#9381B8"],["Lavender Mist","ม่วงหมอก","#C6B9C0"],["Mahogany","มะฮอกกานี","#83635A"],["Sandalwood","น้ำตาลไม้จันทน์","#A3896F"],["Pigeon Grey","เทานกพิราบ","#B2B1AC"],["Cool Grey","เทาเย็น","#C6C6C6"],["Dark Grey","เทาเข้ม","#787878"],["Graphite","เทากราไฟต์","#45464A"]];
 const LETTER_MAX=30;
+const LETTER_GIFT='แถมจี้ดอกไม้ฟรี (สีสุ่มจากร้าน เลือกไม่ได้)';   // AU 13 ธ.ค.: ทุกชิ้น (อังกฤษในแคตตาล็อก: Free flower charm (random colour)) · แบบเดียวกับ OS_GIFT ปลอกขวดยา
 // 10 ชิ้นขึ้นไป ฿49 เฉพาะเมื่อทั้งออเดอร์ใช้สีรวมกันไม่เกิน 4 สี (สีพื้น + สีตัวอักษร ทุกชิ้นนับรวม) · เกิน 4 สี ฿55 — ต้องตรงกับ letterUnit ใน letter.html (AU อนุมัติ 8 ธ.ค. 2569)
 const LETTER_MAX_COLORS=4;
 function letterColorCount(){const s=new Set();letterCart.forEach(t=>{s.add(t.ink[0]);s.add(t.base[0])});return s.size}
@@ -1194,7 +1195,8 @@ function renderConf(){
           el('a',{class:'btn primary full',style:'text-decoration:none',href:LETTER_DESIGN_URL+(saleRef?'?sale='+encodeURIComponent(saleRef):''),target:'_blank',rel:'noopener'},n?'ออกแบบชิ้นต่อไป':'ไปหน้าออกแบบ'),
           el('label',{class:'lbl',for:'letterCode'},'หรือวางรหัสแบบ',el('small',{},'ขึ้นต้นด้วย MN2.')),inp,
           el('button',{type:'button',class:'btn ghost full',style:'margin-top:8px',onclick:add},'+ เพิ่มลงตะกร้า'),
-          el('div',{class:'note'},'ราคาต่อชิ้นคิดจากจำนวนรวม: 1–4 ชิ้น ฿69 · 5–9 ชิ้น ฿55 · 10 ชิ้นขึ้นไป ชิ้นละ ฿49 เมื่อใช้รวมกันไม่เกิน 4 สี (เกิน 4 สี ฿55)'+(n?' · ตอนนี้ '+n+' ชิ้น '+letterColorCount()+' สี ชิ้นละ '+fmt(u):'')+' · แถมจี้ดอกไม้ทุกชิ้น'),
+          el('div',{class:'note'},'ราคาต่อชิ้นคิดจากจำนวนรวม: 1–4 ชิ้น ฿69 · 5–9 ชิ้น ฿55 · 10 ชิ้นขึ้นไป ชิ้นละ ฿49 เมื่อใช้รวมกันไม่เกิน 4 สี (เกิน 4 สี ฿55)'+(n?' · ตอนนี้ '+n+' ชิ้น '+letterColorCount()+' สี ชิ้นละ '+fmt(u):'')),
+          el('p',{class:'hint'},'🌸 '+LETTER_GIFT+' · ทุกชิ้น'),
           letterColorNote()?el('div',{class:'note',style:'color:var(--accent-text,#A9572F);font-weight:600'},letterColorNote()):'')));
   }else if(current==='switchframe'){
     const n=sfCount(),u=sfUnit(Math.max(n,1));
@@ -1390,7 +1392,7 @@ function lines(){ // แต่ละชิ้น = 1 แถวใน Sheet (ต�
     const it={productName:'คลิปหนีบเอกสาร',detail:clLabel(t)+' · รหัส '+t.code,price:CL_PRICE+' บาท',priceValue:CL_PRICE};
     Object.defineProperty(it,'_pic',{value:im?{src:im,h:150}:{svg:clipSVG({body:t.body,ink:t.ink}),h:96},enumerable:false});out.push(it)}});
   if(letterCart.length){const u=letterUnit(letterCart.length);
-    letterCart.forEach(t=>{const it={productName:'Fixtory Letter',detail:'ตัวอักษรหลัก '+t.letter+' · ชื่อ "'+t.name+'" · Font '+t.style+' · สีตัวอักษรหลัก '+t.base[1]+' · สีตัวอักษรชื่อ '+t.ink[1]+' · รหัส '+t.code+(letterCart.length>1?' (ราคาชุด '+letterCart.length+' ชิ้น ชิ้นละ '+u+' บาท)':''),price:u+' บาท',priceValue:u};
+    letterCart.forEach(t=>{const it={productName:'Fixtory Letter',detail:'ตัวอักษรหลัก '+t.letter+' · ชื่อ "'+t.name+'" · Font '+t.style+' · สีตัวอักษรหลัก '+t.base[1]+' · สีตัวอักษรชื่อ '+t.ink[1]+' + แถมจี้ดอกไม้ (สีสุ่ม) · รหัส '+t.code+(letterCart.length>1?' (ราคาชุด '+letterCart.length+' ชิ้น ชิ้นละ '+u+' บาท)':''),price:u+' บาท',priceValue:u};
       const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
       const im=letterImg(t.code);
       Object.defineProperty(it,'_side',{value:t,enumerable:false});
