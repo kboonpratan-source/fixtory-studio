@@ -392,18 +392,19 @@ const PRODUCTS={
       gallery:['cat/towel-santa-1.jpg']}}
   ,santastand:{name:'ที่วางมือถือ Santa Edition',sub:'ธีมคริสต์มาส',img:'santa-stand.svg'+IMG_V,from:199,perPiece:true,tag:'ฟรี! ใส่ชื่อได้',hidden:true/* ยังไม่เปิดขาย (รอ license + รูปจริง) — เปิดขายเมื่อไรให้ลบ hidden ออก */,
     info:{summary:'ที่วางมือถือธีมซานต้า สลักชื่อได้ฟรี (ไม่ใส่ก็ได้) ราคาเท่ากัน',points:['฿199 / ชิ้น · 2–3 ชิ้น ฿179 · 4–9 ชิ้น ฿169 · 10 ชิ้นขึ้นไป ฿119 (คิดรวมทั้งออเดอร์)','สลักชื่อฟรี ไม่บังคับ','สั่ง 20 ชิ้นขึ้นไป ทักแชตขอราคา'],spec:[]}}
-  ,oilsleeve:{name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',sub:'ขวดลูกกลิ้ง 8 ซีซี',img:'cat/oilsleeve-1.jpg'+IMG_V,from:129,perPiece:true,unit:'ชุด',tag:'ใส่ชื่อได้',
-    info:{summary:'ปลอกสวมขวดยาดมแบบลูกกลิ้ง มีฝาครอบ ป้ายชื่อของคุณ และห่วงพวงกุญแจ ห้อยกระเป๋าได้',
-      points:['ใช้กับขวดลูกกลิ้ง 8 ซีซี ทรงยาว (ไม่รวมขวด)','ในชุด: ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ · แพ็กซอง','แถมจี้ดอกไม้ฟรี (สีสุ่มจากร้าน เลือกไม่ได้)','เลือกสีตัวปลอก สีฝา สีพื้นป้าย และสีตัวอักษรได้ 34 สี','ชื่อภาษาอังกฤษ ไม่เกิน 12 ตัวอักษร ตัวอักษรลายมือ','ราคาเดียว ฿129 / ชุด','เลือกรับขวดยาเพิ่มได้ +฿65 / ชุด (ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก)'],
-      spec:[['ใช้กับ','ขวดลูกกลิ้ง 8 ซีซี ทรงยาว'],['ในชุด','ตัวปลอก · ฝาครอบ · ป้ายชื่อ · ห่วงพวงกุญแจ'],['ขวดยา','ไม่รวม · เลือกรับเพิ่มได้'],['แพ็ก','ซอง'],['ที่มาของแบบ','ออกแบบและผลิตโดย Fixtory Studio']],
+  ,oilsleeve:{name:'ปลอกขวดยาดม ใส่ชื่อได้',sub:'ขวด 8 / 5 / 3 ซีซี',img:'cat/oilsleeve-1.jpg'+IMG_V,from:109,priceText:'฿109 – 129 / ชุด',perPiece:true,unit:'ชุด',
+    /* AU 13 ธ.ค.: แถบสินค้าเหลือใบเดียว (ทุกขนาด) · ขนาดจริงในตะกร้า/ชีตยังใช้ id oilsleeve / oilsleeve-m / oilsleeve-short (group:'oilsleeve') */
+    info:{summary:'ปลอกสวมขวดยาดม มีฝา ป้ายชื่อของคุณ และห่วงพวงกุญแจ ห้อยกระเป๋าได้ · เลือกได้ 3 ขนาด',
+      points:['ขวดลูกกลิ้ง 8 ซีซี ทรงยาว ฿129 / ชุด · ชื่อไม่เกิน 12 ตัวอักษร','ขวดลูกกลิ้ง 5 ซีซี ฿119 / ชุด · ชื่อไม่เกิน 8 ตัวอักษร','ขวดเตี้ยฝาเกลียว 3 ซีซี ฿109 / ชุด · ชื่อไม่เกิน 6 ตัวอักษร','ในชุด: ตัวปลอก + ฝา + ป้ายชื่อ + ห่วงพวงกุญแจ · แพ็กซอง','แถมจี้ดอกไม้ฟรี (สีสุ่มจากร้าน เลือกไม่ได้)','เลือกสีตัวปลอก สีฝา สีพื้นป้าย และสีตัวอักษรได้ 34 สี · ชื่อภาษาอังกฤษ ตัวอักษรลายมือ','เลือกรับขวดยาเพิ่มได้ (8 ซีซี +฿65 · 5 ซีซี +฿42 · 3 ซีซี +฿25 / ชุด)'],
+      spec:[['ขนาด','ขวด 8 / 5 / 3 ซีซี'],['ในชุด','ตัวปลอก · ฝา · ป้ายชื่อ · ห่วงพวงกุญแจ'],['ขวดยา','ไม่รวม · เลือกรับเพิ่มได้'],['แพ็ก','ซอง'],['ที่มาของแบบ','ออกแบบและผลิตโดย Fixtory Studio']],
       gallery:['cat/oilsleeve-1.jpg']}}
-  ,'oilsleeve-m':{name:'ปลอกยาดมลูกกลิ้ง ใส่ชื่อ · ขวด 5 ซีซี',sub:'ขวดลูกกลิ้ง 5 ซีซี',img:'cat/oilsleeve-m-1.jpg'+IMG_V,from:119,perPiece:true,unit:'ชุด',tag:'ใส่ชื่อได้',
+  ,'oilsleeve-m':{name:'ปลอกยาดมลูกกลิ้ง ใส่ชื่อ · ขวด 5 ซีซี',sub:'ขวดลูกกลิ้ง 5 ซีซี',img:'cat/oilsleeve-m-1.jpg'+IMG_V,from:119,perPiece:true,unit:'ชุด',tag:'ใส่ชื่อได้',hidden:true,group:'oilsleeve'/* ซ่อนจากแถบ (AU 13 ธ.ค. ยุบเหลือการ์ดเดียว) · ?p=oilsleeve-m ยังเปิดขนาดนี้ได้ */,
     /* AU สั่งเปิดขาย 12 ธ.ค. · รูปจริง cat/oilsleeve-m-1.jpg (PM 13 ธ.ค. จาก ref/oilsleeve-photos 195628f) · แคตตาล็อกใช้การ์ดรวม oilsleeve */catalogId:'oilsleeve',
     info:{summary:'ปลอกสวมขวดยาดมลูกกลิ้งขนาด 5 ซีซี มีฝาครอบ ป้ายชื่อของคุณ และห่วงพวงกุญแจ ห้อยกระเป๋าได้',
       points:['ใช้กับขวดลูกกลิ้ง 5 ซีซี (ขวดแก้ว Ø18 มม. ยาวรวมฝาประมาณ 7 ซม.) · ไม่รวมขวด','ในชุด: ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ · แพ็กซอง','แถมจี้ดอกไม้ฟรี (สีสุ่มจากร้าน เลือกไม่ได้)','เลือกสีตัวปลอก สีฝา สีพื้นป้าย และสีตัวอักษรได้ 34 สี','ชื่อภาษาอังกฤษ ไม่เกิน 8 ตัวอักษร ตัวอักษรลายมือ','ราคาเดียว ฿119 / ชุด','เลือกรับขวดยาเพิ่มได้ +฿42 / ชุด (ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก)'],
       spec:[['ใช้กับ','ขวดลูกกลิ้ง 5 ซีซี'],['ในชุด','ตัวปลอก · ฝาครอบ · ป้ายชื่อ · ห่วงพวงกุญแจ'],['ขวดยา','ไม่รวม · เลือกรับเพิ่มได้'],['แพ็ก','ซอง'],['ที่มาของแบบ','ออกแบบและผลิตโดย Fixtory Studio']],
       gallery:['cat/oilsleeve-m-1.jpg']}}
-  ,'oilsleeve-short':{name:'ปลอกขวดยาเตี้ย ใส่ชื่อ · ขวด 3 ซีซี',sub:'ขวดแก้วฝาเกลียว 3 ซีซี',img:'cat/oilsleeve-short-1.jpg'+IMG_V,from:109,perPiece:true,unit:'ชุด',tag:'ใส่ชื่อได้',
+  ,'oilsleeve-short':{name:'ปลอกขวดยาเตี้ย ใส่ชื่อ · ขวด 3 ซีซี',sub:'ขวดแก้วฝาเกลียว 3 ซีซี',img:'cat/oilsleeve-short-1.jpg'+IMG_V,from:109,perPiece:true,unit:'ชุด',tag:'ใส่ชื่อได้',hidden:true,group:'oilsleeve',catalogId:'oilsleeve'/* ซ่อนจากแถบ · ?p=oilsleeve-short ยังเปิดขนาดนี้ได้ */,
     info:{summary:'ปลอกสวมขวดยาเตี้ยแบบฝาเกลียว มีฝา ป้ายชื่อของคุณ และห่วงพวงกุญแจ พกง่าย ห้อยกระเป๋าได้',
       points:['ใช้กับขวดแก้วฝาเกลียว 3 ซีซี (ไม่รวมขวด)','ในชุด: ตัวปลอก + ฝา + ป้ายชื่อ + ห่วงพวงกุญแจ · แพ็กซอง','แถมจี้ดอกไม้ฟรี (สีสุ่มจากร้าน เลือกไม่ได้)','เลือกสีตัวปลอก สีฝา สีพื้นป้าย และสีตัวอักษรได้ 34 สี','ชื่อภาษาอังกฤษ ไม่เกิน 6 ตัวอักษร ตัวอักษรลายมือ','ราคาเดียว ฿109 / ชุด','เลือกรับขวดยาเพิ่มได้ +฿25 / ชุด (ใส่มาในปลอก)'],
       spec:[['ใช้กับ','ขวดแก้วฝาเกลียว 3 ซีซี'],['ในชุด','ตัวปลอก · ฝา · ป้ายชื่อ · ห่วงพวงกุญแจ'],['ของแถม','จี้ดอกไม้ (สีสุ่ม)'],['ขวดยา','ไม่รวม · เลือกรับเพิ่มได้'],['แพ็ก','ซอง'],['ที่มาของแบบ','ออกแบบและผลิตโดย Fixtory Studio']],
@@ -966,11 +967,11 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
 return {osParse,osEncode,osClean,OS_MAXLEN,OS_SIZES,osHex,osTh,OS_HEX,OS_PICK,OS_GIFT};})();
 const OS_DESIGN_URL='oilsleeve.html';
 const OS={oilsleeve:{name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',unit:129,bottle:65,bImg:'cat/bottle-8cc.png',bAlt:'ขวดยาดมลูกกลิ้ง 8 ซีซี',bNote:'ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก',img:'cat/oilsleeve-1.jpg',
-    slots:[['body','สีตัวปลอก','Mahogany'],['cap','สีฝาครอบ','Soft Cream'],['plate','สีพื้นป้ายชื่อ','Graphite'],['ink','สีตัวอักษร','Mercerized White']],named:true,nameMax:12,size:'l'},
+    slots:[['body','สีตัวปลอก','Mahogany'],['cap','สีฝาครอบ','Soft Cream'],['plate','สีพื้นป้ายชื่อ','Graphite'],['ink','สีตัวอักษร','Mercerized White']],named:true,nameMax:12,size:'l',sz:'ขวดลูกกลิ้ง 8 ซีซี'},
   'oilsleeve-m':{name:'ปลอกยาดมลูกกลิ้ง ใส่ชื่อ · ขวด 5 ซีซี',unit:119,bottle:42,bImg:'cat/bottle-5cc.png',bAlt:'ขวดยาดมลูกกลิ้ง 5 ซีซี',bNote:'ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก',img:'cat/oilsleeve-m-1.jpg',
-    slots:[['body','สีตัวปลอก','Burgundy'],['cap','สีฝาครอบ','Lavender Mist'],['plate','สีพื้นป้ายชื่อ','Mahogany'],['ink','สีตัวอักษร','Mercerized White']],named:true,nameMax:8,size:'m'},
+    slots:[['body','สีตัวปลอก','Burgundy'],['cap','สีฝาครอบ','Lavender Mist'],['plate','สีพื้นป้ายชื่อ','Mahogany'],['ink','สีตัวอักษร','Mercerized White']],named:true,nameMax:8,size:'m',sz:'ขวดลูกกลิ้ง 5 ซีซี'},
   'oilsleeve-short':{name:'ปลอกขวดยาเตี้ย ใส่ชื่อ · ขวด 3 ซีซี',unit:109,bottle:25,bImg:'cat/bottle-3cc.png',bAlt:'ขวดยา 3 ซีซี',bNote:'ขวดยาพร้อมใช้ ใส่มาในปลอก',img:'cat/oilsleeve-short-1.jpg',
-    slots:[['body','สีตัวปลอก','Light Blue'],['cap','สีฝา','Light Blue'],['plate','สีพื้นป้ายชื่อ','Mahogany'],['ink','สีตัวอักษร','Mercerized White']],named:true,nameMax:6,size:'s'}};   // ใส่ชื่อได้ตั้งแต่ 13 ธ.ค. (AU) · ตะกร้า/รหัสขวดเตี้ยเก่าแบบ 2 สี ไม่มีชื่อ ยังลงตะกร้าได้ (osOld)
+    slots:[['body','สีตัวปลอก','Light Blue'],['cap','สีฝา','Light Blue'],['plate','สีพื้นป้ายชื่อ','Mahogany'],['ink','สีตัวอักษร','Mercerized White']],named:true,nameMax:6,size:'s',sz:'ขวดเตี้ย 3 ซีซี'}};   // ใส่ชื่อได้ตั้งแต่ 13 ธ.ค. (AU) · ตะกร้า/รหัสขวดเตี้ยเก่าแบบ 2 สี ไม่มีชื่อ ยังลงตะกร้าได้ (osOld)
 const OS_BY_SIZE={l:'oilsleeve',m:'oilsleeve-m',s:'oilsleeve-short'};
 const OS_MAX=30, OS_NAME_MAX=12/* ยาวสุดของทุกขนาด · แต่ละสินค้าใช้ OS[id].nameMax */, OS_NAME_RE=/^[A-Za-z0-9 .'&-]*[A-Za-z0-9][A-Za-z0-9 .'&-]*$/;   // ตรงกับ osClean ของหน้าออกแบบ
 let osCart=[];             // [{id,body,cap,plate,ink,name,bottle,qty}] · bottle = ติ๊ก "รับขวดยาด้วย" (ตัวเลือกของสินค้าเดิม บรรทัดเดียว ราคาต่อชุด unit+bottle)
@@ -1006,6 +1007,8 @@ function osConf(box,id){
   const nm=P.named?el('input',{type:'text',id:'osName',maxlength:String(P.nameMax),autocomplete:'off',spellcheck:'false',placeholder:'เช่น Warrock',value:S.name}):null;
   if(nm)nm.addEventListener('input',()=>{S.name=nm.value});
   box.append(
+    el('span',{class:'lbl',style:'margin-top:0'},'ขนาดขวด'),
+    el('div',{class:'opts',style:'margin-bottom:14px;grid-template-columns:repeat(3,minmax(0,1fr))'},['l','m','s'].map(z=>{const q=OS_BY_SIZE[z],Q=OS[q];return el('button',{type:'button',class:'opt','aria-pressed':String(q===id),onclick:()=>{if(q===id)return;current=q;hideErr();renderTabs();renderConf()}},el('span',{},Q.sz.replace(/ \d+ ซีซี$/,''),' ',el('span',{style:'white-space:nowrap'},Q.sz.match(/\d+ ซีซี$/)[0])),el('b',{},fmt(Q.unit)))})),
     el('div',{class:'pv-wrap'},
       el('figure',{class:'pv'},el('img',{src:P.img+IMG_V,alt:P.name,style:'cursor:zoom-in',onclick:()=>openDetail(id)})),
       el('div',{},
@@ -1093,8 +1096,8 @@ if(params.get('pc')){addPcCode(params.get('pc'),params.get('qty'),false);current
 let kc={chars:[],colors:[],col:'pastel',caseColor:'ดำ',strap:0,orient:'vertical',mode:'letters'};
 
 function renderTabs(){
-  $('#ptabs').replaceChildren(...Object.entries(PRODUCTS).filter(([id,p])=>!p.hidden||id===params.get('p')||id===current).map(([id,p])=>el('button',{type:'button',class:'ptab','aria-pressed':String(id===current),onclick:()=>{current=id;renderTabs();renderConf()}},
-    el('span',{class:'pimg',role:'button',tabindex:'0','aria-label':'ดูรูปและรายละเอียด '+p.name,onclick:e=>{e.stopPropagation();openDetail(id)},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openDetail(id)}}},el('img',{src:p.img,alt:''}),el('i',{'aria-hidden':'true',html:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5M10.5 7.5v6M7.5 10.5h6"/></svg>'})),el('div',{},el('b',{},p.name),p.desc?el('small',{class:'pdesc'},p.desc):null,el('span',{},p.sub+(p.perPiece?' · '+(p.fromLabel?'เริ่ม ':'')+fmt(p.from)+' / '+(p.unit||'ชิ้น'):' · เริ่ม '+fmt(p.from))+(p.tag?' · '+p.tag:'')),p.credit?el('small',{class:'pcred'},p.credit.text):null,el('small',{class:'ptip'},'แตะรูปเพื่อดูรายละเอียด')))));
+  $('#ptabs').replaceChildren(...Object.entries(PRODUCTS).filter(([id,p])=>!p.hidden||(!p.group&&(id===params.get('p')||id===current))).map(([id,p])=>el('button',{type:'button',class:'ptab','aria-pressed':String(id===current||(PRODUCTS[current]&&PRODUCTS[current].group===id)),onclick:()=>{current=id;renderTabs();renderConf()}},
+    el('span',{class:'pimg',role:'button',tabindex:'0','aria-label':'ดูรูปและรายละเอียด '+p.name,onclick:e=>{e.stopPropagation();openDetail(id)},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openDetail(id)}}},el('img',{src:p.img,alt:''}),el('i',{'aria-hidden':'true',html:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5M10.5 7.5v6M7.5 10.5h6"/></svg>'})),el('div',{},el('b',{},p.name),p.desc?el('small',{class:'pdesc'},p.desc):null,el('span',{},p.sub+(p.priceText?' · '+p.priceText:p.perPiece?' · '+(p.fromLabel?'เริ่ม ':'')+fmt(p.from)+' / '+(p.unit||'ชิ้น'):' · เริ่ม '+fmt(p.from))+(p.tag?' · '+p.tag:'')),p.credit?el('small',{class:'pcred'},p.credit.text):null,el('small',{class:'ptip'},'แตะรูปเพื่อดูรายละเอียด')))));
 }
 function openDetail(id){
   const p=PRODUCTS[id],i=p.info||{};
@@ -1449,7 +1452,7 @@ function renderCart(){
       el('div',{style:'white-space:nowrap'},fmt(u*t.qty),el('button',{type:'button',class:'x',onclick:()=>{sbCart.splice(i,1);sbSave();if(current==='sipbuddy')renderConf();renderCart()}},'ลบ'))))})}
   if(osCart.length){
     const step=(t,d)=>{if(d>0&&osCount()>=OS_MAX){showErr('สั่งมากกว่านี้ โปรดติดต่อร้านโดยตรง');return}hideErr();t.qty+=d;if(t.qty<1)osCart.splice(osCart.indexOf(t),1);osSave();if(OS[current])renderConf();renderCart()};
-    osCart.forEach((t,i)=>{const P=OS[t.id];c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},osTile(t,64),el('div',{style:'min-width:0'},el('b',{},P.name),el('div',{class:'hint',style:'margin:0'},osLabel(t)),t.bottle?el('div',{class:'hint',style:'margin:0;color:var(--accent-text);font-weight:600'},'รวมขวดยา (+฿'+P.bottle+')'):null,
+    osCart.forEach((t,i)=>{const P=OS[t.id];c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},osTile(t,64),el('div',{style:'min-width:0'},el('b',{},PRODUCTS.oilsleeve.name),el('div',{class:'hint',style:'margin:0'},'ขนาด: '+P.sz+' · '+osLabel(t)),t.bottle?el('div',{class:'hint',style:'margin:0;color:var(--accent-text);font-weight:600'},'รวมขวดยา (+฿'+P.bottle+')'):null,
       el('div',{class:'step'},el('button',{type:'button','aria-label':'ลดจำนวน',onclick:()=>step(t,-1)},'−'),el('b',{},String(t.qty)),el('button',{type:'button','aria-label':'เพิ่มจำนวน',onclick:()=>step(t,1)},'+')))),
       el('div',{style:'white-space:nowrap'},fmt(osUnit(t)*t.qty),el('button',{type:'button',class:'x',onclick:()=>{osCart.splice(i,1);osSave();if(OS[current])renderConf();renderCart()}},'ลบ'))))})}
   if(santaCart.length){const u=santaUnit(santaCart.length);
