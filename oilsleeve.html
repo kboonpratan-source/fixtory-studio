@@ -226,6 +226,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
       <h2>รูปจริง</h2>
       <div class="gal">
         <img src="cat/oilsleeve-1.jpg" alt="ปลอกขวดยาดมขวดยาว ใส่ชื่อบนป้าย ในซองแพ็ก" loading="lazy">
+        <img src="cat/oilsleeve-m-1.jpg" alt="ปลอกขวดยาดม 5 ซีซี ตัวปลอกสีแดงอิฐ ฝาสีเทาชมพู ป้ายชื่อ A.B. พร้อมห่วงพวงกุญแจ" loading="lazy">
         <img src="cat/oilsleeve-short-1.jpg" alt="ปลอกขวดยาเตี้ยสีน้ำเงิน พร้อมห่วงพวงกุญแจ" loading="lazy">
         <img src="cat/oilsleeve-short-2.jpg" alt="ปลอกขวดยาเตี้ยสีน้ำเงิน ในซองแพ็ก" loading="lazy">
       </div>
@@ -381,7 +382,7 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
 
   // ---------- state ----------
   var W = 'Mercerized White', GR = 'Graphite';
-  var DEF = { l: { body: 'Mahogany', cap: 'Soft Cream', plate: GR, ink: W }, m: { body: 'Mahogany', cap: 'Soft Cream', plate: GR, ink: W }, s: { body: 'Cobalt Blue', cap: 'Cobalt Blue' } };   // like the real photos (letter palette, AU 13 ธ.ค.)
+  var DEF = { l: { body: 'Mahogany', cap: 'Soft Cream', plate: GR, ink: W }, m: { body: 'Burgundy', cap: 'Lavender Mist', plate: 'Mahogany', ink: W }, s: { body: 'Cobalt Blue', cap: 'Cobalt Blue' } };   // like the real photos (letter palette, AU 13 ธ.ค.)
   var PAIRS = {
     l: [
       { lbl: 'ตามรูปจริง', body: 'Mahogany', cap: 'Soft Cream', plate: GR, ink: W },
@@ -401,7 +402,7 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
       { lbl: 'เหลืองขาว', body: 'Lemon', cap: W }, { lbl: 'แดงเทา', body: 'Rose Red', cap: GR }
     ]
   };
-  PAIRS.m = PAIRS.l.map(function (p) { return p.lbl === 'ตามรูปจริง' ? Object.assign({}, p, { lbl: 'น้ำตาลครีม' }) : p; });   // no real 5 cc photo yet
+  PAIRS.m = [{ lbl: 'ตามรูปจริง', body: 'Burgundy', cap: 'Lavender Mist', plate: 'Mahogany', ink: W }].concat(PAIRS.l.map(function (p) { return p.lbl === 'ตามรูปจริง' ? Object.assign({}, p, { lbl: 'น้ำตาลครีม' }) : p; }));   // real 5 cc photo cat/oilsleeve-m-1.jpg (PM 13 ธ.ค.)
   var d = Object.assign({ size: 'l', name: '' }, DEF.l), qty = 1;
   function rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }
   function near(c) {   // old OS1 colour (KC_HEX) → closest colour of the letter palette that can be picked now
