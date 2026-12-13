@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""สร้าง catalog.html (เว็บร้าน) จาก artifact แคตตาล็อก (slug 19001d45-8816-4c6d-9a10-28e5865476d0)
+
+ใช้:  python3 tools/build_static_catalog.py <ไฟล์ artifact ที่ read มา หรือไฟล์ที่ publish>
+แล้วรันต่อทุกครั้ง:  python3 tools/seo_catalog.py
+
+- ตัดเปลือกที่ระบบ artifact ห่อให้ (บรรทัด <!doctype ...><body> และ </body></html>) ออก ถ้ามี
+- หัวไฟล์ใช้หัวคงที่ของเว็บ (lang=th, viewport, og:image/og:url, twitter) — seo_catalog.py ใส่ title/description/JSON-LD ให้
+- รูป/วิดีโอใน <script id="data"> ที่เป็น /_blob/<id> เปลี่ยนเป็นไฟล์ใน cat/ ตามคู่ที่ catalog.html เดิมใช้อยู่
+  (จับคู่ตามตำแหน่งในข้อมูลสินค้าเดิม) ถ้ามี blob ใหม่ที่ไม่รู้จัก ให้ใส่คู่ใน tools/catalog_blob_map.json
+  {"<blob id>": "cat/<ไฟล์>?v=<เวอร์ชัน>"} แล้วรันใหม่ (สคริปต์จะหยุดและบอก id ที่ขาด)
+"""
+import json, os, re, sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(REPO, 'catalog.html')
+EXTRA = os.path.join(REPO, 'tools', 'catalog_blob_map.json')
+DATA_RE = re.compile(r'(<script type="application/json" id="data">)(.*?)(</script>)', re.S)
+
+HEAD = ('<!doctype html><html lang="th"><head><meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+        '<meta property="og:image" content="https://fixtory-studio.pages.dev/og-catalog.jpg">'
+        '<meta property="og:url" content="https://fixtory-studio.pages.dev/catalog">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        '<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>\n')
+
+
+def load_data(s):
+    m = DATA_RE.search(s)
+    if not m:
+        sys.exit('ไม่พบ <script id="data">')
+    return json.loads(m.group(2).replace('<\\/', '</'))
+
+
+def pair(a, b, out):
+    """จับคู่ค่า /_blob/ ใน artifact กับ path ใน catalog.html เดิม ตามตำแหน่งเดียวกัน"""
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in a:
+            if k in b:
+                pair(a[k], b[k], out)
+    elif isinstance(a, list) and isinstance(b, list):
+        for x, y in zip(a, b):
+            pair(x, y, out)
+    elif isinstance(a, str) and isinstance(b, str) and a.startswith('/_blob/') and not b.startswith('/_blob/'):
+        out.setdefault(a, b)
+
+
+def products_by_id(d):
+    return {p.get('id'): p for p in d.get('products', [])}
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    src = open(sys.argv[1], encoding='utf-8').read()
+    # ตัดเปลือก artifact
+    if src.startswith('<!doctype html><html><head><meta charset=utf8>'):
+        src = src[src.index('<body>') + len('<body>'):].lstrip('\n')
+    src = re.sub(r'\s*</body></html>\s*$', '\n', src)
+    # ตัด title / meta ของ artifact ด้านบน (เว็บใช้ของ seo_catalog.py)
+    src = re.sub(r'^<title>[^<]*</title>\n', '', src, count=1)
+    src = re.sub(r'^<meta name="claude:viewport-fit-sides" content="cover">\n', '', src, count=1)
+    src = src.replace('\\n<meta name="claude:viewport-fit-sides" content="cover">\\n', '\\n\\n')
+
+    # คู่ blob → ไฟล์ใน cat/
+    mp = {}
+    if os.path.exists(OUT):
+        old, new = load_data(open(OUT, encoding='utf-8').read()), load_data(src)
+        pair(new.get('shop', {}), old.get('shop', {}), mp)
+        ob = products_by_id(old)
+        for p in new.get('products', []):
+            if p.get('id') in ob:
+                pair(p, ob[p['id']], mp)
+    if os.path.exists(EXTRA):
+        mp.update(json.load(open(EXTRA, encoding='utf-8')))
+
+    m = DATA_RE.search(src)
+    raw = m.group(2)
+    missing = sorted(set(re.findall(r'/_blob/[0-9a-f]+', raw)) - set(mp))
+    if missing:
+        sys.exit('blob ที่ยังไม่มีไฟล์ใน cat/ (ใส่ใน tools/catalog_blob_map.json):\n' + '\n'.join(missing))
+    raw = re.sub(r'/_blob/[0-9a-f]+', lambda x: mp[x.group(0)], raw)
+    src = src[:m.start(2)] + raw + src[m.end(2):]
+    if '/_blob/' in src[m.start():m.start() + len(raw) + 100]:
+        sys.exit('ยังมี /_blob/ เหลือในข้อมูล')
+
+    open(OUT, 'w', encoding='utf-8').write(HEAD + src.rstrip('\n') + '\n</body></html>')
+    print('ok catalog.html ·', len(mp), 'blob → cat/ · ต่อด้วย: python3 tools/seo_catalog.py')
+
+
+if __name__ == '__main__':
+    main()
