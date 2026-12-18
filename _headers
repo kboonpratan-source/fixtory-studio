@@ -1,0 +1,4 @@
+# Cloudflare Pages: ให้แคตตาล็อก (artifact บน claude.ai) อ่านยอดขายแบบปัดขั้นได้ · ไฟล์มีแค่ตัวเลขขั้น ไม่มีข้อมูลลูกค้า
+/sold.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=600
