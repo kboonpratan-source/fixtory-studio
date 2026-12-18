@@ -404,7 +404,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
     row('กรอบสวิตช์ ' + n + ' ชิ้น × ' + fmt(unit) + ' / ชิ้น', fmt(total));
     row('รวม (ยังไม่รวมค่าส่ง)', fmt(total), 'tot');
     $('total').textContent = fmt(total);
-    $('ship').textContent = n <= 2 ? 'ส่งออกจากร้านภายใน 1 วันทำการ (สั่งก่อน ' + CUTOFF + ' น.)' : 'ส่งออกจากร้านภายใน 2 วันทำการ';
+    $('ship').textContent = 'ส่งออกจากร้านภายใน 1–3 วันทำการ'; // AU 18 ธ.ค. 2569: 1–10 ชิ้น 1–3 วันทำการ (MAX_QTY 9 · 10+ นัดทางแชตผ่าน #bulk)
     var c = code(); $('code').textContent = c;
     var ob = $('orderBtn'), ok = $('fitOk').checked;
     ob.href = ORDER_URL + '&code=' + encodeURIComponent(c) + '&qty=' + n;

@@ -47,6 +47,7 @@ h1 { margin: 6px 0 0; font-family: var(--f-display); font-weight: 400; font-size
 .lede { margin: 0; color: var(--muted); max-width: 62ch; }
 .tag.gift { margin-top: 2px; }
 .tag { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--accent-text); background: var(--sunk); border-radius: 999px; padding: 2px 10px; width: fit-content; }
+.tag.eco { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--surface)); }
 
 .app { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "viz panel" "sum panel"; grid-template-rows: auto 1fr; gap: 20px; align-items: start; }
 .viz { grid-area: viz; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -172,6 +173,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
     <h1>ปลอกขวดยาดม · ใส่ชื่อได้</h1>
     <p class="lede">ปลอกพวงกุญแจสำหรับขวดยาดม มีฝาครอบและห่วงพวงกุญแจ เลือกขนาด เลือกสีเองทุกส่วน ใส่ชื่อบนป้ายด้านหน้าได้ทุกขนาด หรือกด 🎲 ให้สุ่มสีให้</p>
     <span class="tag">ร้านออกแบบเอง</span>
+    <span class="tag eco">♻ ใช้ซ้ำได้ · เปลี่ยนแค่ขวด</span>
     <span class="tag gift">🌸 แถมจี้ดอกไม้ฟรี (สีสุ่มจากร้าน เลือกไม่ได้)</span>
   </header>
   <div class="app">
@@ -237,6 +239,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
         <li><b>ขวดยาว ใส่ชื่อ ฿129 / ชุด</b>: <span data-fits="l">ใช้กับยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี</span> · ในชุดมีตัวปลอก ฝาครอบ ป้ายชื่อ และห่วงพวงกุญแจ</li>
         <li><b>ขวด 5 ซีซี ใส่ชื่อ ฿119 / ชุด</b>: <span data-fits="m">ใช้กับพิมเสนน้ำ ตราโป๊ยเซียน ลูกกลิ้ง 5 ซีซี</span> (ขวดแก้ว Ø18 มม. ยาวรวมฝาประมาณ 7 ซม.) · ในชุดมีตัวปลอก ฝาครอบ ป้ายชื่อ และห่วงพวงกุญแจ · ชื่อไม่เกิน 8 ตัวอักษร</li>
         <li><b>ขวดเตี้ย ใส่ชื่อ ฿109 / ชุด</b>: <span data-fits="s">ใช้กับขวดแก้วฝาเกลียว 3 ซีซี ทรงตามรูป</span> · ในชุดมีตัวปลอก ฝา ป้ายชื่อ และห่วงพวงกุญแจ · ชื่อไม่เกิน 6 ตัวอักษร</li>
+        <li>ยาหมดไม่ต้องทิ้งปลอก ถอดเปลี่ยนขวดใหม่ได้ ปลอก ฝา และป้ายชื่อเดิมใช้ต่อได้</li>
         <li><b>แถมจี้ดอกไม้ฟรีทุกชุด</b> (สีสุ่มจากร้าน เลือกไม่ได้)</li>
         <li>ไม่รวมขวด · ติ๊ก "รับขวดยาด้วย" เพิ่มได้ ต่อชุด: <span data-bb="l">ยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี</span> +฿65 / <span data-bb="m">พิมเสนน้ำ ตราโป๊ยเซียน ลูกกลิ้ง 5 ซีซี</span> +฿42 / <span data-bb="s">ยาน้ำมัน ตราเสียงผา 3 ซีซี</span> +฿25 · แพ็กใส่ซองพร้อมให้</li>
       </ul>
@@ -246,7 +249,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
         <button type="button" data-zoom="cat/bottle-3cc.png" data-cap-size="s"><img src="cat/bottle-3cc.png" width="45" height="96" alt="" loading="lazy"><span>3 ซีซี</span></button>
         <small>🔍 แตะรูปขวดเพื่อดูใหญ่</small>
       </div>
-      <dl class="spec"><dt>เลือกสีได้</dt><dd>34 สี ทุกส่วน</dd><dt>ที่มาของแบบ</dt><dd>ร้านออกแบบเอง</dd></dl>
+      <dl class="spec"><dt>วัสดุ</dt><dd>PLA ทำจากพืช</dd><dt>เลือกสีได้</dt><dd>34 สี ทุกส่วน</dd><dt>ที่มาของแบบ</dt><dd>ร้านออกแบบเอง</dd></dl>
     </div>
     <div>
       <h2>รูปจริง</h2>
