@@ -139,14 +139,29 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
 .size span { font-size: 12.5px; color: var(--muted); }
 .size em { font-style: normal; font-weight: 600; color: var(--accent-text); font-variant-numeric: tabular-nums; }
 .size[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--accent); background: var(--sunk); }
-.btl { display: flex; align-items: center; gap: 12px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 14px; padding: 10px 12px; cursor: pointer; }
+.btl { display: flex; align-items: center; gap: 8px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 14px; padding: 6px 6px 6px 12px; }
+.btl-l { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; cursor: pointer; align-self: stretch; }
 .btl:has(input:checked) { box-shadow: inset 0 0 0 2.5px var(--accent); background: var(--sunk); }
 .btl input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--accent); }
 .btl .bt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; line-height: 1.4; }
 .btl .bt b { font-size: 15px; }
 .btl .bt b em { font-style: normal; color: var(--accent-text); font-variant-numeric: tabular-nums; }
 .btl .bt span { font-size: 12.5px; color: var(--muted); }
-.btl img { flex: none; width: 45px; height: 96px; display: block; }   /* รูป 300×640 ทั้งสองขนาด แสดงสูงเท่ากัน = เห็นขนาดขวดต่างกันจริง (ไม่ยืด) */
+.btl-zoom { flex: none; border: 0; background: none; padding: 2px 2px 4px; border-radius: 10px; cursor: zoom-in; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: 11px; line-height: 1.2; white-space: nowrap; }
+.btl-zoom:hover, .btl-zoom:focus-visible { background: var(--sunk); }
+.btl-zoom img { width: 60px; height: 128px; display: block; }   /* รูป 300×640 ทุกขนาด แสดงสูงเท่ากัน = เห็นขนาดขวดต่างกันจริง (ไม่ยืด) · แตะเปิดเต็มจอ ไม่ติ๊กช่องรับขวด */
+.fits { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.fits b { font-weight: 600; }
+.brand-note { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+.bottles { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.bottles button { border: 0; background: var(--sunk); border-radius: 12px; padding: 6px 8px 4px; cursor: zoom-in; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; color: var(--ink); }
+.bottles img { width: 45px; height: 96px; display: block; }
+.bottles small { color: var(--muted); font-size: 12px; align-self: center; }
+.zlb { position: fixed; inset: 0; z-index: 100; background: rgba(12, 9, 8, .92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 56px 16px 24px; cursor: zoom-out; }
+.zlb[hidden] { display: none; }
+.zlb img { max-width: min(100%, 600px); max-height: calc(100dvh - 130px); width: auto; height: auto; object-fit: contain; display: block; background: #fff; border-radius: 14px; }
+.zlb p { margin: 0; color: #fff; font-size: 14px; text-align: center; max-width: 40ch; }
+.zlb-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
 .lin input#nm { font-family: "Great Vibes", "DM Sans", cursive; font-size: 26px; font-weight: 400; padding-block: 4px; }
 </style>
 </head>
@@ -181,7 +196,9 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
           <button type="button" class="size" data-s="m" aria-pressed="false"><b>ขวด 5 ซีซี · ใส่ชื่อ</b><span>ขวดลูกกลิ้ง 5 ซีซี</span><em>฿119</em></button>
           <button type="button" class="size" data-s="s" aria-pressed="false"><b>ขวดเตี้ย · ใส่ชื่อ</b><span>ขวดแก้วฝาเกลียว 3 ซีซี</span><em>฿109</em></button>
         </div>
-        <label class="btl" for="btl"><input type="checkbox" id="btl"><span class="bt"><b>รับขวดยาด้วย <em id="btlPrice">+฿65 / ชุด</em></b><span id="btlNote">ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก</span></span><img id="btlImg" src="cat/bottle-8cc.png" width="45" height="96" alt="ขวดยาดมลูกกลิ้ง 8 ซีซี"></label>
+        <p class="fits" id="fits" aria-live="polite">ใช้กับยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี</p>
+        <div class="btl"><label class="btl-l" for="btl"><input type="checkbox" id="btl"><span class="bt"><b>รับขวดยาด้วย <em id="btlPrice">+฿65 / ชุด</em></b><span id="btlNote">ยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี ใส่มาในปลอก</span></span></label><button type="button" class="btl-zoom" id="btlZoom" aria-label="ดูรูปขวดใหญ่"><img id="btlImg" src="cat/bottle-8cc.png" width="60" height="128" alt="ขวดยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี"><span aria-hidden="true">🔍 แตะดูใหญ่</span></button></div>
+        <p class="brand-note" id="brandNote">ชื่อยี่ห้อใช้บอกขนาดขวดที่ใส่ได้เท่านั้น ร้านไม่ได้เป็นตัวแทนหรือเกี่ยวข้องกับเจ้าของยี่ห้อ</p>
       </div>
       <div class="step">
         <div class="step-t"><i>2</i>สี <span class="hint">กดชุดสีแนะนำ หรือเลือกเองทีละส่วน</span></div>
@@ -217,12 +234,18 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
       <h2>ข้อมูลสินค้า</h2>
       <p>ปลอกพวงกุญแจสำหรับขวดยาดม พกติดกระเป๋าหรือพวงกุญแจได้ ฝาครอบกันขวดหลุด เลือกสีได้ทุกส่วน ใส่ชื่อบนป้ายได้ทุกขนาด</p>
       <ul>
-        <li><b>ขวดยาว ใส่ชื่อ ฿129 / ชุด</b>: ใช้กับขวดลูกกลิ้ง 8 ซีซี ทรงยาว · ในชุดมีตัวปลอก ฝาครอบ ป้ายชื่อ และห่วงพวงกุญแจ</li>
-        <li><b>ขวด 5 ซีซี ใส่ชื่อ ฿119 / ชุด</b>: ใช้กับขวดลูกกลิ้ง 5 ซีซี (ขวดแก้ว Ø18 มม. ยาวรวมฝาประมาณ 7 ซม.) · ในชุดมีตัวปลอก ฝาครอบ ป้ายชื่อ และห่วงพวงกุญแจ · ชื่อไม่เกิน 8 ตัวอักษร</li>
-        <li><b>ขวดเตี้ย ใส่ชื่อ ฿109 / ชุด</b>: ใช้กับขวดแก้วฝาเกลียว 3 ซีซี · ในชุดมีตัวปลอก ฝา ป้ายชื่อ และห่วงพวงกุญแจ · ชื่อไม่เกิน 6 ตัวอักษร</li>
+        <li><b>ขวดยาว ใส่ชื่อ ฿129 / ชุด</b>: <span data-fits="l">ใช้กับยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี</span> · ในชุดมีตัวปลอก ฝาครอบ ป้ายชื่อ และห่วงพวงกุญแจ</li>
+        <li><b>ขวด 5 ซีซี ใส่ชื่อ ฿119 / ชุด</b>: <span data-fits="m">ใช้กับพิมเสนน้ำ ตราโป๊ยเซียน ลูกกลิ้ง 5 ซีซี</span> (ขวดแก้ว Ø18 มม. ยาวรวมฝาประมาณ 7 ซม.) · ในชุดมีตัวปลอก ฝาครอบ ป้ายชื่อ และห่วงพวงกุญแจ · ชื่อไม่เกิน 8 ตัวอักษร</li>
+        <li><b>ขวดเตี้ย ใส่ชื่อ ฿109 / ชุด</b>: <span data-fits="s">ใช้กับขวดแก้วฝาเกลียว 3 ซีซี ทรงตามรูป</span> · ในชุดมีตัวปลอก ฝา ป้ายชื่อ และห่วงพวงกุญแจ · ชื่อไม่เกิน 6 ตัวอักษร</li>
         <li><b>แถมจี้ดอกไม้ฟรีทุกชุด</b> (สีสุ่มจากร้าน เลือกไม่ได้)</li>
-        <li>ไม่รวมขวด · ติ๊ก "รับขวดยาด้วย" เพิ่มได้ (ขวดยาว +฿65 / ขวด 5 ซีซี +฿42 / ขวดเตี้ย +฿25 ต่อชุด) · แพ็กใส่ซองพร้อมให้</li>
+        <li>ไม่รวมขวด · ติ๊ก "รับขวดยาด้วย" เพิ่มได้ ต่อชุด: <span data-bb="l">ยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี</span> +฿65 / <span data-bb="m">พิมเสนน้ำ ตราโป๊ยเซียน ลูกกลิ้ง 5 ซีซี</span> +฿42 / <span data-bb="s">ยาน้ำมัน ตราเสียงผา 3 ซีซี</span> +฿25 · แพ็กใส่ซองพร้อมให้</li>
       </ul>
+      <div class="bottles" aria-label="ขวดที่ใช้กับปลอกแต่ละขนาด (แตะดูรูปใหญ่)">
+        <button type="button" data-zoom="cat/bottle-8cc.png" data-cap-size="l"><img src="cat/bottle-8cc.png" width="45" height="96" alt="" loading="lazy"><span>8 ซีซี</span></button>
+        <button type="button" data-zoom="cat/bottle-5cc.png" data-cap-size="m"><img src="cat/bottle-5cc.png" width="45" height="96" alt="" loading="lazy"><span>5 ซีซี</span></button>
+        <button type="button" data-zoom="cat/bottle-3cc.png" data-cap-size="s"><img src="cat/bottle-3cc.png" width="45" height="96" alt="" loading="lazy"><span>3 ซีซี</span></button>
+        <small>🔍 แตะรูปขวดเพื่อดูใหญ่</small>
+      </div>
       <dl class="spec"><dt>เลือกสีได้</dt><dd>34 สี ทุกส่วน</dd><dt>ที่มาของแบบ</dt><dd>ร้านออกแบบเอง</dd></dl>
     </div>
     <div>
@@ -236,6 +259,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
       </div>
     </div>
   </section>
+  <div class="zlb" id="zlb" hidden role="dialog" aria-modal="true" aria-label="รูปขวดขนาดใหญ่"><button type="button" class="zlb-x" id="zlbX" aria-label="ปิด">×</button><img id="zlbImg" src="" alt=""><p id="zlbCap"></p></div>
   <footer>ออกแบบและผลิตโดย Fixtory Studio · fixtory.studio · 081-336-8232</footer>
 </div>
 <script>
@@ -258,10 +282,14 @@ const OS_PICK=OS_COLORS.filter(c=>OS_HIDDEN.indexOf(c)<0);   // สีที่�
 const OS1_COLORS=Object.keys(KC_HEX);  // รหัส OS1 เก่า (ก่อน 13 ธ.ค. · สี KC_HEX 16 สี) อ่านและลงตะกร้าได้ตามเดิม
 function osHex(c){return OS_HEX[c]||KC_HEX[c]||'#cccccc'}
 function osTh(c){return OS_TH[c]||c}   // ชื่อสีไทย (สี OS1 เก่าเป็นชื่อไทยอยู่แล้ว)
+// ยี่ห้อขวด (AU 18 ธ.ค. 2569: ลูกค้าควรรู้ว่าปลอกแต่ละขนาดใช้กับขวดยี่ห้ออะไร · บางคนอาจไม่ชอบกลิ่น) · fits = ใช้กับขวดอะไร (โชว์ตอนเลือกขนาด) · bBrand = ขวดที่ร้านใส่ให้เมื่อติ๊กรับขวด (ส่งเข้าชีตด้วย)
+// ขวด 3 ซีซี: แก้ชื่อยี่ห้อที่ OS_BOTTLES_S ที่เดียว ("เสียงผา" อ่านจากฉลาก · PM รอ AU ยืนยันการสะกด) · ตัวแรก = ขวดที่ร้านใส่ให้ตอนนี้ · เพิ่มยี่ห้อต่อท้ายได้ (ยังไม่มีตัวเลือกให้ลูกค้าเลือก)
+const OS_BOTTLES_S=['ยาน้ำมัน ตราเสียงผา'];
+const OS_BRAND_NOTE='ชื่อยี่ห้อใช้บอกขนาดขวดที่ใส่ได้เท่านั้น ร้านไม่ได้เป็นตัวแทนหรือเกี่ยวข้องกับเจ้าของยี่ห้อ';   // 1 จุดต่อหน้า ใต้ส่วนขวด
 const OS_SIZES={
-  l:{id:'oilsleeve',name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',price:129,bottle:'ขวดลูกกลิ้ง 8 ซีซี ทรงยาว',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:65,bImg:'cat/bottle-8cc.png',bAlt:'ขวดยาดมลูกกลิ้ง 8 ซีซี',bNote:'ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก',named:true,maxLen:12},
-  m:{id:'oilsleeve-m',name:'ปลอกยาดมลูกกลิ้ง ใส่ชื่อ · ขวด 5 ซีซี',price:119,bottle:'ขวดลูกกลิ้ง 5 ซีซี',fit:'ขวดแก้ว Ø18 มม. ยาวรวมฝาประมาณ 7 ซม.',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:42,bImg:'cat/bottle-5cc.png',bAlt:'ขวดยาดมลูกกลิ้ง 5 ซีซี',bNote:'ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก',named:true,maxLen:8},
-  s:{id:'oilsleeve-short',name:'ปลอกขวดยาเตี้ย ใส่ชื่อ',price:109,bottle:'ขวดแก้วฝาเกลียว 3 ซีซี',set:'ตัวปลอก + ฝา + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:25,bImg:'cat/bottle-3cc.png',bAlt:'ขวดยา 3 ซีซี',bNote:'ขวดยาพร้อมใช้ ใส่มาในปลอก',named:true,maxLen:6}
+  l:{id:'oilsleeve',name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',price:129,bottle:'ขวดลูกกลิ้ง 8 ซีซี ทรงยาว',fits:'ยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:65,bImg:'cat/bottle-8cc.png',bBrand:'ยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี',named:true,maxLen:12},
+  m:{id:'oilsleeve-m',name:'ปลอกยาดมลูกกลิ้ง ใส่ชื่อ · ขวด 5 ซีซี',price:119,bottle:'ขวดลูกกลิ้ง 5 ซีซี',fits:'พิมเสนน้ำ ตราโป๊ยเซียน ลูกกลิ้ง 5 ซีซี',fit:'ขวดแก้ว Ø18 มม. ยาวรวมฝาประมาณ 7 ซม.',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:42,bImg:'cat/bottle-5cc.png',bBrand:'พิมเสนน้ำ ตราโป๊ยเซียน ลูกกลิ้ง 5 ซีซี',named:true,maxLen:8},
+  s:{id:'oilsleeve-short',name:'ปลอกขวดยาเตี้ย ใส่ชื่อ',price:109,bottle:'ขวดแก้วฝาเกลียว 3 ซีซี',fits:'ขวดแก้วฝาเกลียว 3 ซีซี ทรงตามรูป',eg:OS_BOTTLES_S.join(' / '),more:'ยี่ห้อและกลิ่นอื่นจะทยอยเพิ่ม',set:'ตัวปลอก + ฝา + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:25,bImg:'cat/bottle-3cc.png',bBrand:OS_BOTTLES_S[0]+' 3 ซีซี',named:true,maxLen:6}
 };   // ขวดเตี้ยใส่ชื่อได้ (AU 13 ธ.ค.: ชิ้นจริง V18 ป้าย 11.6×21.6 มม. · ≤6 ตัว · ราคาเดิม 109 / +ขวด 134) · ราคาเดียวทุกจำนวน · ไม่รวมขวด · ติ๊ก "รับขวดยาด้วย" บวก bPrice ต่อชุด (AU 12 ธ.ค.: ตัวเลือกของสินค้าเดิม ไม่ใช่สินค้าแยก → ชุดละ 194 / 134) · ขวด 5 ซีซี (AU 12 ธ.ค.) ฿119 +ขวด ฿42 = 161
 const OS_MAXLEN=12;    // ชื่อบนป้าย ภาษาอังกฤษ ฟอนต์ Great Vibes · ยาวสุด 12 ตัว (ขวดยาว) · ขวด 5 ซีซี ≤8 ตัว · ขวดเตี้ย ≤6 ตัว (OS_SIZES.*.maxLen)
 const OS_GIFT='แถมจี้ดอกไม้ฟรี (สีสุ่มจากร้าน เลือกไม่ได้)';   // AU 13 ธ.ค.: ทุกขนาด ทุกชุด (อังกฤษในแคตตาล็อก: Free flower charm (random colour))
@@ -289,7 +317,9 @@ function osParse(code){
 }
 function osUnit(size,b){const z=OS_SIZES[size];return z.price+(b?z.bPrice:0)}   // ราคาต่อชุด (รวมขวดยาถ้าติ๊ก)
 function osPrice(size,n,b){return osUnit(size,b)*n}
-function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · ตัวปลอกสี'+osTh(d.body)+' ฝาสี'+osTh(d.cap)+(z.named&&d.plate?' · ป้ายสี'+osTh(d.plate)+' ตัวอักษรสี'+osTh(d.ink)+' · ชื่อ: '+d.name:'')+(d.bottle?' + ขวดยา':'')}
+function osBNote(z){return z.bBrand+' ใส่มาในปลอก'}   // คำใต้ช่องติ๊ก "รับขวดยาด้วย"
+function osFits(z){return 'ใช้กับ'+z.fits+(z.eg?' เช่น '+z.eg:'')+(z.more?' · '+z.more:'')}   // บอกตอนเลือกขนาด (ไม่ต้องติ๊กรับขวด)
+function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · ตัวปลอกสี'+osTh(d.body)+' ฝาสี'+osTh(d.cap)+(z.named&&d.plate?' · ป้ายสี'+osTh(d.plate)+' ตัวอักษรสี'+osTh(d.ink)+' · ชื่อ: '+d.name:'')+(d.bottle?' + ขวด'+z.bBrand:'')}
   // ---- end copy ----
 
   // ---------- drawing: scene = SVG parts + text items (texts are redrawn on canvas so the saved picture keeps the web font) ----------
@@ -471,15 +501,16 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
     $('cn').textContent = [...raw].length + '/' + MX; $('cn').classList.toggle('over', L_ && !!raw && !ok);
     $('nmWarn').textContent = ns.msg;
     d.bottle = !!d.bottle; $('btl').checked = d.bottle;
-    $('btlPrice').textContent = '+' + fmt(Z.bPrice) + ' / ชุด'; var bi = $('btlImg'); if (bi.getAttribute('src') !== Z.bImg) bi.src = Z.bImg; bi.alt = Z.bAlt; $('btlNote').textContent = Z.bNote;
+    $('btlPrice').textContent = '+' + fmt(Z.bPrice) + ' / ชุด'; var bi = $('btlImg'); if (bi.getAttribute('src') !== Z.bImg) bi.src = Z.bImg; bi.alt = 'ขวด' + Z.bBrand; $('btlNote').textContent = osBNote(Z);
+    $('fits').textContent = osFits(Z);
     var U = osUnit(d.size, d.bottle), tot = osPrice(d.size, qty, d.bottle);
     $('perPiece').textContent = 'ชุดละ ' + fmt(U);
-    $('tiers').innerHTML = '<b>' + Z.name + '</b> · ใช้กับ' + Z.bottle + (Z.fit ? ' (' + Z.fit + ')' : '') + ' · ในชุด: ' + Z.set + (d.bottle ? ' + ขวดยา' : ' · ไม่รวมขวด') + ' · ราคาเดียวทุกจำนวน';
+    $('tiers').innerHTML = '<b>' + Z.name + '</b> · ใช้กับ' + Z.fits + (Z.fit ? ' (' + Z.fit + ')' : '') + ' · ในชุด: ' + Z.set + (d.bottle ? ' + ขวด' + Z.bBrand : ' · ไม่รวมขวด') + ' · ราคาเดียวทุกจำนวน';
     $('total').textContent = fmt(tot);
     $('qty').textContent = qty; $('minus').disabled = qty <= 1; $('plus').disabled = qty >= OS_MAXQTY;
     var Ls = $('lines'); Ls.textContent = '';
     Ls.append(el('div', {}, el('span', {}, ({ l: 'ปลอกขวดยาว ใส่ชื่อ', m: 'ปลอกขวด 5 ซีซี ใส่ชื่อ', s: 'ปลอกขวดเตี้ย ใส่ชื่อ' })[d.size] + (d.bottle ? ' + ขวดยา' : '') + ' ' + qty + ' ชุด × ' + fmt(U)), el('span', {}, fmt(tot))));
-    if (d.bottle) Ls.append(el('div', {}, el('span', {}, 'รวมขวดยา (+' + fmt(Z.bPrice) + ' / ชุด)'), el('span', {}, '')));
+    if (d.bottle) Ls.append(el('div', {}, el('span', {}, 'รวมขวด' + Z.bBrand + ' (+' + fmt(Z.bPrice) + ' / ชุด)'), el('span', {}, '')));
     if (L_ && d.name && ok) Ls.append(el('div', {}, el('span', {}, 'ชื่อบนป้าย "' + d.name + '"'), el('span', {}, 'รวมในราคา')));
     Ls.append(el('div', {}, el('span', {}, '🌸 จี้ดอกไม้ ' + qty + ' ชิ้น (สีสุ่ม เลือกไม่ได้)'), el('span', {}, 'แถมฟรี')));
     Ls.append(el('div', { class: 'tot' }, el('span', {}, 'รวม (ยังไม่รวมค่าส่ง)'), el('span', {}, fmt(tot))));
@@ -498,6 +529,18 @@ function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · �
     d.size = b.dataset.s; render();
   });
   $('btl').addEventListener('change', function (e) { d.bottle = e.target.checked; render(); });
+  // รูปขวดเปิดเต็มจอ (แตะ/คลิก) · ปิดด้วยแตะที่ใดก็ได้ / ปุ่ม × / Esc · ไม่ไปติ๊กช่องรับขวด (ปุ่มอยู่นอก label)
+  var zBack = null;
+  function zOpen(src, cap) { zBack = document.activeElement; $('zlbImg').src = src; $('zlbImg').alt = cap; $('zlbCap').textContent = cap; $('zlb').hidden = false; document.body.style.overflow = 'hidden'; $('zlbX').focus(); }
+  function zClose() { if ($('zlb').hidden) return; $('zlb').hidden = true; document.body.style.overflow = ''; if (zBack && zBack.focus) zBack.focus(); }
+  $('btlZoom').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); var Z = OS_SIZES[d.size]; zOpen(Z.bImg, 'ขวด' + Z.bBrand); });
+  $('zlb').addEventListener('click', zClose);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zClose(); });
+  document.querySelectorAll('[data-zoom]').forEach(function (b) { var Z = OS_SIZES[b.dataset.capSize]; b.setAttribute('aria-label', 'ดูรูปใหญ่: ขวด' + Z.bBrand); b.addEventListener('click', function () { zOpen(b.dataset.zoom, 'ขวด' + Z.bBrand); }); });
+  // ข้อความยี่ห้อในข้อมูลสินค้า มาจาก OS_SIZES (แก้ชื่อยี่ห้อที่เดียว)
+  document.querySelectorAll('[data-fits]').forEach(function (n) { var Z = OS_SIZES[n.dataset.fits]; n.textContent = 'ใช้กับ' + Z.fits + (Z.eg ? ' เช่น ' + Z.eg : ''); });
+  document.querySelectorAll('[data-bb]').forEach(function (n) { n.textContent = OS_SIZES[n.dataset.bb].bBrand; });
+  $('brandNote').textContent = OS_BRAND_NOTE;
   $('minus').onclick = function () { qty = Math.max(1, qty - 1); render(); };
   $('plus').onclick = function () { qty = Math.min(OS_MAXQTY, qty + 1); render(); };
   $('reset').onclick = function () { Object.assign(d, DEF[d.size]); render(); };

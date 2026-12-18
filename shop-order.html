@@ -217,6 +217,13 @@ textarea{min-height:76px;resize:vertical}
 .cart-item .thumb{display:block;margin-top:6px;max-width:100%;height:auto}
 @media (max-width:560px){.kc-top{grid-template-columns:132px minmax(0,1fr);gap:10px}.kc-pv{min-height:200px;padding:10px 4px 8px}.kc-pv .seg button{padding:4px 7px;font-size:11.5px}.kb button{height:38px;font-size:14px}.dot{width:30px;height:30px}}
 [hidden]{display:none!important}
+.bz{flex:none;border:0;background:none;padding:2px 0 4px;border-radius:10px;cursor:zoom-in;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:11px;font-weight:400;line-height:1.2;white-space:nowrap}
+.bz:hover,.bz:focus-visible{background:var(--sunk)}
+.bz img{width:45px;height:96px;display:block}
+.zlb{position:fixed;inset:0;z-index:100;background:rgba(12,9,8,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 16px 24px;cursor:zoom-out}
+.zlb img{max-width:min(100%,600px);max-height:calc(100dvh - 130px);width:auto;height:auto;object-fit:contain;display:block;background:#fff;border-radius:14px}
+.zlb p{margin:0;color:#fff;font-size:14px;text-align:center;max-width:40ch}
+.zlb .zx{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -932,10 +939,14 @@ const OS_PICK=OS_COLORS.filter(c=>OS_HIDDEN.indexOf(c)<0);   // สีที่�
 const OS1_COLORS=Object.keys(KC_HEX);  // รหัส OS1 เก่า (ก่อน 13 ธ.ค. · สี KC_HEX 16 สี) อ่านและลงตะกร้าได้ตามเดิม
 function osHex(c){return OS_HEX[c]||KC_HEX[c]||'#cccccc'}
 function osTh(c){return OS_TH[c]||c}   // ชื่อสีไทย (สี OS1 เก่าเป็นชื่อไทยอยู่แล้ว)
+// ยี่ห้อขวด (AU 18 ธ.ค. 2569: ลูกค้าควรรู้ว่าปลอกแต่ละขนาดใช้กับขวดยี่ห้ออะไร · บางคนอาจไม่ชอบกลิ่น) · fits = ใช้กับขวดอะไร (โชว์ตอนเลือกขนาด) · bBrand = ขวดที่ร้านใส่ให้เมื่อติ๊กรับขวด (ส่งเข้าชีตด้วย)
+// ขวด 3 ซีซี: แก้ชื่อยี่ห้อที่ OS_BOTTLES_S ที่เดียว ("เสียงผา" อ่านจากฉลาก · PM รอ AU ยืนยันการสะกด) · ตัวแรก = ขวดที่ร้านใส่ให้ตอนนี้ · เพิ่มยี่ห้อต่อท้ายได้ (ยังไม่มีตัวเลือกให้ลูกค้าเลือก)
+const OS_BOTTLES_S=['ยาน้ำมัน ตราเสียงผา'];
+const OS_BRAND_NOTE='ชื่อยี่ห้อใช้บอกขนาดขวดที่ใส่ได้เท่านั้น ร้านไม่ได้เป็นตัวแทนหรือเกี่ยวข้องกับเจ้าของยี่ห้อ';   // 1 จุดต่อหน้า ใต้ส่วนขวด
 const OS_SIZES={
-  l:{id:'oilsleeve',name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',price:129,bottle:'ขวดลูกกลิ้ง 8 ซีซี ทรงยาว',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:65,bImg:'cat/bottle-8cc.png',bAlt:'ขวดยาดมลูกกลิ้ง 8 ซีซี',bNote:'ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก',named:true,maxLen:12},
-  m:{id:'oilsleeve-m',name:'ปลอกยาดมลูกกลิ้ง ใส่ชื่อ · ขวด 5 ซีซี',price:119,bottle:'ขวดลูกกลิ้ง 5 ซีซี',fit:'ขวดแก้ว Ø18 มม. ยาวรวมฝาประมาณ 7 ซม.',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:42,bImg:'cat/bottle-5cc.png',bAlt:'ขวดยาดมลูกกลิ้ง 5 ซีซี',bNote:'ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก',named:true,maxLen:8},
-  s:{id:'oilsleeve-short',name:'ปลอกขวดยาเตี้ย ใส่ชื่อ',price:109,bottle:'ขวดแก้วฝาเกลียว 3 ซีซี',set:'ตัวปลอก + ฝา + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:25,bImg:'cat/bottle-3cc.png',bAlt:'ขวดยา 3 ซีซี',bNote:'ขวดยาพร้อมใช้ ใส่มาในปลอก',named:true,maxLen:6}
+  l:{id:'oilsleeve',name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',price:129,bottle:'ขวดลูกกลิ้ง 8 ซีซี ทรงยาว',fits:'ยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:65,bImg:'cat/bottle-8cc.png',bBrand:'ยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี',named:true,maxLen:12},
+  m:{id:'oilsleeve-m',name:'ปลอกยาดมลูกกลิ้ง ใส่ชื่อ · ขวด 5 ซีซี',price:119,bottle:'ขวดลูกกลิ้ง 5 ซีซี',fits:'พิมเสนน้ำ ตราโป๊ยเซียน ลูกกลิ้ง 5 ซีซี',fit:'ขวดแก้ว Ø18 มม. ยาวรวมฝาประมาณ 7 ซม.',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:42,bImg:'cat/bottle-5cc.png',bBrand:'พิมเสนน้ำ ตราโป๊ยเซียน ลูกกลิ้ง 5 ซีซี',named:true,maxLen:8},
+  s:{id:'oilsleeve-short',name:'ปลอกขวดยาเตี้ย ใส่ชื่อ',price:109,bottle:'ขวดแก้วฝาเกลียว 3 ซีซี',fits:'ขวดแก้วฝาเกลียว 3 ซีซี ทรงตามรูป',eg:OS_BOTTLES_S.join(' / '),more:'ยี่ห้อและกลิ่นอื่นจะทยอยเพิ่ม',set:'ตัวปลอก + ฝา + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:25,bImg:'cat/bottle-3cc.png',bBrand:OS_BOTTLES_S[0]+' 3 ซีซี',named:true,maxLen:6}
 };   // ขวดเตี้ยใส่ชื่อได้ (AU 13 ธ.ค.: ชิ้นจริง V18 ป้าย 11.6×21.6 มม. · ≤6 ตัว · ราคาเดิม 109 / +ขวด 134) · ราคาเดียวทุกจำนวน · ไม่รวมขวด · ติ๊ก "รับขวดยาด้วย" บวก bPrice ต่อชุด (AU 12 ธ.ค.: ตัวเลือกของสินค้าเดิม ไม่ใช่สินค้าแยก → ชุดละ 194 / 134) · ขวด 5 ซีซี (AU 12 ธ.ค.) ฿119 +ขวด ฿42 = 161
 const OS_MAXLEN=12;    // ชื่อบนป้าย ภาษาอังกฤษ ฟอนต์ Great Vibes · ยาวสุด 12 ตัว (ขวดยาว) · ขวด 5 ซีซี ≤8 ตัว · ขวดเตี้ย ≤6 ตัว (OS_SIZES.*.maxLen)
 const OS_GIFT='แถมจี้ดอกไม้ฟรี (สีสุ่มจากร้าน เลือกไม่ได้)';   // AU 13 ธ.ค.: ทุกขนาด ทุกชุด (อังกฤษในแคตตาล็อก: Free flower charm (random colour))
@@ -963,17 +974,33 @@ function osParse(code){
 }
 function osUnit(size,b){const z=OS_SIZES[size];return z.price+(b?z.bPrice:0)}   // ราคาต่อชุด (รวมขวดยาถ้าติ๊ก)
 function osPrice(size,n,b){return osUnit(size,b)*n}
-function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · ตัวปลอกสี'+osTh(d.body)+' ฝาสี'+osTh(d.cap)+(z.named&&d.plate?' · ป้ายสี'+osTh(d.plate)+' ตัวอักษรสี'+osTh(d.ink)+' · ชื่อ: '+d.name:'')+(d.bottle?' + ขวดยา':'')}
+function osBNote(z){return z.bBrand+' ใส่มาในปลอก'}   // คำใต้ช่องติ๊ก "รับขวดยาด้วย"
+function osFits(z){return 'ใช้กับ'+z.fits+(z.eg?' เช่น '+z.eg:'')+(z.more?' · '+z.more:'')}   // บอกตอนเลือกขนาด (ไม่ต้องติ๊กรับขวด)
+function osLabel(d){const z=OS_SIZES[d.size];return z.name+' ('+z.bottle+') · ตัวปลอกสี'+osTh(d.body)+' ฝาสี'+osTh(d.cap)+(z.named&&d.plate?' · ป้ายสี'+osTh(d.plate)+' ตัวอักษรสี'+osTh(d.ink)+' · ชื่อ: '+d.name:'')+(d.bottle?' + ขวด'+z.bBrand:'')}
   // ---- end copy ----
-return {osParse,osEncode,osClean,OS_MAXLEN,OS_SIZES,osHex,osTh,OS_HEX,OS_PICK,OS_GIFT};})();
+return {osParse,osEncode,osClean,OS_MAXLEN,OS_SIZES,osHex,osTh,OS_HEX,OS_PICK,OS_GIFT,OS_BRAND_NOTE,osBNote,osFits};})();
 const OS_DESIGN_URL='oilsleeve.html';
-const OS={oilsleeve:{name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',unit:129,bottle:65,bImg:'cat/bottle-8cc.png',bAlt:'ขวดยาดมลูกกลิ้ง 8 ซีซี',bNote:'ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก',img:'cat/oilsleeve-1.jpg',
+const OS={oilsleeve:{name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',unit:129,bottle:65,bImg:'cat/bottle-8cc.png',img:'cat/oilsleeve-1.jpg',
     slots:[['body','สีตัวปลอก','Mahogany'],['cap','สีฝาครอบ','Soft Cream'],['plate','สีพื้นป้ายชื่อ','Graphite'],['ink','สีตัวอักษร','Mercerized White']],named:true,nameMax:12,size:'l',sz:'ขวดลูกกลิ้ง 8 ซีซี'},
-  'oilsleeve-m':{name:'ปลอกยาดมลูกกลิ้ง ใส่ชื่อ · ขวด 5 ซีซี',unit:119,bottle:42,bImg:'cat/bottle-5cc.png',bAlt:'ขวดยาดมลูกกลิ้ง 5 ซีซี',bNote:'ขวดยาดมลูกกลิ้งพร้อมใช้ ใส่มาในปลอก',img:'cat/oilsleeve-m-1.jpg',
+  'oilsleeve-m':{name:'ปลอกยาดมลูกกลิ้ง ใส่ชื่อ · ขวด 5 ซีซี',unit:119,bottle:42,bImg:'cat/bottle-5cc.png',img:'cat/oilsleeve-m-1.jpg',
     slots:[['body','สีตัวปลอก','Burgundy'],['cap','สีฝาครอบ','Lavender Mist'],['plate','สีพื้นป้ายชื่อ','Mahogany'],['ink','สีตัวอักษร','Mercerized White']],named:true,nameMax:8,size:'m',sz:'ขวดลูกกลิ้ง 5 ซีซี'},
-  'oilsleeve-short':{name:'ปลอกขวดยาเตี้ย ใส่ชื่อ · ขวด 3 ซีซี',unit:109,bottle:25,bImg:'cat/bottle-3cc.png',bAlt:'ขวดยา 3 ซีซี',bNote:'ขวดยาพร้อมใช้ ใส่มาในปลอก',img:'cat/oilsleeve-short-1.jpg',
+  'oilsleeve-short':{name:'ปลอกขวดยาเตี้ย ใส่ชื่อ · ขวด 3 ซีซี',unit:109,bottle:25,bImg:'cat/bottle-3cc.png',img:'cat/oilsleeve-short-1.jpg',
     slots:[['body','สีตัวปลอก','Light Blue'],['cap','สีฝา','Light Blue'],['plate','สีพื้นป้ายชื่อ','Mahogany'],['ink','สีตัวอักษร','Mercerized White']],named:true,nameMax:6,size:'s',sz:'ขวดเตี้ย 3 ซีซี'}};   // ใส่ชื่อได้ตั้งแต่ 13 ธ.ค. (AU) · ตะกร้า/รหัสขวดเตี้ยเก่าแบบ 2 สี ไม่มีชื่อ ยังลงตะกร้าได้ (osOld)
 const OS_BY_SIZE={l:'oilsleeve',m:'oilsleeve-m',s:'oilsleeve-short'};
+const OS_BOTTLE_CAP={};
+// ยี่ห้อขวด (AU 18 ธ.ค.) มาจาก OSD.OS_SIZES (= oilsleeve.html · แก้ชื่อยี่ห้อที่นั่นแล้ว copy บล็อก) · Z = ข้อมูลขนาดของสินค้า
+Object.keys(OS).forEach(id=>{const Z=OSD.OS_SIZES[OS[id].size];OS[id].bBrand=Z.bBrand;OS[id].bNote=OSD.osBNote(Z);OS[id].fits=OSD.osFits(Z)});
+(()=>{const Z=OSD.OS_SIZES,F=z=>'ใช้กับ'+Z[z].fits+(Z[z].eg?' เช่น '+Z[z].eg:''),info=PRODUCTS.oilsleeve.info;   // ข้อมูลสินค้า (หน้ารายละเอียด) ใช้ชื่อยี่ห้อชุดเดียวกัน
+  info.points[0]='ขวด 8 ซีซี ฿129 / ชุด · '+F('l')+' · ชื่อไม่เกิน 12 ตัวอักษร';
+  info.points[1]='ขวด 5 ซีซี ฿119 / ชุด · '+F('m')+' · ชื่อไม่เกิน 8 ตัวอักษร';
+  info.points[2]='ขวดเตี้ย 3 ซีซี ฿109 / ชุด · '+F('s')+' · '+Z.s.more+' · ชื่อไม่เกิน 6 ตัวอักษร';
+  info.points[info.points.length-1]='เลือกรับขวดยาเพิ่มได้ ต่อชุด: '+Z.l.bBrand+' +฿65 · '+Z.m.bBrand+' +฿42 · '+Z.s.bBrand+' +฿25';
+  info.points.push(OSD.OS_BRAND_NOTE);
+  const im=PRODUCTS['oilsleeve-m'].info.points,is=PRODUCTS['oilsleeve-short'].info.points;
+  im[0]=F('m')+' (ขวดแก้ว Ø18 มม. ยาวรวมฝาประมาณ 7 ซม.) · ไม่รวมขวด';im[im.length-1]='เลือกรับขวดยาเพิ่มได้ +฿42 / ชุด ('+OSD.osBNote(Z.m)+')';im.push(OSD.OS_BRAND_NOTE);
+  is[0]=F('s')+' · '+Z.s.more+' (ไม่รวมขวด)';is[is.length-1]='เลือกรับขวดยาเพิ่มได้ +฿25 / ชุด ('+OSD.osBNote(Z.s)+')';is.push(OSD.OS_BRAND_NOTE);
+  PRODUCTS['oilsleeve-m'].info.spec[0][1]=Z.m.fits;
+  ['l','m','s'].forEach(z=>{OS_BOTTLE_CAP[Z[z].bImg]='ขวด'+Z[z].bBrand;info.gallery.push(Z[z].bImg)});})();   // รูปขวดท้ายแกลเลอรีหน้ารายละเอียด แตะดูใหญ่
 const OS_MAX=30, OS_NAME_MAX=12/* ยาวสุดของทุกขนาด · แต่ละสินค้าใช้ OS[id].nameMax */, OS_NAME_RE=/^[A-Za-z0-9 .'&-]*[A-Za-z0-9][A-Za-z0-9 .'&-]*$/;   // ตรงกับ osClean ของหน้าออกแบบ
 let osCart=[];             // [{id,body,cap,plate,ink,name,bottle,qty}] · bottle = ติ๊ก "รับขวดยาด้วย" (ตัวเลือกของสินค้าเดิม บรรทัดเดียว ราคาต่อชุด unit+bottle)
 function osUnit(t){const P=OS[t.id];return P.unit+(t.bottle?P.bottle:0)}
@@ -1003,6 +1030,11 @@ function osTile(t,size){const P=OS[t.id],d=el('div',{style:'width:'+size+'px;hei
   const im=osImg(t);d.append(el('img',{src:im||P.img+IMG_V,alt:'',style:'width:100%;height:100%;object-fit:'+(im?'contain':'cover')}));
   d.append(el('div',{style:'position:absolute;left:4px;bottom:4px;display:flex;gap:2px'},...osSlots(t).map(([k])=>el('i',{style:'width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1.5px #fff;background:'+OSD.osHex(t[k])}))));return d}
 function osDesignHref(id){const q=[];if(OS[id].size!=='l')q.push('size='+OS[id].size);if(saleRef)q.push('sale='+encodeURIComponent(saleRef));return OS_DESIGN_URL+(q.length?'?'+q.join('&'):'')}
+function osZoom(src,cap){   // รูปขวดเต็มจอ · ปิดด้วยแตะที่ใดก็ได้ / ปุ่ม × / Esc
+  const back=document.activeElement,x=el('button',{type:'button',class:'zx','aria-label':'ปิด'},'×');
+  const ov=el('div',{class:'zlb',role:'dialog','aria-modal':'true','aria-label':cap},x,el('img',{src,alt:cap}),el('p',{},cap));
+  const close=()=>{ov.remove();document.removeEventListener('keydown',k);if(!$('#dm')||$('#dm').hidden)document.body.style.overflow='';if(back&&back.focus)back.focus()},k=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};
+  ov.addEventListener('click',close);document.addEventListener('keydown',k,true);document.body.append(ov);document.body.style.overflow='hidden';x.focus()}
 function osConf(box,id){
   const P=OS[id],S=osSel[id]||(osSel[id]=osDefault(id)),n=osCount(id);
   const nm=P.named?el('input',{type:'text',id:'osName',maxlength:String(P.nameMax),autocomplete:'off',spellcheck:'false',placeholder:'เช่น Warrock',value:S.name}):null;
@@ -1010,6 +1042,7 @@ function osConf(box,id){
   box.append(
     el('span',{class:'lbl',style:'margin-top:0'},'ขนาดขวด'),
     el('div',{class:'opts',style:'margin-bottom:14px;grid-template-columns:repeat(3,minmax(0,1fr))'},['l','m','s'].map(z=>{const q=OS_BY_SIZE[z],Q=OS[q];return el('button',{type:'button',class:'opt','aria-pressed':String(q===id),onclick:()=>{if(q===id)return;current=q;hideErr();renderTabs();renderConf()}},el('span',{},Q.sz.replace(/ \d+ ซีซี$/,''),' ',el('span',{style:'white-space:nowrap'},Q.sz.match(/\d+ ซีซี$/)[0])),el('b',{},fmt(Q.unit)))})),
+    el('p',{class:'hint',style:'margin:-6px 0 14px;color:var(--ink)'},P.fits),
     el('div',{class:'pv-wrap'},
       el('figure',{class:'pv'},el('img',{src:P.img+IMG_V,alt:P.name,style:'cursor:zoom-in',onclick:()=>openDetail(id)})),
       el('div',{},
@@ -1018,10 +1051,13 @@ function osConf(box,id){
         ...P.slots.map(([k,l])=>el('div',{},el('span',{class:'lbl',style:k===P.slots[0][0]?'margin-top:0':''},l,el('small',{},OSD.osTh(S[k]))),
           el('div',{class:'dots'},OSD.OS_PICK.map(c=>el('button',{type:'button',class:'dot',style:'background:'+OSD.osHex(c),title:OSD.osTh(c),'aria-label':l+' '+OSD.osTh(c),'aria-pressed':String(S[k]===c),onclick:()=>{S[k]=c;renderConf()}}))))),
         nm?el('label',{class:'lbl',for:'osName'},'ชื่อบนป้าย',el('small',{},'ภาษาอังกฤษ ไม่เกิน '+P.nameMax+' ตัวอักษร · ตัวอักษรลายมือ')):null,nm,
-        el('label',{class:'lbl',style:'display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600'},
-          el('input',{type:'checkbox',id:'osBottle',checked:S.bottle,style:'width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)',onchange:e=>{S.bottle=e.target.checked;renderConf()}}),
-          el('span',{style:'flex:1;min-width:0;line-height:1.4'},'รับขวดยาด้วย ',el('span',{style:'white-space:nowrap'},'+฿'+P.bottle+' / ชุด'),el('small',{style:'display:block;font-weight:400;margin:0'},P.bNote)),
-          el('img',{src:P.bImg+IMG_V,alt:P.bAlt,width:'34',height:'72',style:'width:34px;height:72px;flex:none;display:block'})),
+        el('div',{class:'lbl',style:'display:flex;align-items:center;gap:6px'},   // รูปขวดอยู่นอก label: แตะรูป = ดูใหญ่ ไม่ติ๊กช่องรับขวด
+          el('label',{style:'display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;flex:1;min-width:0;align-self:stretch'},
+            el('input',{type:'checkbox',id:'osBottle',checked:S.bottle,style:'width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)',onchange:e=>{S.bottle=e.target.checked;renderConf()}}),
+            el('span',{style:'flex:1;min-width:0;line-height:1.4'},'รับขวดยาด้วย ',el('span',{style:'white-space:nowrap'},'+฿'+P.bottle+' / ชุด'),el('small',{style:'display:block;font-weight:400;margin:0'},P.bNote))),
+          el('button',{type:'button',class:'bz','aria-label':'ดูรูปใหญ่: ขวด'+P.bBrand,onclick:()=>osZoom(P.bImg+IMG_V,'ขวด'+P.bBrand)},
+            el('img',{src:P.bImg+IMG_V,alt:'',width:'45',height:'96'}),el('span',{'aria-hidden':'true'},'🔍 ดูใหญ่'))),
+        el('p',{class:'hint',style:'margin:4px 0 0;font-size:11.5px'},OSD.OS_BRAND_NOTE),
         el('span',{class:'lbl'},'จำนวน',el('small',{},'฿'+(P.unit+(S.bottle?P.bottle:0))+' / ชุด ราคาเดียว')),
         el('div',{class:'step'},el('button',{type:'button','aria-label':'ลดจำนวน',onclick:()=>{if(S.qty>1){S.qty--;renderConf()}}},'−'),el('b',{},String(S.qty)),
           el('button',{type:'button','aria-label':'เพิ่มจำนวน',onclick:()=>{if(osCount()+S.qty>=OS_MAX){showErr('สั่งมากกว่านี้ โปรดติดต่อร้านโดยตรง');return}S.qty++;renderConf()}},'+')),
@@ -1114,7 +1150,7 @@ function openDetail(id){
       p.noCare?null:el('div',{class:'dm-care'},PLA_CARE),
       p.noCatalog?null:el('a',{class:'dm-link',href:CATALOG_URL+'#p-'+(p.catalogId||id),target:'_blank',rel:'noopener'},'ดูหน้าสินค้าเต็มในแคตตาล็อก (มีวิดีโอ) ›'),
       el('button',{type:'button',class:'btn primary full',onclick:()=>{closeDetail();current=id;renderTabs();renderConf()}},'เลือกสินค้านี้')),
-    i.gallery?el('div',{class:'gal',style:'grid-column:1/-1'},i.gallery.map(s=>el('img',{src:s+IMG_V,alt:'',loading:'lazy'}))):null);
+    i.gallery?el('div',{class:'gal',style:'grid-column:1/-1'},i.gallery.map(s=>{const z=OS_BOTTLE_CAP[s];return el('img',{src:s+IMG_V,alt:z||'',loading:'lazy',style:z?'cursor:zoom-in;background:#fff':null,onclick:z?()=>osZoom(s+IMG_V,z):null})})):null);
   $('#dm').hidden=false;document.body.style.overflow='hidden';$('#dmClose').focus();
 }
 function closeDetail(){$('#dm').hidden=true;document.body.style.overflow=''}
@@ -1418,7 +1454,7 @@ function lines(){ // แต่ละชิ้น = 1 แถวใน Sheet (ต�
     const im=stImg(t.code);
     Object.defineProperty(it,'_pic',{value:im?{src:im,h:150}:{svg:stSVG(t,300),h:110},enumerable:false});out.push(it)}});
   osCart.forEach(t=>{const P=OS[t.id];for(let i=0;i<t.qty;i++){
-    const code=osCode(t),u=osUnit(t),it={productName:P.name,detail:osLabel(t)+(t.bottle?' + ขวดยา':'')+' + แถมจี้ดอกไม้ (สีสุ่ม)'+(code?' · รหัส '+code:''),price:u+' บาท',priceValue:u};
+    const code=osCode(t),u=osUnit(t),it={productName:P.name,detail:osLabel(t)+(t.bottle?' + ขวด'+P.bBrand:'')+' + แถมจี้ดอกไม้ (สีสุ่ม)'+(code?' · รหัส '+code:''),price:u+' บาท',priceValue:u};
     const im=osImg(t);
     Object.defineProperty(it,'_pic',{value:{src:im||P.img+IMG_V,h:150},enumerable:false});out.push(it)}});
   fixCart.forEach(t=>{const P=FIX[t.id];for(let i=0;i<t.qty;i++){
@@ -1454,7 +1490,7 @@ function renderCart(){
       el('div',{style:'white-space:nowrap'},fmt(u*t.qty),el('button',{type:'button',class:'x',onclick:()=>{sbCart.splice(i,1);sbSave();if(current==='sipbuddy')renderConf();renderCart()}},'ลบ'))))})}
   if(osCart.length){
     const step=(t,d)=>{if(d>0&&osCount()>=OS_MAX){showErr('สั่งมากกว่านี้ โปรดติดต่อร้านโดยตรง');return}hideErr();t.qty+=d;if(t.qty<1)osCart.splice(osCart.indexOf(t),1);osSave();if(OS[current])renderConf();renderCart()};
-    osCart.forEach((t,i)=>{const P=OS[t.id];c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},osTile(t,64),el('div',{style:'min-width:0'},el('b',{},PRODUCTS.oilsleeve.name),el('div',{class:'hint',style:'margin:0'},'ขนาด: '+P.sz+' · '+osLabel(t)),t.bottle?el('div',{class:'hint',style:'margin:0;color:var(--accent-text);font-weight:600'},'รวมขวดยา (+฿'+P.bottle+')'):null,
+    osCart.forEach((t,i)=>{const P=OS[t.id];c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},osTile(t,64),el('div',{style:'min-width:0'},el('b',{},PRODUCTS.oilsleeve.name),el('div',{class:'hint',style:'margin:0'},'ขนาด: '+P.sz+' · '+osLabel(t)),t.bottle?el('div',{class:'hint',style:'margin:0;color:var(--accent-text);font-weight:600'},'รวมขวด'+P.bBrand+' (+฿'+P.bottle+')'):null,
       el('div',{class:'step'},el('button',{type:'button','aria-label':'ลดจำนวน',onclick:()=>step(t,-1)},'−'),el('b',{},String(t.qty)),el('button',{type:'button','aria-label':'เพิ่มจำนวน',onclick:()=>step(t,1)},'+')))),
       el('div',{style:'white-space:nowrap'},fmt(osUnit(t)*t.qty),el('button',{type:'button',class:'x',onclick:()=>{osCart.splice(i,1);osSave();if(OS[current])renderConf();renderCart()}},'ลบ'))))})}
   if(santaCart.length){const u=santaUnit(santaCart.length);
