@@ -170,6 +170,7 @@ button.pri{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10p
   </div>
 </div>
 
+<script src="pgroup.js?v=1"></script>
 <script>
 const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
 const SHEET_URL="https://docs.google.com/spreadsheets/d/16uKGJIaiGbsmQmMO5gJtaC5GXyJ1CNR_v7U55-4geVM/edit";
@@ -218,7 +219,7 @@ function renderTools(){
 function show(v){$('#login').hidden=v!=='login';$('#main').hidden=v!=='main';$('#reload').hidden=v!=='main'}
 function greet(){const h=new Date().getHours();$('#hi').textContent=h<11?'อรุณสวัสดิ์ครับ':h<16?'สวัสดีตอนบ่ายครับ':'สวัสดีตอนเย็นครับ';
   $('#today').textContent=new Date().toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
-const PNAME=p=>/พับชู่/.test(p)?'น้องพับชู่':/sip/i.test(p)?'Sip Buddy':/คลิป/.test(p)?'คลิปหนีบเอกสาร':'Alphabet Clicker';
+// ชื่อสินค้า: pnameOf ใน pgroup.js
 
 async function load(){
   $('#reload').classList.add('spin');let r;
@@ -227,7 +228,7 @@ async function load(){
   $('#reload').classList.remove('spin');
   if(!r||r.result!=='success'){store.set('fxLabelKey','');show('login');$('#loginMsg').textContent=(r&&r.message)||'รหัสไม่ถูกต้อง';return}
   store.set('fxLabelKey',KEY);show('main');renderTools();greet();
-  const O={};r.rows.filter(x=>x.status!=='ยกเลิก'&&x.pay!=='ยกเลิก').forEach(x=>{const o=O[x.no]=O[x.no]||{no:x.no,pay:x.pay,status:x.status,d:new Date(x.d),sum:0,ship:0,items:{}};o.sum+=x.price;o.ship+=x.ship;const n=PNAME(x.product);o.items[n]=(o.items[n]||0)+1});
+  const O={};r.rows.filter(x=>x.status!=='ยกเลิก'&&x.pay!=='ยกเลิก').forEach(x=>{const o=O[x.no]=O[x.no]||{no:x.no,pay:x.pay,status:x.status,d:new Date(x.d),sum:0,ship:0,items:{}};o.sum+=x.price;o.ship+=x.ship;const n=pnameOf(x);o.items[n]=(o.items[n]||0)+1});
   const A=Object.values(O).filter(o=>!isNaN(o.d)),t0=new Date();t0.setHours(0,0,0,0);
   const wait=A.filter(o=>o.pay!=='จ่ายแล้ว'&&o.status!=='จัดส่งแล้ว'),make=A.filter(o=>o.pay==='จ่ายแล้ว'&&o.status!=='จัดส่งแล้ว'),today=A.filter(o=>o.d>=t0);
   $('#nWait').textContent=wait.length;$('#aWait').textContent=baht(wait.reduce((a,o)=>a+o.sum+o.ship,0));

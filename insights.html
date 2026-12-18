@@ -13,12 +13,15 @@
 <style>
 :root{--bg:#F6F1EB;--surface:#fff;--sunk:#F3ECE4;--ink:#2C2420;--muted:#7A6E66;--faint:#A89D94;--line:#E6DDD3;--grid:#EFE8E0;--accent:#C4704B;--on-accent:#fff;--bad:#b3261e;
   --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--bar:#C4704B;
+  --s5:#d6457a;--s6:#7b5bd6;--s7:#0f9bb3;--s8:#b0521f;--s9:#6d8f1f;--s10:#c43d3d;--s0:#9a8f86;
   --ok:#23683d;--ok-bg:#e3f3e8;--warn:#8a5a12;--warn-bg:#fdf0dc;--info:#1c5cab;--info-bg:#e3eefb}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#433932;--grid:#3a312b;--accent:#e08a62;--on-accent:#1d1916;--bad:#ff8a80;
   --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--bar:#e08a62;
+  --s5:#e86393;--s6:#9a80ef;--s7:#2bb5cc;--s8:#d9773f;--s9:#8fb33a;--s10:#e86060;--s0:#7d726a;
   --ok:#8fd3a5;--ok-bg:#1f3527;--warn:#f0c27a;--warn-bg:#3a2d17;--info:#86b6ef;--info-bg:#1b2a3d}}
 :root[data-theme="dark"]{--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#433932;--grid:#3a312b;--accent:#e08a62;--on-accent:#1d1916;--bad:#ff8a80;
   --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--bar:#e08a62;
+  --s5:#e86393;--s6:#9a80ef;--s7:#2bb5cc;--s8:#d9773f;--s9:#8fb33a;--s10:#e86060;--s0:#7d726a;
   --ok:#8fd3a5;--ok-bg:#1f3527;--warn:#f0c27a;--warn-bg:#3a2d17;--info:#86b6ef;--info-bg:#1b2a3d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
@@ -73,7 +76,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:10px
 [hidden]{display:none!important}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hb .sw{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}}
 :root[data-theme="dark"] .hb .sw{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-@media (max-width:760px){.hb .r{grid-template-columns:96px minmax(0,1fr) 112px;gap:8px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.split{grid-template-columns:1fr}.tile .v{font-size:21px}}
+@media (max-width:760px){.hb .r{grid-template-columns:minmax(0,1fr) 112px;gap:4px 8px}.hb .l{grid-column:1/-1;white-space:normal}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.split{grid-template-columns:1fr}.tile .v{font-size:21px}}
 </style>
 </head>
 <body>
@@ -115,18 +118,20 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:10px
     </section>
 
     <section class="card" id="saleCard"><h2>ยอดขายแยกตามเซลล์</h2><div id="bySale"></div></section>
-    <p class="sub">นับเฉพาะออเดอร์ที่ไม่ได้ยกเลิก · ยอดขาย = ค่าสินค้า ไม่รวมค่าส่ง · ออเดอร์จากฟอร์ม keycap เดิมนับเป็น Alphabet Clicker</p>
+    <p class="sub">นับเฉพาะออเดอร์ที่ไม่ได้ยกเลิก · ยอดขาย = ค่าสินค้า ไม่รวมค่าส่ง · ออเดอร์จากฟอร์ม keycap เดิม (ช่องสินค้าว่าง) นับเป็น Alphabet Clicker · ปลอกขวดยาดมทุกขนาดรวมเป็นกลุ่มเดียว</p>
   </main>
 </div>
 
+<script src="pgroup.js?v=1"></script>
 <script>
 const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const baht=n=>'฿'+Math.round(n).toLocaleString('th-TH');
 const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
-// สินค้า 4 ตัว = สีประจำตัวคงที่ (ลำดับ slot 1–4 ไม่สลับตามอันดับ)
-const PRODUCTS=[{id:'phapchoo',name:'น้องพับชู่',v:'--s1'},{id:'sip',name:'Sip Buddy',v:'--s2'},{id:'keycap',name:'Alphabet Clicker',v:'--s3'},{id:'clips',name:'คลิปหนีบเอกสาร',v:'--s4'}];
+// กลุ่มสินค้า (pgroup.js · กฎเดียวกับ review.html) = สีประจำตัวคงที่ ไม่สลับตามอันดับ
+const PCOLOR={oilsleeve:'--s5',letter:'--s6',switchframe:'--s7',namepop:'--s8',xmasorn:'--s10',snowtree:'--s9',phapchoo:'--s1',sip:'--s2',keycap:'--s3',clips:'--s4',other:'--s0'};
+const PRODUCTS=PGROUPS.map(G=>({id:G.id,name:G.name,v:PCOLOR[G.id]||'--s0'}));
 const PBY=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const SW={"ม่วงลาเวนเดอร์":"#CDB8F0","ชมพู":"#F6C3D3","ฟ้า":"#9EC3F0","เขียวมิ้นต์":"#B8E3CF","เหลือง":"#F7E3A1","ครีม":"#EFE9E1"};
@@ -135,8 +140,7 @@ const KC_HEX={"ฟ้า":"#7FC4E0","ชมพู":"#EFA9C6","ม่วง":"#B7
 let KEY='',RAW=null,RANGE=store.get('fxDashRange')||'30',PTAB='phapchoo';
 const RANGES=[['month','เดือนนี้'],['30','30 วัน'],['90','90 วัน'],['all','ทั้งหมด']];
 
-function productOf(r){const p=r.product;
-  if(/พับชู่/.test(p))return'phapchoo';if(/sip/i.test(p))return'sip';if(/คลิป/.test(p))return'clips';return'keycap'}
+const productOf=r=>pgroupOf(r);
 function show(v){$('#login').hidden=v!=='login';$('#main').hidden=v!=='main';$('#loading').hidden=v!=='loading';$('#topBtns').hidden=v!=='main'}
 
 async function load(){
@@ -180,14 +184,15 @@ function render(){
     `<div class="p-make"><span>จ่ายแล้ว รอส่ง</span><b>${make.length}</b><span>ต้องผลิต/แพ็ก</span></div>`+
     `<div class="p-done"><span>ส่งแล้ว</span><b>${done.length}</b><span>ในช่วงที่เลือก</span></div>`;
   // ---- by product
-  const per=PRODUCTS.map(p=>{const rr=rows.filter(r=>r.pid===p.id);return{p,sum:rr.reduce((a,r)=>a+r.price,0),n:rr.length}});
+  const per=PRODUCTS.map(p=>{const rr=rows.filter(r=>r.pid===p.id);return{p,sum:rr.reduce((a,r)=>a+r.price,0),n:rr.length}}).filter(x=>x.n);
   const maxP=Math.max(1,...per.map(x=>x.sum));
-  $('#byProduct').innerHTML=per.map(x=>`<div class="r"><span class="l"><i class="sw" style="background:var(${x.p.v});border-radius:3px"></i>${x.p.name}</span><div class="t"><div class="f" style="width:${x.sum/maxP*100}%;background:var(${x.p.v})"></div></div><span class="n"><b>${baht(x.sum)}</b> · ${x.n} ชิ้น</span></div>`).join('');
+  $('#byProduct').innerHTML=per.length?per.map(x=>`<div class="r"><span class="l"><i class="sw" style="background:var(${x.p.v});border-radius:3px"></i>${x.p.name}</span><div class="t"><div class="f" style="width:${x.sum/maxP*100}%;background:var(${x.p.v})"></div></div><span class="n"><b>${baht(x.sum)}</b> · ${x.n} ชิ้น</span></div>`).join(''):'<p class="empty">ยังไม่มียอดขายในช่วงนี้</p>';
   renderTrend(rows);renderProduct(rows);renderSales(rows);
 }
 
 // ---------- กราฟแท่งซ้อนรายวัน/รายเดือน (แยกสีตามสินค้า) ----------
 function renderTrend(rows){
+  const PS=PRODUCTS.filter(p=>rows.some(r=>r.pid===p.id));   // แสดงเฉพาะสินค้าที่มียอดในช่วงนี้
   const now=new Date();let monthly=RANGE==='all';let start,end=new Date(now);end.setHours(0,0,0,0);
   if(RANGE==='month')start=new Date(now.getFullYear(),now.getMonth(),1);else if(RANGE!=='all'){start=new Date(end);start.setDate(start.getDate()-(+RANGE-1))}
   else{const min=RAW.length?new Date(Math.min(...RAW.map(r=>r.date))):now;start=new Date(min.getFullYear(),min.getMonth(),1);}
@@ -197,9 +202,9 @@ function renderTrend(rows){
   const B=Object.fromEntries(buckets.map(b=>[b.k,b]));
   rows.forEach(r=>{const b=B[keyOf(r.date)];if(b)b.v[r.pid]=(b.v[r.pid]||0)+r.price});
   $('#trendTitle').textContent=monthly?'ยอดขายรายเดือน':'ยอดขายรายวัน';
-  $('#trendLegend').innerHTML=PRODUCTS.map(p=>`<span><i style="background:var(${p.v})"></i>${p.name}</span>`).join('');
+  $('#trendLegend').innerHTML=PS.map(p=>`<span><i style="background:var(${p.v})"></i>${p.name}</span>`).join('');
   const W=Math.max(300,Math.round($('#trend').clientWidth||640)),H=W<480?220:240,pl=40,pr=6,pt=10,pb=26,iw=W-pl-pr,ih=H-pt-pb;
-  const tot=b=>PRODUCTS.reduce((a,p)=>a+(b.v[p.id]||0),0);
+  const tot=b=>PS.reduce((a,p)=>a+(b.v[p.id]||0),0);
   const max=Math.max(...buckets.map(tot),0);
   if(!max){$('#trend').innerHTML='<p class="empty">ยังไม่มียอดขายในช่วงนี้</p>';$('#trendTable').innerHTML='';return}
   const step=niceStep(max/4),top=Math.ceil(max/step)*step,y=v=>pt+ih-(v/top)*ih;
@@ -210,7 +215,7 @@ function renderTrend(rows){
   const every=Math.ceil(n/(W/70));
   buckets.forEach((b,i)=>{if(i%every===0||i===n-1&&n<=12)s+=`<text x="${pl+slot*i+slot/2}" y="${H-8}" text-anchor="middle">${fmtB(b)}</text>`});
   s+='</g>';
-  buckets.forEach((b,i)=>{const x=pl+slot*i+(slot-bw)/2;let acc=0;const segs=PRODUCTS.filter(p=>b.v[p.id]);
+  buckets.forEach((b,i)=>{const x=pl+slot*i+(slot-bw)/2;let acc=0;const segs=PS.filter(p=>b.v[p.id]);
     segs.forEach((p,j)=>{const v=b.v[p.id],y1=y(acc+v),y0=y(acc),h=Math.max(0,y0-y1-(j>0?2:0));const last=j===segs.length-1,r=Math.min(4,bw/2,h);
       s+= last?`<path d="M${x} ${y0-(j>0?2:0)}V${y1+r}Q${x} ${y1} ${x+r} ${y1}H${x+bw-r}Q${x+bw} ${y1} ${x+bw} ${y1+r}V${y0-(j>0?2:0)}Z" fill="var(${p.v})"/>`:`<rect x="${x}" y="${y1}" width="${bw}" height="${h}" fill="var(${p.v})"/>`;acc+=v});
     s+=`<rect class="hit" data-i="${i}" x="${pl+slot*i}" y="${pt}" width="${slot}" height="${ih}" fill="transparent"/>`});
@@ -218,12 +223,12 @@ function renderTrend(rows){
   $('#trend').innerHTML=s;
   const tip=$('#trend .tip'),svg=$('#trend svg');
   svg.querySelectorAll('.hit').forEach(h=>{const show=()=>{const b=buckets[+h.dataset.i],t=tot(b);
-      tip.innerHTML=`<b>${fmtB(b)}</b> · ${baht(t)}`+PRODUCTS.filter(p=>b.v[p.id]).map(p=>`<div><i style="background:var(${p.v})"></i>${p.name} ${baht(b.v[p.id])}</div>`).join('');
+      tip.innerHTML=`<b>${fmtB(b)}</b> · ${baht(t)}`+PS.filter(p=>b.v[p.id]).map(p=>`<div><i style="background:var(${p.v})"></i>${p.name} ${baht(b.v[p.id])}</div>`).join('');
       const bb=svg.getBoundingClientRect(),sc=bb.width/W,cx=(+h.getAttribute('x')+slot/2)*sc;
       tip.style.left=Math.min(Math.max(cx,80),bb.width-80)+'px';tip.style.top=(y(t)*sc)+'px';tip.hidden=!t};
     h.addEventListener('mouseenter',show);h.addEventListener('click',show);h.addEventListener('mouseleave',()=>tip.hidden=true)});
-  $('#trendTable').innerHTML='<table><thead><tr><th>ช่วง</th>'+PRODUCTS.map(p=>`<th class="num">${p.name}</th>`).join('')+'<th class="num">รวม</th></tr></thead><tbody>'+
-    buckets.filter(b=>tot(b)).map(b=>`<tr><td>${fmtB(b)}</td>${PRODUCTS.map(p=>`<td class="num">${b.v[p.id]?baht(b.v[p.id]):'–'}</td>`).join('')}<td class="num"><b>${baht(tot(b))}</b></td></tr>`).join('')+'</tbody></table>';
+  $('#trendTable').innerHTML='<table><thead><tr><th>ช่วง</th>'+PS.map(p=>`<th class="num">${p.name}</th>`).join('')+'<th class="num">รวม</th></tr></thead><tbody>'+
+    buckets.filter(b=>tot(b)).map(b=>`<tr><td>${fmtB(b)}</td>${PS.map(p=>`<td class="num">${b.v[p.id]?baht(b.v[p.id]):'–'}</td>`).join('')}<td class="num"><b>${baht(tot(b))}</b></td></tr>`).join('')+'</tbody></table>';
 }
 function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x||1))),f=x/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p}
 
@@ -237,7 +242,9 @@ function bars(title,entries,opt={}){
     return`<div class="r"><span class="l">${sw?`<i class="sw" style="background:${sw}"></i>`:''}${esc(k)}</span><div class="t"><div class="f" style="width:${v/max*100}%;background:var(--bar)"></div></div><span class="n"><b>${v}</b> ${opt.unit||'ชิ้น'} · ${Math.round(v/tot*100)}%</span></div>`}).join('')+'</div></div>';
 }
 function renderProduct(rows){
-  $('#ptabs').innerHTML=PRODUCTS.map(p=>`<button type="button" data-id="${p.id}" aria-pressed="${PTAB===p.id}"><i style="background:var(${p.v})"></i>${p.name}</button>`).join('');
+  const PT=PRODUCTS.filter(p=>RAW.some(r=>r.pid===p.id&&live(r)));   // แท็บเฉพาะสินค้าที่เคยขาย
+  if(PT.length&&!PT.some(p=>p.id===PTAB))PTAB=PT[0].id;
+  $('#ptabs').innerHTML=PT.map(p=>`<button type="button" data-id="${p.id}" aria-pressed="${PTAB===p.id}"><i style="background:var(${p.v})"></i>${p.name}</button>`).join('');
   $('#ptabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{PTAB=b.dataset.id;renderProduct(rows)});
   const rr=rows.filter(r=>r.pid===PTAB),ord=new Set(rr.map(r=>r.no)).size,sum=rr.reduce((a,r)=>a+r.price,0);
   let h=`<div class="mini"><div>ยอดขาย<b>${baht(sum)}</b></div><div>ชิ้น<b>${rr.length}</b></div><div>ออเดอร์<b>${ord}</b></div><div>เฉลี่ยต่อชิ้น<b>${rr.length?baht(sum/rr.length):'—'}</b></div></div>`;
@@ -254,14 +261,20 @@ function renderProduct(rows){
     blocks.push(bars('คอลเลกชัน',count(rr.map(r=>r.col||(r.detail.match(/Pastel|Dark mode|Polar White/)||[])[0]||'ไม่ระบุ'))));
     blocks.push(bars('สีเคส',count(rr.map(r=>r.kcCase)),{sw:KC_HEX}));
     blocks.push(bars('สายคล้อง',count(rr.map(r=>r.strap))));
-    const L=[];rr.forEach(r=>r.letters.forEach(([l])=>L.push(l)));
+    const L=[];rr.forEach(r=>(r.letters||[]).forEach(([l])=>L.push(l)));
     blocks.push(bars('ตัวอักษรที่สั่งบ่อย',count(L),{unit:'ตัว',top:10}));
-    const nk=rr.map(r=>r.letters.length).filter(Boolean);
+    const nk=rr.map(r=>(r.letters||[]).length).filter(Boolean);
     h=h.replace('</div></div>',`</div><div>ตัวอักษรเฉลี่ยต่อชิ้น<b>${nk.length?(nk.reduce((a,b)=>a+b,0)/nk.length).toFixed(1):'—'}</b></div></div>`);
-  }else{
+  }else if(PTAB==='clips'){
     blocks.push(bars('คอลเลกชัน',count(rr.map(r=>(r.detail.match(/Pastel|Dark mode|Polar White|Midnight/)||[])[0]||'ไม่ระบุ'))));
     blocks.push(bars('สีฐาน (ตัวคลิป)',count(rr.map(r=>(r.detail.match(/คลิปสี(\S+)/)||[])[1]||'ไม่ระบุ')),{sw:KC_HEX}));
     blocks.push(bars('สลักข้อความด้านหลัง',count(rr.map(r=>/สลักด้านหลัง:/.test(r.detail)?'สลัก':'ไม่สลัก')),{unit:'เซ็ต'}));
+
+  }else{
+    // สินค้าอื่น: แยกตามชื่อในชีต (เช่น ปลอกขวดยาดม 3 ขนาด) + จำนวนต่อออเดอร์
+    blocks.push(bars(PTAB==='oilsleeve'?'ขนาด/แบบ':'สินค้า',count(rr.map(r=>pnameOf(r)))));
+    const perOrder=Object.values(rr.reduce((m,r)=>{m[r.no]=(m[r.no]||0)+1;return m},{}));
+    blocks.push(bars('จำนวนต่อออเดอร์',count(perOrder.map(n=>n>=3?'3 ชิ้นขึ้นไป':n+' ชิ้น')),{unit:'ออเดอร์'}));
   }
   $('#pdetail').innerHTML=h+'<div class="split">'+blocks.join('')+'</div>';
 }
