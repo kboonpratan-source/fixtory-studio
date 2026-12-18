@@ -91,8 +91,30 @@ textarea{min-height:96px;resize:vertical}
 </script>
 <script>
 const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
-const IMG={phapchoo:'phapchoo.jpg',sipbuddy:'sipbuddy.jpg',keycap:'kc/keycap-thumb.jpg',clips:'clips.jpg',bloombox:'cat/bloom-2.jpg'};
-const NAME={phapchoo:'น้องพับชู่',sipbuddy:'Sip Buddy',keycap:'Alphabet Clicker',clips:'คลิปหนีบเอกสาร',bloombox:'Bloom Box'};
+// รูป/ชื่อการ์ดรีวิว = ชื่อตามแคตตาล็อก (id เดียวกับการ์ดแคตตาล็อก เพื่อให้รีวิวไปขึ้นการ์ดที่ถูก)
+const IMG={phapchoo:'phapchoo.jpg',sipbuddy:'sipbuddy.jpg',keycap:'kc/keycap-thumb.jpg',clips:'clips.jpg',bloombox:'cat/bloom-2.jpg',
+  oilsleeve:'cat/oilsleeve-1.jpg',letter:'letter.jpg',switchframe:'switchframe_1.jpg',namepop:'cat/namepop-1.jpg',xmasorn:'cat/xmasorn-1.jpg',snowtree:'cat/snowtree-1.jpg',
+  gingerhouse:'cat/gingerhouse-1.jpg',peppermint:'cat/peppermint-1.jpg',towelcocoa:'cat/towel-cocoa-1.jpg',towelsanta:'cat/towel-santa-1.jpg',petmedbox:''};
+const NAME={phapchoo:'น้องพับชู่',sipbuddy:'Sip Buddy',keycap:'Alphabet Clicker',clips:'คลิปหนีบเอกสาร',bloombox:'Bloom Box',
+  oilsleeve:'ปลอกขวดยาดม ใส่ชื่อได้',letter:'Fixtory Letter',switchframe:'กรอบสวิตช์ไฟแบบคันโยก',namepop:'NAME POP',xmasorn:"พวงกุญแจ X'mas",snowtree:'ต้นคริสต์มาสเกล็ดหิมะ',
+  gingerhouse:'บ้านขิง',peppermint:'ถาดลูกอมเปปเปอร์มินต์',towelcocoa:'ที่ตั้งทิชชูม้วน แก้วโกโก้',towelsanta:'ที่ตั้งทิชชูม้วน หมวกซานต้า',petmedbox:'กล่องจัดเก็บยาสัตว์'};
+// แปลงรายการในออเดอร์ → id สินค้าแคตตาล็อก (หลังร้านเก่าตอบ pid 'other' ให้สินค้าใหม่ → เดาจากชื่อ/รหัสแบบในชีตแทน · ขนาดย่อยของปลอกขวดยาดม = สินค้าเดียว)
+const PID_ALIAS={'oilsleeve-m':'oilsleeve','oilsleeve-short':'oilsleeve',poysian:'oilsleeve',sip:'sipbuddy'};
+const PID_RULES=[[/ปลอก(ขวด)?ยา|ยาดม|\bOS\d\./i,'oilsleeve'],[/Fixtory Letter|\bMN\d\./i,'letter'],[/สวิตช์|\bSF\d\./i,'switchframe'],[/NAME ?POP|\bNP\d\./i,'namepop'],
+  [/X'?mas|\bXM\d\./i,'xmasorn'],[/เกล็ดหิมะ|\bST\d\./i,'snowtree'],[/พับชู่|\bPC\d\./i,'phapchoo'],[/Sip ?Buddy|\bSB\d\./i,'sipbuddy'],[/Alphabet|คีย์แคป|\bKC\d\./i,'keycap'],
+  [/คลิป|\bCL\d\./i,'clips'],[/Bloom/i,'bloombox'],[/บ้านขิง/,'gingerhouse'],[/เปปเปอร์มินต์/,'peppermint'],[/แก้วโกโก้/,'towelcocoa'],[/หมวกซานต้า/,'towelsanta'],[/ยาสัตว์/,'petmedbox']];
+function pidOf(it){
+  let p=String(it.pid||'').trim();p=PID_ALIAS[p]||p;
+  if(p&&p!=='other'&&NAME[p])return p;
+  const txt=(it.name||'')+' '+(it.detail||'');
+  for(const r of PID_RULES)if(r[0].test(txt))return r[1];
+  if(p&&p!=='other'&&/^[\w-]+$/.test(p))return p;   // id ที่หน้านี้ยังไม่รู้จัก → ยังแสดงการ์ดด้วยชื่อจากชีต
+  let h=0;for(const c of String(it.name||'x'))h=(h*31+c.charCodeAt(0))>>>0;return 'x'+h.toString(36);   // ไม่มี id → การ์ดด้วยชื่อจากชีต
+}
+// รวมแถวสินค้าเดียวกันเป็นการ์ดเดียว (เช่น ขวดยาว + ขวดเตี้ย = ปลอกขวดยาดม 1 การ์ด)
+function groupItems(list){const by={},out=[];(list||[]).forEach(it=>{const pid=pidOf(it),d=String(it.detail||'').replace(/\s*·\s*รหัส\s+\S+/g,'').trim();
+  if(!by[pid]){by[pid]={pid,name:it.name||NAME[pid]||'สินค้า',src:it.pid,details:[],n:0};out.push(by[pid])}const g=by[pid];g.n++;if(d&&g.details.indexOf(d)<0)g.details.push(d)});
+  out.forEach(g=>{g.detail=g.details.join(' / ')});return out}
 const LBL=['','ไม่พอใจ','พอใช้','ดี','ดีมาก','ชอบมาก ๆ'];
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
 const $=s=>document.querySelector(s);
@@ -108,17 +130,18 @@ async function load(){
   ORDER=r;render();
 }
 function render(){
-  const o=ORDER,items=o.items.filter(it=>it.pid!=='other');
-  const prevNick=(o.reviews[0]||{}).nick||o.nick;
+  const o=ORDER,items=groupItems(o.items);
+  if(!items.length)return fail('ยังไม่มีสินค้าให้รีวิว','ทักแชตร้านเพื่อขอลิงก์รีวิวใหม่ได้เลย');
+  const prevNick=((o.reviews||[])[0]||{}).nick||o.nick||'';
   $('#app').innerHTML='<h1>รีวิวสินค้า</h1><p class="sub">ออเดอร์ '+esc(o.no)+' · ขอบคุณที่อุดหนุน Fixtory Studio รีวิวของคุณช่วยร้านเล็ก ๆ ได้มาก</p>'+
     '<div class="card"><label class="l" for="nick" style="margin-top:0">ชื่อที่แสดงในรีวิว</label><input type="text" id="nick" maxlength="30" value="'+esc(prevNick)+'"><div class="hint">ตั้งเป็นชื่อเล่นได้ ร้านจะไม่แสดงชื่อจริง เบอร์โทร หรือที่อยู่</div></div>'+
     items.map(it=>'<div class="card" id="c-'+it.pid+'"></div>').join('')+
     '<p class="note">รีวิวจะขึ้นในแคตตาล็อกหลังร้านตรวจแล้ว · แก้ไขรีวิวได้ทุกเมื่อจากลิงก์เดิม</p>';
-  items.forEach(it=>{const ex=o.reviews.find(x=>x.pid===it.pid);ST[it.pid]={stars:ex?ex.stars:0,text:ex?ex.text:'',keep:ex?ex.imgs.slice():[],add:[],sent:!!ex,editing:!ex,status:ex?ex.status:''};card(it)});
+  items.forEach(it=>{const ex=(o.reviews||[]).find(x=>(PID_ALIAS[x.pid]||x.pid)===it.pid||(it.src&&x.pid===it.src&&it.src!=='other'));ST[it.pid]={stars:ex?ex.stars:0,text:ex?ex.text:'',keep:ex&&ex.imgs?ex.imgs.slice():[],add:[],sent:!!ex,editing:!ex,status:ex?ex.status:''};card(it)});
 }
 function card(it){
   const s=ST[it.pid],el=document.getElementById('c-'+it.pid);
-  const head='<div class="prod"><img src="'+(IMG[it.pid]||'')+'" alt="" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(NAME[it.pid]||it.name)+'</b><span>'+esc(it.detail)+'</span></div></div>';
+  const head='<div class="prod">'+(IMG[it.pid]?'<img src="'+IMG[it.pid]+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<i style="width:64px;height:64px;border-radius:14px;background:var(--sunk);flex:none"></i>')+'<div><b>'+esc(NAME[it.pid]||it.name)+'</b><span>'+esc(it.detail)+'</span></div></div>';
   if(!s.editing){
     el.innerHTML=head+'<div class="done"><b style="color:var(--star)">'+'★'.repeat(s.stars)+'</b> ส่งรีวิวแล้ว'+(s.status==='แสดง'?' · แสดงในแคตตาล็อกแล้ว':' · รอร้านตรวจก่อนขึ้นหน้าร้าน')+(s.text?'<div style="margin-top:4px;white-space:pre-line">'+esc(s.text)+'</div>':'')+'</div><div class="row"><button class="btn ghost" type="button" data-edit>แก้ไขรีวิว</button></div>';
     el.querySelector('[data-edit]').onclick=()=>{s.editing=true;card(it)};return;
@@ -146,7 +169,7 @@ async function send(it){
   const s=ST[it.pid],el=document.getElementById('c-'+it.pid),err=el.querySelector('.err'),btn=el.querySelector('[data-send]');
   if(!s.stars){err.textContent='แตะดาวเพื่อให้คะแนนก่อนนะ';return}
   btn.disabled=true;btn.textContent='กำลังส่ง…';err.textContent='';
-  let r;try{r=await api({action:'rvSubmit',o:NO,t:TK,pid:it.pid,stars:s.stars,text:s.text.trim(),nick:$('#nick').value.trim(),keepImgs:s.keep,photos:s.add.map(p=>({b64:p.b64,mime:p.mime}))})}catch(e){r=null}
+  let r;try{r=await api({action:'rvSubmit',o:NO,t:TK,pid:it.pid,product:NAME[it.pid]||it.name,stars:s.stars,text:s.text.trim(),nick:$('#nick').value.trim(),keepImgs:s.keep,photos:s.add.map(p=>({b64:p.b64,mime:p.mime}))})}catch(e){r=null}
   if(!r||r.result!=='success'){btn.disabled=false;btn.textContent=s.sent?'บันทึกการแก้ไข':'ส่งรีวิว';err.textContent=(r&&r.message)||'ส่งไม่สำเร็จ ลองอีกครั้ง';return}
   s.sent=true;s.editing=false;s.status='รออนุมัติ';s.keep=s.keep.concat(s.add.map(p=>p.url));s.add=[];card(it);
 }

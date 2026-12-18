@@ -118,7 +118,8 @@ const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUC
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const PN={phapchoo:'น้องพับชู่',sipbuddy:'Sip Buddy',keycap:'Alphabet Clicker',clips:'คลิปหนีบเอกสาร',bloombox:'Bloom Box',petmedbox:'กล่องจัดเก็บยาสัตว์'};
+const PN={phapchoo:'น้องพับชู่',sipbuddy:'Sip Buddy',keycap:'Alphabet Clicker',clips:'คลิปหนีบเอกสาร',bloombox:'Bloom Box',petmedbox:'กล่องจัดเก็บยาสัตว์',
+  oilsleeve:'ปลอกขวดยาดม ใส่ชื่อได้','oilsleeve-m':'ปลอกขวดยาดม ใส่ชื่อได้','oilsleeve-short':'ปลอกขวดยาดม ใส่ชื่อได้',letter:'Fixtory Letter',switchframe:'กรอบสวิตช์ไฟแบบคันโยก',namepop:'NAME POP',xmasorn:"พวงกุญแจ X'mas",snowtree:'ต้นคริสต์มาสเกล็ดหิมะ'};
 const FILTERS=[['รออนุมัติ','รออนุมัติ'],['แสดง','แสดงอยู่'],['ซ่อน','ซ่อน'],['all','ทั้งหมด']];
 let KEY='',RV=[],F='รออนุมัติ',P='',BUSY=null,ASK=null,REPLY=null;
 const stars=n=>'<span class="st" aria-label="'+n+' ดาว">'+'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i></span>';
