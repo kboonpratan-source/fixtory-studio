@@ -1,0 +1,84 @@
+{
+  "howto": [
+    "ไฟล์ข้อมูลของหน้า snack.html (หน้าเลือกปุ่ม Clicker) · แก้ไฟล์นี้ไฟล์เดียว ไม่ต้องแก้โค้ด",
+    "ซีรีส์ (series) = กลุ่มปุ่มกับฐานที่สลับกันได้ · เปิดด้วย snack.html?s=<id ซีรีส์> (ไม่ใส่ = ซีรีส์แรกที่ไม่ซ่อน)",
+    "เพิ่มปุ่ม: เพิ่ม 1 แถวใน items ของซีรีส์ · id ใหม่ห้ามซ้ำ (ตัวอักษร a-z/0-9 2–3 ตัว) · ห้ามเปลี่ยน/ลบ id เดิม (รหัสสั่งซื้อเก่าอ้าง id) — เลิกขายให้ใส่ hide:true",
+    "ฟิลด์ปุ่ม: id · th (ชื่อไทยที่ลูกค้าเห็น) · en · cat (id หมวด) · slots (1 หรือ 2 = ชิ้นใหญ่) · img (ไฟล์ใน imgDir: ชิ้นเล็กจัตุรัส ~480px พื้นขาว · ชิ้นใหญ่แนวนอน 2:1 ~600x300) · order (เลขน้อยขึ้นก่อน) · hide (true = ซ่อน เช่น หมด/รอรูป) · note (ภายใน ลูกค้าไม่เห็น)",
+    "เพิ่มหมวด: เพิ่มใน cats (id · th · en · order) · ปุ่มที่ cat ยังไม่มีในรายการจะได้แท็บชื่อ id ให้อัตโนมัติ",
+    "ฐาน: bases (id 1 ตัวอักษร ห้ามเปลี่ยน · th · sub · sizes ที่มีจริง · look = basket/lid/box · color · img รูปจริงต่อขนาด)",
+    "กฎต่อซีรีส์: perSlot (บาท/ช่อง) · sizes · defaultSize · maxBigPerBase · doubleTag (รหัสฐานช่องคู่) · code (หัวรหัสสั่งซื้อ)",
+    "รหัสสั่งซื้อ: <code>.<id ฐาน><ขนาด หรือ doubleTag>.<id ปุ่ม คั่นด้วย -> เช่น SN1.k4d.cy-ct-bg"
+  ],
+  "series": [
+    {
+      "id": "snack",
+      "code": "SN1",
+      "th": "Mini Snack Clicker · พวงกุญแจขนมจิ๋ว",
+      "en": "Mini Snack Clicker",
+      "lede": "เลือกขนมจิ๋วที่อยากได้ แล้วเลือกฐานใส่ให้เต็มกล่อง ทุกชิ้นกดได้มีเสียงคลิก",
+      "pick": "เลือกขนม",
+      "facts": ["ได้ <b>ปุ่มขนม + ฐาน + ห่วงพวงกุญแจ</b>", "ผลิตภายใน <b>1–3 วันทำการ</b>", "Licensed design"],
+      "imgDir": "cat/snack/",
+      "perSlot": 50,
+      "sizes": [2, 4],
+      "defaultSize": 2,
+      "maxBigPerBase": 1,
+      "doubleTag": "4d",
+      "real": ["real-basket-4-double.jpg", "real-bakerybox-open.jpg", "real-basket-4.jpg", "real-bakerybox-closed.jpg"],
+      "cats": [
+        { "id": "picnic", "th": "ปิกนิก", "en": "Picnic", "order": 1 },
+        { "id": "bento", "th": "เบนโตะ", "en": "Bento", "order": 2 },
+        { "id": "bakery", "th": "เบเกอรี่", "en": "Bakery", "order": 3 }
+      ],
+      "bases": [
+        { "id": "k", "th": "ตะกร้า", "en": "Basket", "sub": "มีหูหิ้ว", "sizes": [2, 4], "look": "basket", "color": "#D7B48A", "img": { "4": "real-basket-4.jpg" }, "note": "รอรูป 2 ช่อง: base-basket-2.jpg" },
+        { "id": "b", "th": "กล่องขนม", "en": "Bakery box", "sub": "มีฝาใส", "sizes": [2, 4], "look": "lid", "color": "#EFA7BB", "img": { "4": "real-bakerybox-closed.jpg" }, "note": "รอรูป 2 ช่อง: base-bakerybox-2.jpg" },
+        { "id": "l", "th": "กล่องข้าว", "en": "Lunch box", "sub": "", "sizes": [2, 4], "look": "box", "color": "#A9CDB4", "img": {}, "note": "รอรูป: base-lunchbox-2.jpg, base-lunchbox-4.jpg" }
+      ],
+      "items": [
+        { "id": "cy", "th": "ชีสก้อน (เหลือง)", "en": "Cheese cubes (yellow)", "cat": "picnic", "slots": 1, "img": "btn-cheese-yel.jpg", "order": 10 },
+        { "id": "ct", "th": "ชีสสามเหลี่ยม", "en": "Cheese wedges", "cat": "picnic", "slots": 1, "img": "btn-cheese-tri.jpg", "order": 20 },
+        { "id": "cm", "th": "ชีสก้อน (เหลือง-ขาว)", "en": "Cheese cubes (mixed)", "cat": "picnic", "slots": 1, "img": "btn-cheese-mix.jpg", "order": 30 },
+        { "id": "gr", "th": "องุ่น", "en": "Grapes", "cat": "picnic", "slots": 1, "img": "btn-grape.jpg", "order": 40 },
+        { "id": "br", "th": "เบอร์รี่รวม", "en": "Mixed berries", "cat": "picnic", "slots": 1, "img": "btn-berry.jpg", "order": 50 },
+        { "id": "sb", "th": "สตรอว์เบอร์รี่", "en": "Strawberries", "cat": "picnic", "slots": 1, "img": "btn-strawberry.jpg", "order": 60, "hide": true, "note": "รอรูป" },
+        { "id": "bg", "th": "ขนมปังฝรั่งเศส", "en": "Baguette", "cat": "picnic", "slots": 2, "img": "btn-baguette.jpg", "order": 70, "note": "รูปชั่วคราวครอปจาก food_set24_white" },
+        { "id": "ck", "th": "แครกเกอร์", "en": "Crackers", "cat": "picnic", "slots": 2, "img": "btn-cracker.jpg", "order": 80, "note": "รูปชั่วคราวครอปจาก food_set24_white" },
+        { "id": "eg", "th": "ไข่ต้มผ่าครึ่ง", "en": "Boiled eggs", "cat": "bento", "slots": 1, "img": "btn-egg.jpg", "order": 110 },
+        { "id": "tm", "th": "ไข่ม้วน", "en": "Rolled omelette", "cat": "bento", "slots": 1, "img": "btn-tamago.jpg", "order": 120 },
+        { "id": "hm", "th": "แฮม", "en": "Ham", "cat": "bento", "slots": 1, "img": "btn-ham.jpg", "order": 130 },
+        { "id": "ss", "th": "ไส้กรอกปลาหมึก", "en": "Octopus sausages", "cat": "bento", "slots": 1, "img": "btn-sausage.jpg", "order": 140, "hide": true, "note": "รอรูป" },
+        { "id": "og", "th": "ข้าวปั้น", "en": "Rice balls", "cat": "bento", "slots": 2, "img": "btn-onigiri.jpg", "order": 150, "note": "รูปชั่วคราวครอปจาก food_set24_white · ข้าวปั้นแบบอื่นเพิ่ม id ใหม่" },
+        { "id": "d2", "th": "โดนัทชมพู", "en": "Pink doughnut", "cat": "bakery", "slots": 1, "img": "btn-donut-pink.jpg", "order": 210 },
+        { "id": "c1", "th": "คัพเค้กโรยเม็ดสี", "en": "Sprinkle cupcake", "cat": "bakery", "slots": 1, "img": "btn-cup-sprinkle.jpg", "order": 220 },
+        { "id": "cs", "th": "ครัวซองต์", "en": "Croissant", "cat": "bakery", "slots": 1, "img": "btn-croissant.jpg", "order": 230 },
+        { "id": "c2", "th": "คัพเค้กสตรอว์เบอร์รี่", "en": "Strawberry cupcake", "cat": "bakery", "slots": 1, "img": "btn-cup-straw.jpg", "order": 240 },
+        { "id": "dc", "th": "โดนัทเกลียว", "en": "Twisted doughnut", "cat": "bakery", "slots": 1, "img": "btn-cruller.jpg", "order": 250 },
+        { "id": "cn", "th": "ซินนามอนโรล", "en": "Cinnamon roll", "cat": "bakery", "slots": 1, "img": "btn-cinnamon.jpg", "order": 260 },
+        { "id": "c3", "th": "คัพเค้กบลูเบอร์รี่", "en": "Blueberry cupcake", "cat": "bakery", "slots": 1, "img": "btn-cup-blue.jpg", "order": 270 },
+        { "id": "d1", "th": "โดนัทโรยขาว", "en": "Sugar doughnut", "cat": "bakery", "slots": 1, "img": "btn-donut-sugar.jpg", "order": 280 },
+        { "id": "dj", "th": "โดนัทไส้แยม", "en": "Jam doughnut", "cat": "bakery", "slots": 1, "img": "btn-donut-jam.jpg", "order": 290 },
+        { "id": "d3", "th": "โดนัทแบบที่ 3", "en": "Doughnut 3", "cat": "bakery", "slots": 1, "img": "btn-donut-3.jpg", "order": 300, "hide": true, "note": "รอรูป + ชื่อ" },
+        { "id": "sh", "th": "ขนมปังลายเปลือกหอย", "en": "Shell bun", "cat": "bakery", "slots": 1, "img": "btn-shell-bread.jpg", "order": 310, "hide": true, "note": "รอรูป" },
+        { "id": "co", "th": "คุกกี้ช็อกโกแลต", "en": "Chocolate cookie", "cat": "bakery", "slots": 1, "img": "btn-cookie.jpg", "order": 900, "note": "ห้ามเรียกชื่อยี่ห้อ · ห้ามขึ้นเป็นชิ้นแรก/รูปปก" }
+      ]
+    },
+    {
+      "id": "shelf",
+      "hide": true,
+      "code": "SH1",
+      "th": "ชั้นวางของจิ๋ว",
+      "en": "Mini Shelf Clicker",
+      "note": "ซีรีส์ชั้นวาง (ชั้นหนังสือ เรือนกระจก ฯลฯ) ยังไม่ใส่ข้อมูล · ปุ่ม/ฐานสลับข้ามซีรีส์ไม่ได้",
+      "imgDir": "cat/shelf/",
+      "perSlot": 50,
+      "sizes": [2, 4],
+      "defaultSize": 2,
+      "maxBigPerBase": 1,
+      "doubleTag": "4d",
+      "cats": [],
+      "bases": [],
+      "items": []
+    }
+  ]
+}
