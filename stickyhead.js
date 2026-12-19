@@ -4,8 +4,9 @@
  * จอคอม (> 860px)
  *   - หน้าแบบ "viz panel / sum panel": ห่อ .viz + .summary เป็นคอลัมน์ซ้าย (.fx-side) ติดจอใต้หัว
  *     (ถ้าหน้ามี .side อยู่แล้ว เช่น snack.html ใช้ตัวนั้น)
- *   - หน้าแบบ "viz sum" (รูปจริง + กล่องสั่งซื้อ): ทั้งสองคอลัมน์ติดจอใต้หัว
- *   - จอเตี้ย: ย่อภาพตัวอย่างลงจนปุ่มสั่งซื้ออยู่ในจอ ถ้าย่อสุดแล้วยังไม่พอ คอลัมน์นั้นเลื่อนตามปกติ
+ *   - หน้าแบบ "viz sum" (รูปจริง + กล่องสั่งซื้อ): กล่องสั่งซื้อติดจอใต้หัว (รูปไม่ย่อ)
+ *   - จอเตี้ย: ย่อภาพตัวอย่างลง (ไม่ต่ำกว่าราว 30% ของพื้นที่) ถ้ายังไม่พอ กล่องสรุปเลื่อนในตัว
+ *     ปุ่มสั่งซื้อติดขอบล่างกล่อง (fx-tight) · ถ้ายังไม่พออีก คอลัมน์นั้นเลื่อนตามปกติ
  * มือถือ (≤ 860px)
  *   - หัว + ภาพตัวอย่าง (.viz) ค้างจอทั้งคู่ · ย่อภาพให้หัว+ภาพรวมกันราว 55% ของความสูงจอ
  * หน้าที่ย่อภาพเอง (snack.html) ใส่ <body data-fx-fit="own"> แล้วอ่านค่า FxStickyHead.hdr() · ความสูงหัวเปลี่ยน → event 'fx:hdr'
@@ -30,10 +31,16 @@
     '  .app.fx-has-side { grid-template-areas: "side panel" !important; grid-template-rows: auto !important; }' +
     '  .fx-side { grid-area: side; min-width: 0; display: flex; flex-direction: column; gap: 20px; }' +
     '  .fx-stick { position: sticky !important; top: calc(var(--fx-hdr, 0px) + ' + GAP + 'px) !important; align-self: start; }' +
+    // จอเตี้ยมาก: คอลัมน์ซ้ายสูงเท่าจอ กล่องสรุปเลื่อนในตัว ปุ่มสั่งซื้อติดขอบล่างกล่อง (หน้าตาปุ่มเหมือนเดิม)
+    '  .fx-side.fx-tight { max-height: calc(100vh - var(--fx-hdr, 0px) - ' + (GAP * 2) + 'px); }' +
+    '  .fx-side.fx-tight > .viz { flex: none; }' +
+    '  .fx-side.fx-tight > .summary { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }' +
+    '  .fx-side.fx-tight .order-btn { position: sticky; bottom: 0; z-index: 1; box-shadow: 0 0 0 10px var(--surface); }' +
+    '  .fx-side.fx-tight .order-btn[aria-disabled="true"] { opacity: 1; background: color-mix(in srgb, var(--accent) 45%, var(--surface)); color: color-mix(in srgb, var(--accent-ink) 45%, var(--surface)); }' +
     '}' +
     '@media (max-width: 860px) {' +
     '  .fx-side { display: contents; }' +
-    '  .app > .viz, .app > .side > .viz { top: var(--fx-hdr, 0px) !important; }' +
+    '  .app > .viz, .app > .side > .viz, .app > .fx-side > .viz { position: sticky; top: var(--fx-hdr, 0px) !important; z-index: 5; background: var(--bg); }' +
     '}';
   var st = document.createElement('style');
   st.id = 'fx-sticky-head-css';
@@ -57,7 +64,8 @@
     app.classList.add('fx-has-side');
     cols.push(side);
   } else if (app && viz && sum) {
-    cols.push(viz, sum);
+    // รูปจริงเป็นคอลัมน์ที่สูงกว่าอยู่แล้ว (ติดไม่ได้ในช่องกริดตัวเอง) → ให้กล่องสั่งซื้อติดจอใต้หัว
+    cols.push(sum);
   }
 
   var ownFit = document.body && document.body.getAttribute('data-fx-fit') === 'own';
@@ -100,12 +108,14 @@
   function shrinkTo(box, budget, minH) {
     var m = mainMedia();
     if (!m) return box.offsetHeight <= budget;
+    // เวที 3 มิติ มีปุ่ม/คำแนะนำซ้อนในกรอบ ย่อได้ไม่ต่ำกว่า 300px ไม่ให้ปุ่มทับข้อความ
+    if (m.matches('.stage, .stage3d') && !window.matchMedia(MOBILE).matches) minH = Math.max(minH, 300);
     for (var k = 0; k < 3; k++) {
       var over = box.offsetHeight - budget;
       if (over <= 1) return true;
       var pv = m.closest('.pvbox');
       if (pv && shrunk.indexOf(pv) < 0) { pv.style.minHeight = '0px'; shrunk.push(pv); continue; }
-      var w = m.offsetWidth, h = m.offsetHeight;
+      var mr = m.getBoundingClientRect(), w = mr.width, h = mr.height; // svg ไม่มี offsetWidth
       if (!w || !h) return false;
       var nh = Math.max(minH, h - over);
       if (nh >= h - 0.5) return false;
@@ -131,9 +141,18 @@
       } else {
         var budget = vh - hdr - GAP * 2;
         cols.forEach(function (c) {
-          var ok = c.offsetHeight <= budget || (c === side || c === viz ? shrinkTo(c, budget, 140) : false);
+          c.classList.remove('fx-tight');
+          var isSide = c === side, ok = c.offsetHeight <= budget;
+          // ภาพตัวอย่างย่อได้ แต่ไม่เล็กกว่าราว 30% ของพื้นที่
+          if (!ok && (isSide || c === viz)) ok = shrinkTo(c, budget, Math.max(120, Math.round(budget * 0.3)));
+          if (!ok && isSide && sum) {
+            c.classList.add('fx-tight');
+            var ob = sum.querySelector('.order-btn');
+            ok = c.offsetHeight <= budget + 1 && sum.clientHeight >= Math.min(sum.scrollHeight, 130) && (!ob || ob.getBoundingClientRect().bottom <= c.getBoundingClientRect().bottom + 1);
+            if (!ok) c.classList.remove('fx-tight');
+          }
           c.classList.toggle('fx-stick', ok);
-          if (!ok && (c === side || c === viz)) resetShrink();
+          if (!ok && (isSide || c === viz)) resetShrink();
         });
       }
     } finally { busy = false; }
