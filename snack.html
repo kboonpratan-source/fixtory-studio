@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ร่าง: ยังไม่เปิดขาย · ห้ามลิงก์จากหน้าอื่น · noindex จนกว่า AU สั่งเปิด -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="เลือกขนมจิ๋วที่ชอบ แล้วเลือกฐาน ได้พวงกุญแจขนมจิ๋วกดได้มีเสียงคลิก · Fixtory Studio">
+<link rel="icon" href="icons/icon-192.png">
+<title>Mini Snack Clicker · พวงกุญแจขนมจิ๋ว | Fixtory Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Prompt:wght@400;500;600&display=swap">
+<style>
+/* Layout ตาม keycap.html: พื้นครีม สีส้มอิฐ · ภาพชุดด้านบน (sticky บนมือถือ) · ขั้นเลือกขนม → เลือกฐาน · สรุปราคาท้าย */
+:root {
+  --bg: #FAF8F4; --surface: #FFFFFF; --sunk: #F5E8DC; --ink: #2C2420; --muted: #6F6056; --line: #EDE2D6;
+  --accent: #C4714A; --accent-text: #A9572F; --accent-ink: #FFFFFF; --ok: #4E6B3A;
+  --stage: #EFE4D8; --cell: #FBF7F0;
+  --shadow: 0 1px 2px rgba(44,36,32,.06), 0 8px 24px -12px rgba(44,36,32,.22);
+  --f-display: "DM Serif Display", "Prompt", Georgia, serif;
+  --f-body: "DM Sans", "Prompt", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1B1613; --surface: #26201C; --sunk: #322822; --ink: #F5E8DC; --muted: #BFAE9F; --line: #3A302A;
+  --accent: #E08A60; --accent-text: #EFA07A; --accent-ink: #1B1613; --ok: #A7C48A; --stage: #2A231F;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1B1613; --surface: #26201C; --sunk: #322822; --ink: #F5E8DC; --muted: #BFAE9F; --line: #3A302A;
+  --accent: #E08A60; --accent-text: #EFA07A; --accent-ink: #1B1613; --ok: #A7C48A; --stage: #2A231F;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6); color-scheme: dark }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-direction: column; gap: 4px; }
+.brand { display: flex; align-items: center; gap: 8px; font-family: var(--f-display); letter-spacing: .1em; text-transform: uppercase; font-size: 15px; }
+.brand svg { width: 18px; height: 26px; display: block; }
+.brand em { font-style: normal; color: var(--accent); }
+h1 { margin: 6px 0 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; color: var(--accent-text); text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.facts b { color: var(--ink); font-weight: 600; }
+
+.app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "viz panel" "sum panel"; grid-template-rows: auto 1fr; gap: 20px; align-items: start; }
+.viz { grid-area: viz; min-width: 0; }
+.panel { grid-area: panel; background: var(--surface); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 24px; box-shadow: var(--shadow); min-width: 0; }
+.summary { grid-area: sum; background: var(--surface); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "viz" "panel" "sum"; } }
+
+.pvbox { background: var(--stage); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 12px 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.settabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.settabs button { border: 0; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; min-height: 32px; }
+.settabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
+.settabs button .st { font-size: 11px; margin-left: 4px; }
+.pvnote { font-size: 12px; color: var(--muted); text-align: center; }
+.status { font-size: 14px; font-weight: 600; text-align: center; min-height: 1.5em; }
+.status.need { color: var(--accent-text); }
+.status.ok { color: var(--ok); }
+@media (max-width: 860px) { .viz { position: sticky; top: 0; z-index: 5; } .pvbox { border-radius: 0 0 18px 18px; margin-inline: -16px; padding: 8px 10px 8px; gap: 6px; } }
+
+/* ---- ฐาน (ภาพจำลอง วาดด้วย CSS · แทนด้วยรูปจริงได้ที่ BASES[].img) ---- */
+.kit { position: relative; display: flex; flex-direction: column; align-items: center; }
+.ring { width: calc(var(--c) * .3 + 6px); height: calc(var(--c) * .3 + 6px); border-radius: 50%; border: calc(var(--c) * .03 + 1.5px) solid #CFCFCF; margin-bottom: calc(var(--c) * -.04); position: relative; z-index: 1; }
+.ring::after { content: ""; position: absolute; left: 50%; top: 100%; width: calc(var(--c) * .05 + 1px); height: calc(var(--c) * .08 + 2px); transform: translateX(-50%); background: #BDBDBD; border-radius: 2px; }
+.base { position: relative; padding: calc(var(--c) * .085 + 1px); border-radius: calc(var(--c) * .14 + 2px); display: grid; gap: calc(var(--c) * .06 + 1px); }
+.base.s2 { grid-template-columns: repeat(2, var(--c)); grid-template-rows: var(--c); }
+.base.s4 { grid-template-columns: repeat(2, var(--c)); grid-template-rows: repeat(2, var(--c)); }
+.base .cell { background: var(--cell); border-radius: calc(var(--c) * .08 + 1px); overflow: hidden; display: grid; place-items: center; box-shadow: inset 0 2px 4px rgba(0,0,0,.18); position: relative; }
+.base .cell.big { grid-column: 1 / -1; }
+.base .cell img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; display: block; }
+.base .cell.big img { object-fit: contain; }
+.base .cell.empty { background: repeating-linear-gradient(45deg, #F4EDE3 0 6px, #EFE6DA 6px 12px); color: #A89584; font-size: calc(var(--c) * .2 + 4px); font-weight: 600; }
+/* กล่องข้าว */
+.base.b-l { background: #A9CDB4; box-shadow: inset 0 -4px 0 rgba(0,0,0,.12), 0 6px 14px -6px rgba(0,0,0,.35); }
+/* กล่องขนม (ฝาใส) */
+.base.b-b { background: #EFA7BB; box-shadow: inset 0 -4px 0 rgba(0,0,0,.12), 0 6px 14px -6px rgba(0,0,0,.35); }
+.base.b-b::after { content: ""; position: absolute; inset: 4px; border-radius: 13px; border: 2px solid rgba(255,255,255,.7); background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(255,255,255,0) 45%); pointer-events: none; }
+/* ตะกร้า (หูหิ้ว) */
+.base.b-k { background: #D7B48A repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 3px, transparent 3px 9px); box-shadow: inset 0 0 0 3px #C39D70, 0 6px 14px -6px rgba(0,0,0,.35); }
+.handle { position: absolute; left: 18%; right: 18%; top: calc(var(--c) * -.26); height: calc(var(--c) * .4); border: calc(var(--c) * .05 + 1px) solid #C39D70; border-bottom: 0; border-radius: 999px 999px 0 0; }
+.kit.has-handle .ring { margin-bottom: calc(var(--c) * .16); }
+
+.step { display: flex; flex-direction: column; gap: 10px; }
+.step-t { display: flex; align-items: baseline; gap: 10px; font-weight: 600; font-size: 16px; flex-wrap: wrap; }
+.step-t i { font-style: normal; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--sunk); color: var(--accent-text); font-size: 13px; font-weight: 600; flex: none; }
+.hint { font-size: 13px; color: var(--muted); font-weight: 400; }
+.seg { display: inline-flex; background: var(--bg); border-radius: 999px; padding: 3px; box-shadow: inset 0 0 0 1.5px var(--line); flex-wrap: wrap; }
+.seg button { border: 0; background: none; border-radius: 999px; padding: 6px 14px; font-size: 14px; cursor: pointer; color: var(--muted); min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg button:disabled { opacity: .4; cursor: not-allowed; }
+
+.menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); grid-auto-flow: dense; gap: 8px; }
+.tile { border: 0; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 14px; padding: 6px 6px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12.5px; line-height: 1.3; text-align: center; position: relative; }
+.tile.big { grid-column: span 2; }
+.tile .ph { width: 100%; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #fff; }
+.tile.big .ph { aspect-ratio: 2 / 1; }
+.tile .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile.big .ph img { object-fit: contain; }
+.tile .badge { position: absolute; top: 4px; left: 4px; background: var(--ink); color: var(--bg); font-size: 11px; border-radius: 999px; padding: 1px 7px; }
+.tile .n { position: absolute; top: 4px; right: 4px; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 600; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; padding: 0 6px; }
+.tile:active { transform: scale(.97); }
+.picked { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--sunk); border-radius: 999px; padding: 3px 4px 3px 4px; font-size: 13px; }
+.chip img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.chip button { border: 0; background: var(--surface); width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 1; }
+.notice { background: var(--sunk); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.notice[hidden] { display: none; }
+
+.bases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bopt { border: 0; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 14px; padding: 8px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; line-height: 1.3; }
+.bopt[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--accent); background: var(--sunk); }
+.bopt .bimg { width: 100%; aspect-ratio: 1; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: var(--surface); }
+.bopt .bimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bopt small { color: var(--muted); font-size: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none; min-height: 44px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn.sm { min-height: 34px; padding: 5px 12px; font-size: 13.5px; font-weight: 500; }
+.order-btn { width: 100%; font-size: 16px; padding-block: 12px; }
+.order-btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.price { font-family: var(--f-display); font-size: 34px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tiers { font-size: 13px; color: var(--muted); }
+.tiers b { color: var(--ink); font-weight: 600; }
+.lines { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.line { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.line .l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.line .need { color: var(--accent-text); font-size: 12.5px; }
+.line .x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 13px; text-decoration: underline; padding: 4px; }
+.lines .tot { font-weight: 600; font-size: 16px; border-top: 1px solid var(--line); padding-top: 6px; }
+.code { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 8px; padding: 3px 8px; word-break: break-all; user-select: all; }
+.real { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.real img { height: 150px; width: auto; border-radius: 12px; flex: none; display: block; }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 8px; }
+.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--ink); color: var(--bg); border-radius: 999px; padding: 8px 16px; font-size: 14px; z-index: 20; max-width: calc(100% - 32px); text-align: center; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand"><svg viewBox="0 0 40 58" aria-hidden="true"><rect x="15.5" y="0" width="9" height="4.5" rx="1.6" fill="#C4714A"/><rect x="18" y="4" width="4" height="3.5" fill="#A85E3B"/><path d="M20 7.5L36 16.5L20 25.5L4 16.5Z" fill="#C97A53"/><path d="M4 16.5L20 25.5V28.5L4 19.5Z" fill="#A85E3B"/><path d="M36 16.5L20 25.5V28.5L36 19.5Z" fill="#B66A43"/><path d="M4 24.0L20 33.0L36 24.0V28.2L20 37.2L4 28.2Z" fill="#B4663F"/><path d="M4 29.2L20 38.2L36 29.2V33.4L20 42.4L4 33.4Z" fill="#9A5737"/><path d="M4 34.4L20 43.4L36 34.4V38.6L20 47.6L4 38.6Z" fill="#7C4830"/><path d="M4 39.6L20 48.6L36 39.6V43.8L20 52.8L4 43.8Z" fill="#5E3A2A"/><path d="M4 44.8L20 53.8L36 44.8V49.0L20 58.0L4 49.0Z" fill="#432D24"/></svg>FIXTORY<em>.STUDIO</em></span>
+    <h1>Mini Snack Clicker · พวงกุญแจขนมจิ๋ว</h1>
+    <p class="lede">เลือกขนมจิ๋วที่อยากได้ แล้วเลือกฐานใส่ให้เต็มกล่อง ทุกชิ้นกดได้มีเสียงคลิก</p>
+    <div class="facts"><span>ได้ <b>ปุ่มขนม + ฐาน + ห่วงพวงกุญแจ</b></span><span>ผลิตภายใน <b>1–3 วันทำการ</b></span><span>Licensed design</span></div>
+  </header>
+
+  <div class="app">
+    <section class="viz" aria-label="ภาพชุดที่เลือก">
+      <div class="pvbox">
+        <div class="settabs" id="setTabs"></div>
+        <div id="pv"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <div class="pvnote">ภาพจำลอง ขนาดและสีจริงอาจต่างเล็กน้อย</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="เลือกขนมและฐาน">
+      <div class="step">
+        <div class="step-t"><i>1</i>เลือกขนม <span class="hint">แตะเพื่อใส่ · เลือกข้ามหมวดได้</span></div>
+        <div class="seg" role="group" id="cats"></div>
+        <div class="menu" id="menu"></div>
+        <div class="notice" id="notice" hidden></div>
+        <div class="step-t" style="font-size:14px">ในชุดนี้ <span class="hint" id="slotCnt"></span></div>
+        <div class="picked" id="picked"></div>
+      </div>
+      <div class="step">
+        <div class="step-t"><i>2</i>เลือกฐาน</div>
+        <div class="seg" role="group" id="sizes"></div>
+        <div class="hint" id="sizeHint"></div>
+        <div class="bases" id="bases"></div>
+      </div>
+      <div class="step">
+        <div class="step-t" style="font-size:15px">ตัวอย่างงานจริง</div>
+        <div class="real" id="real"></div>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="สรุปและสั่งซื้อ">
+      <div class="price-row"><span class="hint" id="setCount"></span><span class="price" id="total">฿0</span></div>
+      <div class="tiers">ช่องละ ฿50 · ฐาน 2 ช่อง <b>฿100</b> · ฐาน 4 ช่อง <b>฿200</b> · รวมฐาน และห่วงพวงกุญแจแล้ว · ราคาเดียวทุกฐาน</div>
+      <div class="lines" id="lines"></div>
+      <button type="button" class="btn ghost" id="newSet">+ เพิ่มอีกชุด</button>
+      <a class="btn primary order-btn" id="orderBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">เลือกขนมก่อนสั่ง</a>
+      <div class="hint">รหัสแบบ (สั่งทาง TikTok / Facebook): <span id="codes">—</span></div>
+    </section>
+  </div>
+  <footer>ผลิตและจำหน่ายโดย Fixtory Studio · fixtory.studio · 081-336-8232</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (t, a) { var e = document.createElement(t); a = a || {}; Object.keys(a).forEach(function (x) { var v = a[x]; if (v == null || v === false) return; if (x === 'class') e.className = v; else if (x === 'html') e.innerHTML = v; else if (x.slice(0, 2) === 'on') e.addEventListener(x.slice(2), v); else e.setAttribute(x, v === true ? '' : v); }); for (var i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c == null || c === false) continue; [].concat(c).forEach(function (k) { if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(k)); }); } return e; };
+  var fmt = function (n) { return '฿' + Number(n).toLocaleString('th-TH'); };
+  var IMG = 'cat/snack/';
+
+  // ================= ข้อมูล (แก้ตรงนี้ที่เดียว) =================
+  // id = 2 ตัวอักษร ใช้ในรหัสสั่งซื้อ SN1 → ห้ามเปลี่ยน id เดิม (เพิ่มใหม่ได้) · ซ่อนแบบ: hide:true · slots:2 = ชิ้นใหญ่ (ใช้ 2 ช่อง)
+  // img: ไฟล์ใน cat/snack/ (ครอปจัตุรัสพื้นขาว · ชิ้นใหญ่เป็นแนวนอน 2:1) · ยังไม่มีรูป → hide:true ไว้ก่อน ใส่รูปแล้วค่อยเปิด
+  var CATS = [{ id: 'all', name: 'ทั้งหมด' }, { id: 'picnic', name: 'ปิกนิก' }, { id: 'bento', name: 'เบนโตะ' }, { id: 'bakery', name: 'เบเกอรี่' }];
+  var ITEMS = [
+    { id: 'cy', cat: 'picnic', name: 'ชีสก้อน (เหลือง)', img: 'btn-cheese-yel.jpg' },
+    { id: 'ct', cat: 'picnic', name: 'ชีสสามเหลี่ยม', img: 'btn-cheese-tri.jpg' },
+    { id: 'cm', cat: 'picnic', name: 'ชีสก้อน (เหลือง-ขาว)', img: 'btn-cheese-mix.jpg' },
+    { id: 'gr', cat: 'picnic', name: 'องุ่น', img: 'btn-grape.jpg' },
+    { id: 'br', cat: 'picnic', name: 'เบอร์รี่รวม', img: 'btn-berry.jpg' },
+    { id: 'sb', cat: 'picnic', name: 'สตรอว์เบอร์รี่', img: 'btn-strawberry.jpg', hide: true },        // รอรูป
+    { id: 'bg', cat: 'picnic', name: 'ขนมปังฝรั่งเศส', img: 'btn-baguette.jpg', slots: 2 },             // รูปชั่วคราวครอปจาก food_set24_white
+    { id: 'ck', cat: 'picnic', name: 'แครกเกอร์', img: 'btn-cracker.jpg', slots: 2 },                   // รูปชั่วคราวครอปจาก food_set24_white
+    { id: 'eg', cat: 'bento', name: 'ไข่ต้มผ่าครึ่ง', img: 'btn-egg.jpg' },
+    { id: 'tm', cat: 'bento', name: 'ไข่ม้วน', img: 'btn-tamago.jpg' },
+    { id: 'hm', cat: 'bento', name: 'แฮม', img: 'btn-ham.jpg' },
+    { id: 'ss', cat: 'bento', name: 'ไส้กรอกปลาหมึก', img: 'btn-sausage.jpg', hide: true },          // รอรูป
+    { id: 'og', cat: 'bento', name: 'ข้าวปั้น', img: 'btn-onigiri.jpg', slots: 2 },                     // รูปชั่วคราวครอปจาก food_set24_white · แบบอื่นเพิ่ม id ใหม่
+    { id: 'd2', cat: 'bakery', name: 'โดนัทชมพู', img: 'btn-donut-pink.jpg' },
+    { id: 'c1', cat: 'bakery', name: 'คัพเค้กโรยเม็ดสี', img: 'btn-cup-sprinkle.jpg' },
+    { id: 'cs', cat: 'bakery', name: 'ครัวซองต์', img: 'btn-croissant.jpg' },
+    { id: 'c2', cat: 'bakery', name: 'คัพเค้กสตรอว์เบอร์รี่', img: 'btn-cup-straw.jpg' },
+    { id: 'dc', cat: 'bakery', name: 'โดนัทเกลียว', img: 'btn-cruller.jpg' },
+    { id: 'cn', cat: 'bakery', name: 'ซินนามอนโรล', img: 'btn-cinnamon.jpg' },
+    { id: 'c3', cat: 'bakery', name: 'คัพเค้กบลูเบอร์รี่', img: 'btn-cup-blue.jpg' },
+    { id: 'd1', cat: 'bakery', name: 'โดนัทโรยขาว', img: 'btn-donut-sugar.jpg' },
+    { id: 'dj', cat: 'bakery', name: 'โดนัทไส้แยม', img: 'btn-donut-jam.jpg' },
+    { id: 'd3', cat: 'bakery', name: 'โดนัทแบบที่ 3', img: 'btn-donut-3.jpg', hide: true },             // รอรูป + ชื่อ
+    { id: 'sh', cat: 'bakery', name: 'ขนมปังลายเปลือกหอย', img: 'btn-shell-bread.jpg', hide: true },  // รอรูป
+    { id: 'co', cat: 'bakery', name: 'คุกกี้ช็อกโกแลต', img: 'btn-cookie.jpg' }                        // ห้ามขึ้นเป็นชิ้นแรก/รูปปก
+  ];
+  // ฐาน: id 1 ตัวอักษร (ในรหัส) · sizes = ขนาดที่มีจริง · img = รูปฐานจริง (ใส่ไฟล์แล้วจะแทนภาพวาดในปุ่มเลือก)
+  var BASES = [
+    { id: 'k', name: 'ตะกร้า', sub: 'มีหูหิ้ว', sizes: [2, 4], img: { 4: 'real-basket-4.jpg' } },          // รอรูป 2 ช่อง: base-basket-2.jpg
+    { id: 'b', name: 'กล่องขนม', sub: 'มีฝาใส', sizes: [2, 4], img: { 4: 'real-bakerybox-closed.jpg' } }, // รอรูป 2 ช่อง: base-bakerybox-2.jpg
+    { id: 'l', name: 'กล่องข้าว', sub: '', sizes: [2, 4], img: {} }                                   // รอรูป: base-lunchbox-2.jpg, base-lunchbox-4.jpg
+  ];
+  var REAL = ['real-basket-4-double.jpg', 'real-bakerybox-open.jpg', 'real-basket-4.jpg', 'real-bakerybox-closed.jpg'];   // ตัวอย่างงานจริง (รูปแรกห้ามมีคุกกี้)
+  var PER_SLOT = 50, MAX_SETS = 10;
+  // ============================================================
+
+  var byId = {}; ITEMS.forEach(function (it) { it.slots = it.slots || 1; byId[it.id] = it; });
+  var visible = function (it) { return it && !it.hide; };
+  var newSet = function () { return { items: [], size: 2, base: BASES[0].id }; };
+  var sets = [newSet()], cur = 0, cat = 'all';
+  try { var d0 = JSON.parse(localStorage.getItem('fxSnDraft') || 'null'); if (d0 && Array.isArray(d0.sets) && d0.sets.length) { sets = d0.sets.map(function (s) { return { items: (s.items || []).filter(function (i) { return visible(byId[i]); }), size: s.size === 4 ? 4 : 2, base: BASES.some(function (b) { return b.id === s.base; }) ? s.base : BASES[0].id }; }); cur = Math.min(d0.cur || 0, sets.length - 1); } } catch (e) {}
+
+  var used = function (s) { return s.items.reduce(function (a, i) { return a + byId[i].slots; }, 0); };
+  var bigs = function (s) { return s.items.filter(function (i) { return byId[i].slots === 2; }).length; };
+  var isDouble = function (s) { return s.size === 4 && bigs(s) > 0; };
+  var full = function (s) { return s.items.length > 0 && used(s) === s.size; };
+  var baseOf = function (s) { return BASES.find(function (b) { return b.id === s.base; }) || BASES[0]; };
+  // ชิ้นนี้ใส่ชุดได้ไหม (ถ้าฐาน 2 ช่องแต่ใส่ได้ในฐาน 4 → อัปเป็น 4 ให้)
+  function fits(s, it) {
+    var u = used(s) + it.slots;
+    if (u > 4) return false;
+    if (it.slots === 2 && bigs(s) >= 1) return false;        // ชิ้นใหญ่ได้สูงสุด 1 ชิ้นต่อฐาน
+    return true;
+  }
+
+  var toastT;
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 2400); }
+  function notice(msg, btnLabel, fn) {
+    var n = $('notice'); n.textContent = ''; if (!msg) { n.hidden = true; return; }
+    n.hidden = false; n.append(el('span', {}, msg));
+    if (btnLabel) n.append(el('button', { type: 'button', class: 'btn primary sm', onclick: fn }, btnLabel));
+  }
+
+  function add(it) {
+    var s = sets[cur];
+    if (fits(s, it)) {
+      s.items.push(it.id);
+      if (used(s) > s.size) { s.size = 4; toast('เปลี่ยนเป็นฐาน 4 ช่องให้แล้ว'); }
+      notice(''); render(); return;
+    }
+    if (full(s) && sets.length < MAX_SETS) {   // ชุดนี้เต็มแล้ว → เริ่มชุดใหม่อัตโนมัติ
+      var ns = newSet(); ns.base = s.base; ns.items.push(it.id); if (used(ns) > ns.size) ns.size = 4;
+      sets.push(ns); cur = sets.length - 1;
+      toast('ชุดที่ ' + cur + ' เต็มแล้ว · เริ่มชุดที่ ' + (cur + 1)); notice(''); render(); return;
+    }
+    var why = it.slots === 2 && bigs(s) >= 1 ? 'ฐานหนึ่งใส่ชิ้นใหญ่ได้ 1 ชิ้น' : 'ชุดนี้เหลือที่ไม่พอสำหรับ' + it.name;
+    notice(why, sets.length < MAX_SETS ? 'ใส่ในชุดใหม่' : null, function () { var ns = newSet(); ns.base = s.base; ns.items.push(it.id); if (used(ns) > ns.size) ns.size = 4; sets.push(ns); cur = sets.length - 1; notice(''); render(); });
+  }
+
+  // ลำดับวางในฐาน: ชิ้นใหญ่ลงช่องคู่ (แถวล่าง) · ชิ้นเล็กเรียงตามลำดับที่เลือก
+  function layout(s) {
+    var big = s.items.filter(function (i) { return byId[i].slots === 2; }), small = s.items.filter(function (i) { return byId[i].slots === 1; });
+    var cells = [];
+    if (s.size === 2) {
+      if (big.length) cells.push({ id: big[0], big: true });
+      else { cells.push({ id: small[0] }); cells.push({ id: small[1] }); }
+    } else if (isDouble(s)) {
+      cells.push({ id: small[0] }); cells.push({ id: small[1] }); cells.push({ id: big[0], big: true });
+    } else { for (var i = 0; i < 4; i++) cells.push({ id: small[i] }); }
+    return cells;
+  }
+  function kitHtml(s, cellPx) {
+    var b = baseOf(s), cells = layout(s);
+    var h = '<div class="kit' + (b.id === 'k' ? ' has-handle' : '') + '" style="--c:' + cellPx + 'px"><div class="ring" aria-hidden="true"></div>';
+    h += '<div class="base s' + s.size + ' b-' + b.id + '">' + (b.id === 'k' ? '<div class="handle" aria-hidden="true"></div>' : '');
+    cells.forEach(function (c) {
+      var it = c.id && byId[c.id];
+      h += '<div class="cell' + (c.big ? ' big' : '') + (it ? '' : ' empty') + '">' + (it ? '<img src="' + IMG + it.img + '" alt="' + it.name + '">' : '+') + '</div>';
+    });
+    return h + '</div></div>';
+  }
+
+  function code(s) { return 'SN1.' + s.base + (isDouble(s) ? '4d' : String(s.size)) + '.' + s.items.join('-'); }
+  var SALE = (function () { try { return new URLSearchParams(location.search).get('sale') || ''; } catch (e) { return ''; } })();
+  var ORDER_BASE = (/fixtory-studio\.pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? 'shop-order.html' : 'https://fixtory-studio.pages.dev/shop-order.html') + '?p=snack';
+
+  function render() {
+    var s = sets[cur], u = used(s), left = s.size - u;
+    // set tabs
+    var tb = $('setTabs'); tb.textContent = '';
+    if (sets.length > 1) sets.forEach(function (x, i) { tb.append(el('button', { type: 'button', 'aria-pressed': String(i === cur), onclick: function () { cur = i; notice(''); render(); } }, 'ชุดที่ ' + (i + 1), el('span', { class: 'st' }, full(x) ? '✓' : used(x) + '/' + x.size))); });
+    var mobile = window.matchMedia('(max-width: 860px)').matches;
+    $('pv').innerHTML = kitHtml(s, mobile ? 60 : 118);
+    var st = $('status');
+    if (!s.items.length) { st.className = 'status'; st.textContent = 'เริ่มจากเลือกขนมด้านล่าง'; }
+    else if (left > 0) { st.className = 'status need'; st.textContent = 'เพิ่มอีก ' + left + ' ชิ้นให้เต็มกล่อง'; }
+    else { st.className = 'status ok'; st.textContent = 'เต็มกล่องแล้ว · ' + fmt(s.size * PER_SLOT); }
+
+    // categories + menu
+    var cs = $('cats'); cs.textContent = '';
+    CATS.forEach(function (c) { cs.append(el('button', { type: 'button', 'aria-pressed': String(cat === c.id), onclick: function () { cat = c.id; render(); } }, c.name)); });
+    var m = $('menu'); m.textContent = '';
+    ITEMS.forEach(function (it) {
+      if (!visible(it) || (cat !== 'all' && it.cat !== cat)) return;
+      var n = s.items.filter(function (i) { return i === it.id; }).length;
+      m.append(el('button', { type: 'button', class: 'tile' + (it.slots === 2 ? ' big' : ''), 'aria-label': 'ใส่' + it.name + (n ? ' (มี ' + n + ')' : ''), onclick: function () { add(it); } },
+        el('span', { class: 'ph' }, el('img', { src: IMG + it.img, alt: '', loading: 'lazy' })),
+        it.slots === 2 ? el('span', { class: 'badge' }, 'ชิ้นใหญ่ · 2 ช่อง') : null,
+        n ? el('span', { class: 'n' }, '×' + n) : null,
+        el('span', {}, it.name)));
+    });
+    $('slotCnt').textContent = u + '/' + s.size + ' ช่อง';
+    var p = $('picked'); p.textContent = '';
+    if (!s.items.length) p.append(el('span', { class: 'hint' }, 'ยังไม่ได้เลือก'));
+    s.items.forEach(function (id, i) { var it = byId[id]; p.append(el('span', { class: 'chip' }, el('img', { src: IMG + it.img, alt: '' }), it.name, el('button', { type: 'button', 'aria-label': 'เอา' + it.name + 'ออก', onclick: function () { s.items.splice(i, 1); notice(''); render(); } }, '×'))); });
+
+    // sizes: แสดงเฉพาะขนาดที่ใส่ได้พอดี
+    var b = baseOf(s), sz = $('sizes'); sz.textContent = '';
+    [2, 4].forEach(function (n) {
+      var ok = u <= n && b.sizes.indexOf(n) >= 0;
+      sz.append(el('button', { type: 'button', 'aria-pressed': String(s.size === n), disabled: !ok, onclick: function () { s.size = n; render(); } }, n + ' ช่อง · ' + fmt(n * PER_SLOT)));
+    });
+    $('sizeHint').textContent = bigs(s) && s.size === 4 ? 'มีชิ้นใหญ่ ใช้ฐานแบบช่องคู่ให้อัตโนมัติ' : (u > 2 ? 'เลือกเกิน 2 ช่อง ใช้ฐาน 4 ช่อง' : 'ชิ้นใหญ่ใส่ได้ 1 ชิ้นต่อฐาน');
+    var bs = $('bases'); bs.textContent = '';
+    BASES.forEach(function (x) {
+      if (x.sizes.indexOf(s.size) < 0) return;
+      var demo = { items: [], size: s.size, base: x.id };
+      var box = el('span', { class: 'bimg', html: kitHtml(demo, 26) });
+      var src = x.img && x.img[s.size];
+      if (src) { var im = el('img', { src: IMG + src, alt: '', loading: 'lazy' }); im.onload = function () { box.textContent = ''; box.append(im); }; im.onerror = function () {}; }
+      bs.append(el('button', { type: 'button', class: 'bopt', 'aria-pressed': String(s.base === x.id), onclick: function () { s.base = x.id; render(); } }, box, el('b', { style: 'font-weight:600' }, x.name), x.sub ? el('small', {}, x.sub) : null));
+    });
+
+    // summary
+    var L = $('lines'); L.textContent = '';
+    var total = 0, allFull = true, nonEmpty = sets.filter(function (x) { return x.items.length; });
+    sets.forEach(function (x, i) {
+      var ok = full(x), price = x.size * PER_SLOT; if (ok) total += price; if (!ok) allFull = false;
+      L.append(el('div', { class: 'line' },
+        el('span', { class: 'l' }, el('span', { html: kitHtml(x, 16), style: 'display:inline-flex;transform:scale(.9)' }),
+          el('span', {}, 'ชุดที่ ' + (i + 1) + ' · ' + baseOf(x).name + ' ' + x.size + ' ช่อง', el('br'), ok ? null : el('span', { class: 'need' }, x.items.length ? 'เพิ่มอีก ' + (x.size - used(x)) + ' ชิ้นให้เต็มกล่อง' : 'ยังไม่ได้เลือกขนม'))),
+        el('span', { class: 'l' }, ok ? fmt(price) : '—', sets.length > 1 ? el('button', { type: 'button', class: 'x', onclick: function () { sets.splice(i, 1); cur = Math.min(cur, sets.length - 1); render(); } }, 'ลบ') : null)));
+    });
+    L.append(el('div', { class: 'line tot' }, el('span', {}, 'รวม (ยังไม่รวมค่าส่ง)'), el('span', {}, fmt(total))));
+    $('total').textContent = fmt(total);
+    $('setCount').textContent = sets.length + ' ชุด';
+    $('newSet').disabled = sets.length >= MAX_SETS || !full(s);
+    var codes = sets.filter(full).map(code);
+    $('codes').innerHTML = codes.length ? codes.map(function (c) { return '<span class="code">' + c + '</span>'; }).join(' ') : '—';
+    var ob = $('orderBtn'), ready = nonEmpty.length === sets.length && allFull;
+    if (ready) { ob.removeAttribute('aria-disabled'); ob.href = ORDER_BASE + '&sn=' + encodeURIComponent(codes.join(',')) + (SALE ? '&sale=' + encodeURIComponent(SALE) : ''); ob.textContent = 'สั่งซื้อ ' + sets.length + ' ชุด · ' + fmt(total); }
+    else { ob.setAttribute('aria-disabled', 'true'); ob.href = '#'; ob.textContent = !s.items.length && sets.length === 1 ? 'เลือกขนมก่อนสั่ง' : 'ใส่ให้เต็มกล่องทุกชุดก่อนสั่ง'; }
+    try { localStorage.setItem('fxSnDraft', JSON.stringify({ sets: sets, cur: cur })); } catch (e) {}
+  }
+
+  $('newSet').onclick = function () { if (sets.length >= MAX_SETS) return; var ns = newSet(); ns.base = sets[cur].base; sets.push(ns); cur = sets.length - 1; notice(''); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  REAL.forEach(function (f) { var im = el('img', { src: IMG + f, alt: 'ตัวอย่างงานจริง', loading: 'lazy' }); im.onerror = function () { im.remove(); }; $('real').append(im); });
+
+  // รูปแต่ละชุดสำหรับตะกร้าหน้าสั่งซื้อ (โดเมนเดียวกัน ใช้ localStorage ร่วม) · fxSnImg:<รหัส>
+  function shot(s, cb) {
+    var C = 120, G = 10, P = 14, cols = 2, rows = s.size === 2 ? 1 : 2, W = P * 2 + cols * C + G, H = P * 2 + rows * C + (rows - 1) * G;
+    var cv = document.createElement('canvas'); cv.width = W + 40; cv.height = H + 40; var g = cv.getContext('2d');
+    g.fillStyle = '#F3ECE4'; g.fillRect(0, 0, cv.width, cv.height);
+    var col = { k: '#D7B48A', b: '#EFA7BB', l: '#A9CDB4' }[s.base] || '#ddd';
+    g.fillStyle = col; g.beginPath(); (g.roundRect ? g.roundRect(20, 20, W, H, 18) : g.rect(20, 20, W, H)); g.fill();
+    var cells = layout(s), pos = [], i = 0;
+    cells.forEach(function (c) { var r = Math.floor(i / 2), k = i % 2; if (c.big) { pos.push([20 + P, 20 + P + r * (C + G), C * 2 + G, C]); i += 2; } else { pos.push([20 + P + k * (C + G), 20 + P + r * (C + G), C, C]); i += 1; } });
+    var pending = cells.length;
+    cells.forEach(function (c, j) {
+      var p = pos[j]; g.fillStyle = '#FBF7F0'; g.fillRect(p[0], p[1], p[2], p[3]);
+      var im = new Image(); im.onload = function () { g.save(); g.globalCompositeOperation = 'multiply'; g.drawImage(im, p[0], p[1], p[2], p[3]); g.restore(); if (!--pending) cb(cv); }; im.onerror = function () { if (!--pending) cb(cv); };
+      im.src = IMG + byId[c.id].img;
+    });
+  }
+  $('orderBtn').addEventListener('click', function () {
+    sets.filter(full).forEach(function (s) { var c = code(s); shot(s, function (cv) { try { var K = 'fxSnImgs', l = JSON.parse(localStorage.getItem(K) || '[]').filter(function (x) { return x !== c; }); l.unshift(c); while (l.length > 30) localStorage.removeItem('fxSnImg:' + l.pop()); localStorage.setItem('fxSnImg:' + c, cv.toDataURL('image/jpeg', 0.85)); localStorage.setItem(K, JSON.stringify(l)); } catch (e) {} }); });
+  }, true);
+  window.addEventListener('resize', function () { clearTimeout(window.__snr); window.__snr = setTimeout(render, 150); });
+  render();
+})();
+</script>
+</body>
+</html>
