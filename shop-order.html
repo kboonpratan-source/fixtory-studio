@@ -968,7 +968,7 @@ function clkConf(box,id){
   const P=PRODUCTS[id];
   if(!CLK){if(!clkFail)clkInit();
     box.append(el('div',{class:'note',role:'status'},clkFail?'โหลดรายการไม่สำเร็จ ลองอีกครั้ง หรือรีเฟรชหน้า':'กำลังโหลดรายการ…'),
-      clkFail?el('button',{type:'button',class:'btn ghost full',style:'margin-top:8px',onclick:()=>{clkInit();renderConf()}},'ลองอีกครั้ง'):null);return}
+      clkFail?el('button',{type:'button',class:'btn ghost full',style:'margin-top:8px',onclick:()=>{clkInit();renderConf()}},'ลองอีกครั้ง'):'');return}
   const S=FxClk.seriesById(CLK,P.clicker);if(!S){box.append(el('div',{class:'note'},'สินค้านี้ยังไม่เปิดสั่งซื้อ'));return}
   const n=clkCount();
   const inp=el('input',{type:'text',id:'clkCode',placeholder:'เช่น '+S.code+'.k2.cy-ct',autocomplete:'off',spellcheck:'false',style:'font-family:ui-monospace,Menlo,monospace'});
@@ -977,7 +977,7 @@ function clkConf(box,id){
   box.append(
     clkRejected.length?el('div',{class:'note',role:'alert',style:'color:var(--accent-text,#A9572F);margin:0 0 12px'},
       el('b',{},'ขออภัย มีชุดที่สั่งไม่ได้'),el('ul',{style:'margin:6px 0;padding-left:20px'},clkRejected.map(r=>el('li',{style:'overflow-wrap:anywhere'},r.msg+' ('+r.code+')'))),
-      'กลับไปเลือกใหม่ที่หน้าเลือกขนมได้เลย',el('button',{type:'button',class:'linkbtn',style:'display:block;margin-top:6px',onclick:()=>{clkRejected=[];hideErr();renderConf()}},'ปิดข้อความนี้')):null,
+      'กลับไปเลือกใหม่ที่หน้าเลือกขนมได้เลย',el('button',{type:'button',class:'linkbtn',style:'display:block;margin-top:6px',onclick:()=>{clkRejected=[];hideErr();renderConf()}},'ปิดข้อความนี้')):'',   // box.append แสดง null เป็นข้อความ จึงใช้ ''
     el('div',{class:'pv-wrap'},
       el('figure',{class:'pv'},el('img',{src:P.img,alt:P.name+' '+P.sub,style:'cursor:zoom-in',onclick:()=>openDetail(id)})),
       el('div',{},
