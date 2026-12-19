@@ -44,11 +44,17 @@ h1 { margin: 6px 0 0; font-family: var(--f-display); font-weight: 400; font-size
 .facts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; color: var(--muted); margin-top: 4px; }
 .facts b { color: var(--ink); font-weight: 600; }
 
-.app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "viz panel" "sum panel"; grid-template-rows: auto 1fr; gap: 20px; align-items: start; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "side panel"; gap: 20px; align-items: start; }
+/* จอกว้าง: คอลัมน์ซ้ายทั้งก้อน (ภาพชุด + สรุปราคา/ปุ่มสั่งซื้อ) ติดบนจอขณะเลื่อนรายการขนมทางขวา
+   ถ้าจอเตี้ย snack.js ย่อภาพชุด (fitSide) · รายการหลายชุดเลื่อนในกล่องเอง ปุ่มสั่งซื้อไม่หลุดจอ */
+.side { grid-area: side; min-width: 0; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 16px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
+.side > * { flex: none; }
+.side > .summary .lines { max-height: 26vh; overflow-y: auto; overscroll-behavior: contain; }
 .viz { grid-area: viz; min-width: 0; }
 .panel { grid-area: panel; background: var(--surface); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 24px; box-shadow: var(--shadow); min-width: 0; }
 .summary { grid-area: sum; background: var(--surface); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "viz" "panel" "sum"; } }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "viz" "panel" "sum"; }
+  .side { display: contents; } .side > .summary .lines { max-height: none; overflow: visible; } }
 
 .pvbox { background: var(--stage); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 12px 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .settabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
@@ -154,6 +160,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
   </header>
 
   <div class="app">
+    <div class="side" id="side">
     <section class="viz" aria-label="ภาพชุดที่เลือก">
       <div class="pvbox">
         <div class="settabs" id="setTabs"></div>
@@ -162,6 +169,16 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
         <div class="pvnote">ภาพจำลอง ขนาดและสีจริงอาจต่างเล็กน้อย</div>
       </div>
     </section>
+
+    <section class="summary" aria-label="สรุปและสั่งซื้อ">
+      <div class="price-row"><span class="hint" id="setCount"></span><span class="price" id="total">฿0</span></div>
+      <div class="tiers" id="tiers">ช่องละ ฿50 · ฐาน 2 ช่อง <b>฿100</b> · ฐาน 4 ช่อง <b>฿200</b> · รวมฐานและห่วงพวงกุญแจแล้ว · ราคาเดียวทุกฐาน</div>
+      <div class="lines" id="lines"></div>
+      <button type="button" class="btn ghost" id="newSet">+ เพิ่มอีกชุด</button>
+      <a class="btn primary order-btn" id="orderBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">เลือกขนมก่อนสั่ง</a>
+      <div class="hint">รหัสแบบ (สั่งทาง TikTok / Facebook): <span id="codes">—</span></div>
+    </section>
+    </div>
 
     <section class="panel" aria-label="เลือกขนมและฐาน">
       <div class="step">
@@ -185,14 +202,6 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
       </div>
     </section>
 
-    <section class="summary" aria-label="สรุปและสั่งซื้อ">
-      <div class="price-row"><span class="hint" id="setCount"></span><span class="price" id="total">฿0</span></div>
-      <div class="tiers" id="tiers">ช่องละ ฿50 · ฐาน 2 ช่อง <b>฿100</b> · ฐาน 4 ช่อง <b>฿200</b> · รวมฐานและห่วงพวงกุญแจแล้ว · ราคาเดียวทุกฐาน</div>
-      <div class="lines" id="lines"></div>
-      <button type="button" class="btn ghost" id="newSet">+ เพิ่มอีกชุด</button>
-      <a class="btn primary order-btn" id="orderBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">เลือกขนมก่อนสั่ง</a>
-      <div class="hint">รหัสแบบ (สั่งทาง TikTok / Facebook): <span id="codes">—</span></div>
-    </section>
   </div>
   <footer>ผลิตและจำหน่ายโดย Fixtory Studio · fixtory.studio · 081-336-8232</footer>
 </div>

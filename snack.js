@@ -159,6 +159,17 @@
       if (ready) { ob.removeAttribute('aria-disabled'); ob.href = ORDER_BASE + '&clk=' + encodeURIComponent(codes.join(',')) + (SALE ? '&sale=' + encodeURIComponent(SALE) : ''); ob.textContent = 'สั่งซื้อ ' + sets.length + ' ชุด · ' + fmt(total); }
       else { ob.setAttribute('aria-disabled', 'true'); ob.href = '#'; ob.textContent = !s.items.length && sets.length === 1 ? 'เลือกก่อนสั่ง' : 'ใส่ให้เต็มกล่องทุกชุดก่อนสั่ง'; }
       try { localStorage.setItem(KEY, JSON.stringify({ sets: sets, cur: cur })); } catch (e) {}
+      fitSide(s);
+    }
+
+    // จอกว้าง: คอลัมน์ซ้าย (ภาพชุด + สรุป) ติดจอ (CSS .side sticky) · ถ้าสูงเกินจอ ย่อภาพชุดทีละขั้นจนปุ่มสั่งซื้อพ้นจอ
+    function fitSide(s) {
+      var side = $('side');
+      if (!side || window.matchMedia('(max-width: 860px)').matches) return;
+      for (var px = 118; px > 56; px -= 8) {
+        if (side.scrollHeight <= side.clientHeight + 1) return;
+        $('pv').innerHTML = kitHtml(s, px - 8);
+      }
     }
 
     $('q').addEventListener('input', function () { q = this.value.trim().toLowerCase(); renderMenu(); });
