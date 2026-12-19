@@ -241,12 +241,12 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
         <li><b>ขวดเตี้ย ใส่ชื่อ ฿109 / ชุด</b>: <span data-fits="s">ใช้กับขวดแก้วฝาเกลียว 3 ซีซี ทรงตามรูป</span> · ในชุดมีตัวปลอก ฝา ป้ายชื่อ และห่วงพวงกุญแจ · ชื่อไม่เกิน 6 ตัวอักษร</li>
         <li>ยาหมดไม่ต้องทิ้งปลอก ถอดเปลี่ยนขวดใหม่ได้ ปลอก ฝา และป้ายชื่อเดิมใช้ต่อได้</li>
         <li><b>แถมจี้ดอกไม้ฟรีทุกชุด</b> (สีสุ่มจากร้าน เลือกไม่ได้)</li>
-        <li>ไม่รวมขวด · ติ๊ก "รับขวดยาด้วย" เพิ่มได้ ต่อชุด: <span data-bb="l">ยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี</span> +฿65 / <span data-bb="m">พิมเสนน้ำ ตราโป๊ยเซียน ลูกกลิ้ง 5 ซีซี</span> +฿42 / <span data-bb="s">ยาน้ำมัน ตราเสียงผา 3 ซีซี</span> +฿25 · แพ็กใส่ซองพร้อมให้</li>
+        <li>ไม่รวมขวด · ติ๊ก "รับขวดยาด้วย" เพิ่มได้ ต่อชุด: <span data-bb="l">ยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี</span> +฿65 / <span data-bb="m">พิมเสนน้ำ ตราโป๊ยเซียน ลูกกลิ้ง 5 ซีซี</span> +฿42 / <span data-bb="s">น้ำมันเลียงผา 3 ซีซี</span> +฿25 · แพ็กใส่ซองพร้อมให้</li>
       </ul>
       <div class="bottles" aria-label="ขวดที่ใช้กับปลอกแต่ละขนาด (แตะดูรูปใหญ่)">
         <button type="button" data-zoom="cat/bottle-8cc.png" data-cap-size="l"><img src="cat/bottle-8cc.png" width="45" height="96" alt="" loading="lazy"><span>8 ซีซี</span></button>
         <button type="button" data-zoom="cat/bottle-5cc.png" data-cap-size="m"><img src="cat/bottle-5cc.png" width="45" height="96" alt="" loading="lazy"><span>5 ซีซี</span></button>
-        <button type="button" data-zoom="cat/bottle-3cc.png" data-cap-size="s"><img src="cat/bottle-3cc.png" width="45" height="96" alt="" loading="lazy"><span>3 ซีซี</span></button>
+        <button type="button" data-zoom="cat/bottle-3cc.png" data-cap-size="s"><img src="cat/bottle-3cc.png" width="45" height="96" alt="ขวดน้ำมันเลียงผา 3 ซีซี" loading="lazy"><span>3 ซีซี</span></button>
         <small>🔍 แตะรูปขวดเพื่อดูใหญ่</small>
       </div>
       <dl class="spec"><dt>วัสดุ</dt><dd>PLA ทำจากพืช</dd><dt>เลือกสีได้</dt><dd>34 สี ทุกส่วน</dd><dt>ที่มาของแบบ</dt><dd>ร้านออกแบบเอง</dd></dl>
@@ -286,13 +286,13 @@ const OS1_COLORS=Object.keys(KC_HEX);  // รหัส OS1 เก่า (ก่�
 function osHex(c){return OS_HEX[c]||KC_HEX[c]||'#cccccc'}
 function osTh(c){return OS_TH[c]||c}   // ชื่อสีไทย (สี OS1 เก่าเป็นชื่อไทยอยู่แล้ว)
 // ยี่ห้อขวด (AU 18 ธ.ค. 2569: ลูกค้าควรรู้ว่าปลอกแต่ละขนาดใช้กับขวดยี่ห้ออะไร · บางคนอาจไม่ชอบกลิ่น) · fits = ใช้กับขวดอะไร (โชว์ตอนเลือกขนาด) · bBrand = ขวดที่ร้านใส่ให้เมื่อติ๊กรับขวด (ส่งเข้าชีตด้วย)
-// ขวด 3 ซีซี: แก้ชื่อยี่ห้อที่ OS_BOTTLES_S ที่เดียว ("เสียงผา" อ่านจากฉลาก · PM รอ AU ยืนยันการสะกด) · ตัวแรก = ขวดที่ร้านใส่ให้ตอนนี้ · เพิ่มยี่ห้อต่อท้ายได้ (ยังไม่มีตัวเลือกให้ลูกค้าเลือก)
-const OS_BOTTLES_S=['ยาน้ำมัน ตราเสียงผา'];
+// ขวด 3 ซีซี (AU 19 ธ.ค.): ไม่บอกยี่ห้อ · ร้านไม่สต็อกกลิ่นอื่น ใส่ให้แค่ขวดตัวอย่างที่มี (cat/bottle-3cc.png = น้ำมันเลียงผา) · ค่าเดียว ไม่มีตัวเลือกกลิ่น
+const OS_BOTTLES_S=['น้ำมันเลียงผา'];
 const OS_BRAND_NOTE='ชื่อยี่ห้อใช้บอกขนาดขวดที่ใส่ได้เท่านั้น ร้านไม่ได้เป็นตัวแทนหรือเกี่ยวข้องกับเจ้าของยี่ห้อ';   // 1 จุดต่อหน้า ใต้ส่วนขวด
 const OS_SIZES={
   l:{id:'oilsleeve',name:'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',price:129,bottle:'ขวดลูกกลิ้ง 8 ซีซี ทรงยาว',fits:'ยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:65,bImg:'cat/bottle-8cc.png',bBrand:'ยาน้ำมันตราวังว่าน ชนิดลูกกลิ้ง 8 ซีซี',named:true,maxLen:12},
   m:{id:'oilsleeve-m',name:'ปลอกยาดมลูกกลิ้ง ใส่ชื่อ · ขวด 5 ซีซี',price:119,bottle:'ขวดลูกกลิ้ง 5 ซีซี',fits:'พิมเสนน้ำ ตราโป๊ยเซียน ลูกกลิ้ง 5 ซีซี',fit:'ขวดแก้ว Ø18 มม. ยาวรวมฝาประมาณ 7 ซม.',set:'ตัวปลอก + ฝาครอบ + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:42,bImg:'cat/bottle-5cc.png',bBrand:'พิมเสนน้ำ ตราโป๊ยเซียน ลูกกลิ้ง 5 ซีซี',named:true,maxLen:8},
-  s:{id:'oilsleeve-short',name:'ปลอกขวดยาเตี้ย ใส่ชื่อ',price:109,bottle:'ขวดแก้วฝาเกลียว 3 ซีซี',fits:'ขวดแก้วฝาเกลียว 3 ซีซี ทรงตามรูป',eg:OS_BOTTLES_S.join(' / '),more:'ยี่ห้อและกลิ่นอื่นจะทยอยเพิ่ม',set:'ตัวปลอก + ฝา + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:25,bImg:'cat/bottle-3cc.png',bBrand:OS_BOTTLES_S[0]+' 3 ซีซี',named:true,maxLen:6}
+  s:{id:'oilsleeve-short',name:'ปลอกขวดยาเตี้ย ใส่ชื่อ',price:109,bottle:'ขวดแก้วฝาเกลียว 3 ซีซี',fits:'ขวดแก้วฝาเกลียว 3 ซีซี ทรงตามรูป',set:'ตัวปลอก + ฝา + ป้ายชื่อ + ห่วงพวงกุญแจ',bPrice:25,bImg:'cat/bottle-3cc.png',bBrand:OS_BOTTLES_S[0]+' 3 ซีซี',named:true,maxLen:6}
 };   // ขวดเตี้ยใส่ชื่อได้ (AU 13 ธ.ค.: ชิ้นจริง V18 ป้าย 11.6×21.6 มม. · ≤6 ตัว · ราคาเดิม 109 / +ขวด 134) · ราคาเดียวทุกจำนวน · ไม่รวมขวด · ติ๊ก "รับขวดยาด้วย" บวก bPrice ต่อชุด (AU 12 ธ.ค.: ตัวเลือกของสินค้าเดิม ไม่ใช่สินค้าแยก → ชุดละ 194 / 134) · ขวด 5 ซีซี (AU 12 ธ.ค.) ฿119 +ขวด ฿42 = 161
 const OS_MAXLEN=12;    // ชื่อบนป้าย ภาษาอังกฤษ ฟอนต์ Great Vibes · ยาวสุด 12 ตัว (ขวดยาว) · ขวด 5 ซีซี ≤8 ตัว · ขวดเตี้ย ≤6 ตัว (OS_SIZES.*.maxLen)
 const OS_GIFT='แถมจี้ดอกไม้ฟรี (สีสุ่มจากร้าน เลือกไม่ได้)';   // AU 13 ธ.ค.: ทุกขนาด ทุกชุด (อังกฤษในแคตตาล็อก: Free flower charm (random colour))
