@@ -279,7 +279,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
     if (full(s) && sets.length < MAX_SETS) {   // ชุดนี้เต็มแล้ว → เริ่มชุดใหม่อัตโนมัติ
       var ns = newSet(); ns.base = s.base; ns.items.push(it.id); if (used(ns) > ns.size) ns.size = 4;
       sets.push(ns); cur = sets.length - 1;
-      toast('ชุดที่ ' + cur + ' เต็มแล้ว · เริ่มชุดที่ ' + (cur + 1)); notice(''); render(); return;
+      toast('ชุดที่ ' + cur + ' เต็มแล้ว · ต่อด้วยชุดที่ ' + (cur + 1)); notice(''); render(); return;
     }
     var why = it.slots === 2 && bigs(s) >= 1 ? 'ฐานหนึ่งใส่ชิ้นใหญ่ได้ 1 ชิ้น' : 'ชุดนี้เหลือที่ไม่พอสำหรับ' + it.name;
     notice(why, sets.length < MAX_SETS ? 'ใส่ในชุดใหม่' : null, function () { var ns = newSet(); ns.base = s.base; ns.items.push(it.id); if (used(ns) > ns.size) ns.size = 4; sets.push(ns); cur = sets.length - 1; notice(''); render(); });
@@ -320,7 +320,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
     var mobile = window.matchMedia('(max-width: 860px)').matches;
     $('pv').innerHTML = kitHtml(s, mobile ? 60 : 118);
     var st = $('status');
-    if (!s.items.length) { st.className = 'status'; st.textContent = 'เริ่มจากเลือกขนมด้านล่าง'; }
+    if (!s.items.length) { st.className = 'status'; st.textContent = 'เลือกขนมด้านล่างได้เลย'; }
     else if (left > 0) { st.className = 'status need'; st.textContent = 'เพิ่มอีก ' + left + ' ชิ้นให้เต็มกล่อง'; }
     else { st.className = 'status ok'; st.textContent = 'เต็มกล่องแล้ว · ' + fmt(s.size * PER_SLOT); }
 
