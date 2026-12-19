@@ -180,7 +180,8 @@ function drawLabel(o,S){
   y+=30;g.font=F(700,30);g.fillText(o.items.length&&!o.manual?'รายการสินค้า ('+o.items.length+' ชิ้น)':'รายการสินค้า',M,y);y+=40;
   g.font=F(400,27);const limit=noteTop-10;let shown=0;
   for(const it of o.items){
-    const ls=wrap(g,(o.manual&&o.items.length===1?'':(shown+1)+'. ')+it.name+(it.detail?' — '+it.detail:''),W-2*M-12,2);
+    // รหัสแบบท้ายรายละเอียด [SN1.…] ไม่ต้องพิมพ์บนใบปะหน้า (ดูในชีต) · รายการปุ่ม Clicker ยาว ให้ 3 บรรทัด
+    const dt=String(it.detail||'').replace(/\s*\[[A-Z]{2}\d+\.[^\]]*\]\s*$/,''),ls=wrap(g,(o.manual&&o.items.length===1?'':(shown+1)+'. ')+it.name+(dt?' — '+dt:''),W-2*M-12,/\bSN\d+\./.test(it.detail||'')?3:2);
     if(y+ls.length*34>limit-(shown<o.items.length-1?34:0)){g.font=F(700,27);g.fillText('+ อีก '+(o.items.length-shown)+(o.manual?' รายการ':' ชิ้น (ดูในชีต)'),M+12,y);break}
     ls.forEach(l=>{g.fillText(l,M+12,y);y+=34});shown++;
   }

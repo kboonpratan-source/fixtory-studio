@@ -319,6 +319,7 @@ textarea{min-height:76px;resize:vertical}
   <button class="btn primary" id="submitBtn" type="button">ยืนยันคำสั่งซื้อ</button>
 </div></div>
 
+<script src="clicker-core.js?v=20261219"></script>
 <script>
 // สลับโหมดสว่าง/มืด (จำค่าไว้ในเครื่อง) — ค่าเริ่มต้นตามมือถือ
 (function(){const R=document.documentElement,K='fx-theme',SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>';
@@ -418,6 +419,13 @@ const PRODUCTS={
       gallery:['cat/oilsleeve-short-1.jpg','cat/oilsleeve-short-2.jpg']}}
   ,clips:{name:'คลิปหนีบเอกสาร',sub:'เซ็ต 20 อัน',img:'clips.jpg'+IMG_V,from:99,perPiece:true,unit:'เซ็ต',
     info:{summary:'คลิปหนีบเอกสารมีป้ายบอก ช่วยแยกเอกสารง่าย และชี้จุดที่ต้องลงนามให้ชัด มาพร้อมกล่องเก็บ',points:['1 เซ็ต 20 อัน: "โปรดลงนาม" 11 อัน และ "เอกสารแนบ 1–9" หมายเลขละ 1 อัน','เลือกสีคลิปและสีตัวอักษรได้ 16 สี','สลักชื่อหรือข้อความด้านหลังได้ ฟรี','มีกล่องเก็บคลิป','ออกแบบบนหน้าคลิปหนีบเอกสาร แล้วกด "สั่งซื้อแบบนี้" ลงตะกร้าได้เลย · เซ็ตละ ฿99 · 10 เซ็ตขึ้นไป ทักแชต'],spec:[['วัสดุ','PLA'],['ระยะเวลาผลิต','1–3 วันทำการ'],['ที่มาของแบบ','ร้านออกแบบเอง']]}}
+  // Mini Snack Clicker (รหัส SN1 จากหน้าเลือกปุ่ม snack.html) · ยังไม่เปิดขาย (AU สั่ง 19 ธ.ค. 2569 เตรียมไว้ใน branch web/snack-clicker) · hidden = ไม่ขึ้นแถบสินค้า เปิดได้ด้วย ?p=snack เท่านั้น
+  // clicker = id ซีรีส์ใน clicker-items.json · ราคา/ชื่อปุ่ม/กฎเต็มฐาน มาจากไฟล์ข้อมูลผ่าน clicker-core.js (priceText/ราคาในรายละเอียดเติมให้หลังโหลด)
+  ,snack:{name:'Mini Snack Clicker',sub:'พวงกุญแจขนมจิ๋ว',img:'cat/snack/real-basket-4-double.jpg'+IMG_V,priceText:'ราคาตามขนาดฐาน',unit:'ชุด',hidden:true,noCatalog:true,clicker:'snack',
+    info:{summary:'พวงกุญแจขนมจิ๋ว กดได้มีเสียงคลิก เลือกขนมที่ชอบ แล้วเลือกฐานใส่ให้เต็มกล่อง',
+      points:['เลือกขนมบนหน้าเลือกขนม แล้วเลือกฐาน ตะกร้า / กล่องขนม / กล่องข้าว ใส่ให้เต็มกล่อง แล้วกด "สั่งซื้อ" ชุดจะมาลงตะกร้าเอง','ได้ปุ่มขนม + ฐาน + ห่วงพวงกุญแจ','สั่งหลายชุดได้ในครั้งเดียว'],
+      spec:[['ในชุด','ปุ่มขนม · ฐาน · ห่วงพวงกุญแจ'],['ระยะเวลาผลิต','1–3 วันทำการ'],['ที่มาของแบบ','Licensed design']],
+      gallery:['cat/snack/real-basket-4-double.jpg','cat/snack/real-bakerybox-open.jpg','cat/snack/real-basket-4.jpg','cat/snack/real-bakerybox-closed.jpg']}}
 };
 // ---------- Fixtory Letter: รับ "รหัสแบบ" (MN2.ตัวโต.ชื่อ.สไตล์.สี) จากหน้าออกแบบ — ลำดับสีต้องตรงกับหน้าออกแบบ/หน้าร้าน (ห้ามสลับ เติมท้ายได้อย่างเดียว) ----------
 const LETTER_DESIGN_URL='letter.html';   // หน้าออกแบบบนเว็บนี้เอง (เก็บรูปตัวอย่างแต่ละแบบไว้ใน localStorage ให้หน้านี้ดึงไปโชว์)
@@ -912,6 +920,76 @@ function sbFromLegacy(a){const out=[];if(!a||typeof a!=='object')return out;if(!
     const d={design:ds,opt:o,face:o==='s'?null:(KC_HEX[x.face]?x.face:SB_FACE_DEF[ds]),name:o==='n'?nm:''};
     const code=sbEncode(d);if(!sbParse(code))return;const ex=out.find(y=>y[0]===code);if(ex)ex[1]+=q;else out.push([code,q])});return out}
 
+// ---------- Mini Snack Clicker (รหัส SN1) — ยังไม่เปิดขาย · หน้าเลือกปุ่ม snack.html ส่งมาที่ ?p=snack&clk=<รหัส,รหัส>&sale= ----------
+// กฎ/ราคาทั้งหมดอยู่ใน clicker-core.js + clicker-items.json (ห้ามเชื่อราคาจาก URL · รหัสผิด/ไม่เต็มฐาน/ปุ่มหรือฐานที่ซ่อน = ไม่รับ พร้อมแจ้งลูกค้า)
+// ตะกร้า: 1 รายการ = 1 ชุด (รหัส) + จำนวน · จำไว้ในเครื่อง fxClkCart = [[รหัส,จำนวน]] · รวมไม่เกิน CLK_MAXQTY ชุด (มากกว่านี้ทักแชต)
+// ?clk= จากหน้าเลือกปุ่มคือ "ทุกชุดที่เลือกอยู่ตอนนี้" ของซีรีส์นั้น → แทนที่ชุดเดิมของซีรีส์เดียวกันในตะกร้า (กลับไปเพิ่มชุดแล้วกดสั่งซ้ำ ไม่เบิ้ล)
+// ส่งเข้า Sheet ด้วยคอลัมน์เดิม: productName = ชื่อซีรีส์ (Mini Snack Clicker) · detail = "ฐาน ขนาด: ปุ่ม, ปุ่ม [รหัส]" · ไม่ต้องแก้ Apps Script
+const CLK_DESIGN_URL='snack.html';
+const CLK_MAXQTY=10;      // เท่ากับจำนวนชุดสูงสุดบนหน้าเลือกปุ่ม
+const CLK_CHAT='https://www.facebook.com/share/1CoEGCMttn/';
+let CLK=null,clkFail=false,clkLoading=null;   // ข้อมูล clicker-items.json (โหลดแบบ async)
+let clkCart=[];            // [{...ผลจาก FxClk.parse, qty}]
+let clkPending=[];         // รหัสที่รอข้อมูลโหลด [[รหัส,จำนวน,มาจาก URL]]
+let clkRejected=[];        // [{code,msg}] ชุดที่รับไม่ได้ (แจ้งลูกค้าบนหน้า)
+function clkCount(){return clkCart.reduce((a,b)=>a+b.qty,0)}
+function clkTotal(){return clkCart.reduce((a,b)=>a+b.price*b.qty,0)}
+function clkSave(){if(!CLK)return;try{if(clkCart.length)localStorage.setItem('fxClkCart',JSON.stringify(clkCart.map(x=>[x.code,x.qty])));else localStorage.removeItem('fxClkCart')}catch(e){}}   // ข้อมูลยังไม่โหลด = ไม่เขียนทับของเดิม
+function isClk(id){return !!(PRODUCTS[id]&&PRODUCTS[id].clicker)}
+function clkMsg(r){return 'ขออภัย ชุด '+r.code+' สั่งไม่ได้: '+r.msg+' · กลับไปเลือกใหม่ที่หน้าเลือกขนมได้เลย'}
+function clkTile(t,sz){return el('img',{class:'limg',src:FxClk.getImg(t.code)||(t.S.imgDir+t.items[0].img),alt:t.name+' '+t.label,style:'width:'+sz+'px;height:'+sz+'px;object-fit:cover'})}
+function clkAdd(raw,qty,quiet){
+  const d=FxClk.parse(CLK,raw);
+  if(!d.ok){clkRejected.push({code:d.code,msg:d.msg});if(!quiet)showErr(clkMsg(d));return false}
+  const q=Math.max(1,Math.min(CLK_MAXQTY,parseInt(qty,10)||1));
+  if(clkCount()+q>CLK_MAXQTY){const m='สั่งเกิน '+CLK_MAXQTY+' ชุด ทักแชตร้านได้เลย';clkRejected.push({code:d.code,msg:m});if(!quiet)showErr(m);return false}
+  const ex=clkCart.find(x=>x.code===d.code);if(ex)ex.qty+=q;else clkCart.push(Object.assign(d,{qty:q}));
+  if(!FxClk.getImg(d.code))FxClk.shot(d.S,d.base,d.size,d.items).then(u=>{FxClk.saveImg(d.code,u);if(u)renderCart()});   // ไม่มีรูปจากหน้าเลือกปุ่ม → วาดเองจากรหัส
+  hideErr();return true;
+}
+function clkInit(){
+  if(CLK||clkLoading)return clkLoading;
+  clkFail=false;
+  clkLoading=FxClk.load().then(D=>{
+    CLK=D;clkLoading=null;
+    Object.values(PRODUCTS).forEach(P=>{if(!P.clicker)return;const S=FxClk.seriesById(D,P.clicker);if(!S)return;
+      P.priceText=FxClk.priceText(S);P.info.points[1]='ได้ปุ่มขนม + ฐาน + ห่วงพวงกุญแจ · '+P.priceText+' · รวมฐานและห่วงพวงกุญแจแล้ว'});
+    const pend=clkPending;clkPending=[];
+    const urlPre=new Set(pend.filter(x=>x[2]).map(x=>String(x[0]).split('.')[0].toUpperCase()));
+    pend.filter(x=>!x[2]&&!urlPre.has(String(x[0]).split('.')[0].toUpperCase())).forEach(x=>clkAdd(x[0],x[1],true));   // ตะกร้าเดิมในเครื่อง (ซีรีส์ที่ไม่ได้ส่งมาใหม่)
+    const fromUrl=pend.filter(x=>x[2]),before=clkRejected.length;
+    fromUrl.forEach(x=>clkAdd(x[0],x[1],true));
+    clkSave();renderTabs();if(isClk(current))renderConf();renderCart();
+    if(fromUrl.length&&clkRejected.length>before)showErr(clkRejected.length-before===1?clkMsg(clkRejected[before]):'ขออภัย มี '+(clkRejected.length-before)+' ชุดที่สั่งไม่ได้ ดูรายละเอียดด้านบน แล้วกลับไปเลือกใหม่ที่หน้าเลือกขนมได้เลย');
+  }).catch(()=>{clkLoading=null;clkFail=true;if(isClk(current))renderConf();renderCart()});
+  return clkLoading;
+}
+function clkConf(box,id){
+  const P=PRODUCTS[id];
+  if(!CLK){if(!clkFail)clkInit();
+    box.append(el('div',{class:'note',role:'status'},clkFail?'โหลดรายการไม่สำเร็จ ลองอีกครั้ง หรือรีเฟรชหน้า':'กำลังโหลดรายการ…'),
+      clkFail?el('button',{type:'button',class:'btn ghost full',style:'margin-top:8px',onclick:()=>{clkInit();renderConf()}},'ลองอีกครั้ง'):null);return}
+  const S=FxClk.seriesById(CLK,P.clicker);if(!S){box.append(el('div',{class:'note'},'สินค้านี้ยังไม่เปิดสั่งซื้อ'));return}
+  const n=clkCount();
+  const inp=el('input',{type:'text',id:'clkCode',placeholder:'เช่น '+S.code+'.k2.cy-ct',autocomplete:'off',spellcheck:'false',style:'font-family:ui-monospace,Menlo,monospace'});
+  const add=()=>{clkRejected=[];if(clkAdd(inp.value,1)){clkSave();renderConf();renderCart();$('#cart').scrollIntoView({behavior:'smooth',block:'center'})}else{clkRejected=[]}};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});
+  box.append(
+    clkRejected.length?el('div',{class:'note',role:'alert',style:'color:var(--accent-text,#A9572F);margin:0 0 12px'},
+      el('b',{},'ขออภัย มีชุดที่สั่งไม่ได้'),el('ul',{style:'margin:6px 0;padding-left:20px'},clkRejected.map(r=>el('li',{style:'overflow-wrap:anywhere'},r.msg+' ('+r.code+')'))),
+      'กลับไปเลือกใหม่ที่หน้าเลือกขนมได้เลย',el('button',{type:'button',class:'linkbtn',style:'display:block;margin-top:6px',onclick:()=>{clkRejected=[];hideErr();renderConf()}},'ปิดข้อความนี้')):null,
+    el('div',{class:'pv-wrap'},
+      el('figure',{class:'pv'},el('img',{src:P.img,alt:P.name+' '+P.sub,style:'cursor:zoom-in',onclick:()=>openDetail(id)})),
+      el('div',{},
+        el('p',{class:'hint',style:'margin-top:0'},'เลือกขนมที่ชอบ แล้วเลือกฐาน ตะกร้า / กล่องขนม / กล่องข้าว ใส่ให้เต็มกล่องบนหน้าเลือกขนม แล้วกด "สั่งซื้อ" ชุดจะมาลงตะกร้าให้เอง สั่งหลายชุดได้ในครั้งเดียว'),
+        el('a',{class:'btn primary full',style:'text-decoration:none',href:CLK_DESIGN_URL+'?s='+encodeURIComponent(S.id)+(saleRef?'&sale='+encodeURIComponent(saleRef):''),target:'_blank',rel:'noopener'},n?'เลือกขนมชุดต่อไป':'ไปหน้าเลือกขนม'),
+        el('label',{class:'lbl',for:'clkCode'},'หรือวางรหัสชุด',el('small',{},'ขึ้นต้นด้วย '+S.code+'.')),inp,
+        el('button',{type:'button',class:'btn ghost full',style:'margin-top:8px',onclick:add},'+ เพิ่มลงตะกร้า'),
+        el('div',{class:'note'},'ได้ปุ่มขนม + ฐาน + ห่วงพวงกุญแจ · กดได้มีเสียงคลิก · '+FxClk.priceText(S)+' · ใส่ให้เต็มกล่องทุกชุด · สั่งผ่านเว็บได้ไม่เกิน '+CLK_MAXQTY+' ชุด'+(n?' · ตอนนี้ '+n+' ชุด รวม '+fmt(clkTotal()):'')),
+        el('p',{class:'hint credit'},'ที่มาของแบบ: Licensed design'),
+        el('a',{class:'btn ghost full',style:'text-decoration:none;margin-top:8px',href:CLK_CHAT,target:'_blank',rel:'noopener'},'สั่งเกิน '+CLK_MAXQTY+' ชุด · ทักแชตร้าน'))));
+}
+
 const $=s=>document.querySelector(s);
 const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(v==null||v===false)continue;if(x==='class')e.className=v;else if(x==='html')e.innerHTML=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e};
 const fmt=n=>'฿'+Number(n).toLocaleString('th-TH');
@@ -1130,6 +1208,13 @@ try{if(localStorage.getItem('fxPcCart'))pcSave()}catch(e){}
 if(params.get('pc')){addPcCode(params.get('pc'),params.get('qty'),false);current='phapchoo';
   // ลบ pc/qty ออกจาก URL ทันที รีเฟรชแล้วไม่เพิ่มซ้ำ (เหมือน X'mas)
   try{const u=new URL(location.href);u.searchParams.delete('pc');u.searchParams.delete('qty');u.searchParams.set('p','phapchoo');history.replaceState(null,'',u)}catch(e){}}
+// Mini Snack Clicker (SN1): ตะกร้าในเครื่อง + ?clk= จากหน้าเลือกปุ่ม → ตรวจรหัสหลังโหลด clicker-items.json (clkInit)
+try{const raw=JSON.parse(localStorage.getItem('fxClkCart')||'[]');if(Array.isArray(raw))raw.forEach(x=>{if(Array.isArray(x)&&typeof x[0]==='string')clkPending.push([x[0],x[1],false])})}catch(e){}
+if(params.get('clk')){String(params.get('clk')).split(',').map(x=>x.trim()).filter(Boolean).slice(0,CLK_MAXQTY*2).forEach(c=>clkPending.push([c,1,true]));
+  current=isClk(params.get('p'))?params.get('p'):'snack';
+  // ลบ clk ออกจาก URL ทันที รีเฟรชแล้วไม่เพิ่มซ้ำ (เหมือนสินค้าอื่น)
+  try{const u=new URL(location.href);u.searchParams.delete('clk');u.searchParams.set('p',current);history.replaceState(null,'',u)}catch(e){}}
+if(clkPending.length||isClk(current))clkInit();
 let kc={chars:[],colors:[],col:'pastel',caseColor:'ดำ',strap:0,orient:'vertical',mode:'letters'};
 
 function renderTabs(){
@@ -1312,6 +1397,8 @@ function renderConf(){
           el('a',{class:'btn ghost full',style:'text-decoration:none;margin-top:8px',href:P.chat,target:'_blank',rel:'noopener'},'สั่ง 10 '+P.unitName+'ขึ้นไป · ทักแชตขอราคา'))));
   }else if(current==='keycap'){
     renderKC(box);
+  }else if(isClk(current)){
+    clkConf(box,current);
   }else{
     // Sip Buddy: เลือกแบบ 13 แบบ / สีเดียว · Color Pop (สีหน้า KC_HEX 16 สี) · Color Pop + สลักชื่อ บนหน้า sipbuddy.html แล้วกด "สั่งซื้อแบบนี้" แบบลงตะกร้าเอง (แบบน้องพับชู่) · 10 ชิ้นขึ้นไป ทักแชต
     const n=sbCount();
@@ -1460,6 +1547,9 @@ function lines(){ // แต่ละชิ้น = 1 แถวใน Sheet (ต�
   fixCart.forEach(t=>{const P=FIX[t.id];for(let i=0;i<t.qty;i++){
     const it={productName:P.name,detail:P.name,price:P.unit+' บาท',priceValue:P.unit};
     Object.defineProperty(it,'_pic',{value:{src:P.img+IMG_V,h:150},enumerable:false});out.push(it)}});
+  clkCart.forEach(t=>{const im=FxClk.getImg(t.code);for(let i=0;i<t.qty;i++){   // 1 แถว = 1 ชุด · ราคาจากรหัส + clicker-items.json
+    const it={productName:t.name,detail:t.detail,price:t.price+' บาท',priceValue:t.price};
+    Object.defineProperty(it,'_pic',{value:{src:im||(t.S.imgDir+t.items[0].img),h:150},enumerable:false});out.push(it)}});
   kcCart.forEach(k=>{const v=kcPrice(k.chars.length);
     // ช่อง orientation/caseColor/strapLabel/collection/letterN/letterColorN ใช้ชื่อเดียวกับฟอร์ม keycap เดิม
     // เพื่อให้ Apps Script ลงคอลัมน์เดิม หักสต๊อก keycap/สายคล้อง และหน้า sale อ่านได้เหมือนเดิม
@@ -1476,7 +1566,7 @@ function shipFee(){return $('#selfDeliver').checked||!lines().length?0:SHIP_FEE_
 function renderCart(){
   const c=$('#cart');c.replaceChildren();
   const phapN=pcCount();
-  if(!phapN&&!sbCount()&&!kcCart.length&&!clCount()&&!letterCart.length&&!sfCart.length&&!santaCart.length&&!npCart.length&&!xmCart.length&&!stCount()&&!fixCount()&&!osCount()){c.append(el('p',{class:'empty'},'ยังไม่มีสินค้าในตะกร้า'))}
+  if(!phapN&&!sbCount()&&!kcCart.length&&!clCount()&&!letterCart.length&&!sfCart.length&&!santaCart.length&&!npCart.length&&!xmCart.length&&!stCount()&&!fixCount()&&!osCount()&&!clkCount()){c.append(el('p',{class:'empty'},'ยังไม่มีสินค้าในตะกร้า'))}
   if(phapN){
     const step=(t,d)=>{if(d>0&&pcCount()>=PC_MAXQTY){showErr('น้องพับชู่ 10 ชิ้นขึ้นไป ทักแชตร้านเพื่อขอราคาได้เลย');return}if(d>0&&totalPieces()>=MAX_PIECES){showErr('สั่งมากกว่า '+MAX_PIECES+' ชิ้น โปรดติดต่อร้านโดยตรง');return}hideErr();t.qty+=d;if(t.qty<1)pcCart.splice(pcCart.indexOf(t),1);pcSave();if(current==='phapchoo')renderConf();renderCart()};
     pcCart.forEach((t,i)=>{c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},pcTile(t,64),el('div',{style:'min-width:0'},el('b',{},'น้องพับชู่ · สีตัว'+t.color),el('div',{class:'hint',style:'margin:0'},'รหัส '+t.code+' · '+t.qty+' ชิ้น'),
@@ -1530,6 +1620,12 @@ function renderCart(){
     fixCart.forEach((t,i)=>{const P=FIX[t.id];c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},fixTile(t.id,64),el('div',{style:'min-width:0'},el('b',{},P.name),el('div',{class:'hint',style:'margin:0'},'สีตามรูป · '+t.qty+' '+P.unitName+' × '+fmt(P.unit)),
       el('div',{class:'step'},el('button',{type:'button','aria-label':'ลดจำนวน',onclick:()=>step(t,-1)},'−'),el('b',{},String(t.qty)),el('button',{type:'button','aria-label':'เพิ่มจำนวน',onclick:()=>step(t,1)},'+')))),
       el('div',{style:'white-space:nowrap'},fmt(P.unit*t.qty),el('button',{type:'button',class:'x',onclick:()=>{const id=t.id;fixCart.splice(i,1);fixSave();if(current===id)renderConf();renderCart()}},'ลบ'))))})}
+  if(clkCart.length){
+    const step=(t,d)=>{if(d>0&&clkCount()>=CLK_MAXQTY){showErr('สั่งเกิน '+CLK_MAXQTY+' ชุด ทักแชตร้านได้เลย');return}hideErr();t.qty+=d;if(t.qty<1)clkCart.splice(clkCart.indexOf(t),1);clkSave();if(isClk(current))renderConf();renderCart()};
+    clkCart.forEach((t,i)=>{c.append(el('div',{class:'cart-item'},el('div',{style:'display:flex;gap:10px;align-items:center;min-width:0'},clkTile(t,64),el('div',{style:'min-width:0'},el('b',{},t.name+' · '+t.base.th+' '+FxClk.sizeText(t.size,t.double)),el('div',{class:'hint',style:'margin:0;overflow-wrap:anywhere'},t.items.map(x=>x.th).join(', ')+' · '+t.qty+' ชุด × '+fmt(t.price)),
+      el('div',{class:'step'},el('button',{type:'button','aria-label':'ลดจำนวน',onclick:()=>step(t,-1)},'−'),el('b',{},String(t.qty)),el('button',{type:'button','aria-label':'เพิ่มจำนวน',onclick:()=>step(t,1)},'+')))),
+      el('div',{style:'white-space:nowrap'},fmt(t.price*t.qty),el('button',{type:'button',class:'x',onclick:()=>{clkCart.splice(i,1);clkSave();if(isClk(current))renderConf();renderCart()}},'ลบ'))))})}
+  if(clkPending.length)c.append(el('p',{class:'hint'},clkFail?'โหลดรายการ Mini Snack Clicker ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง':'กำลังโหลดรายการ Mini Snack Clicker…'));
   kcCart.forEach((k,i)=>{const th=kcSvgEl(k,'horizontal',260,56);th.classList.add('thumb');
     c.append(el('div',{class:'cart-item'},el('div',{style:'min-width:0'},el('b',{},'Alphabet Clicker · '+k.chars.map(x=>KC_FACE[x]?'☺':x==='❤'?'♥':x).join('')),
       el('div',{class:'hint',style:'margin:0'},KC_COLS[k.col].name+' · เคส'+k.caseColor+' · สาย '+KC_STRAPS[k.strap].label+' · '+(k.orient==='vertical'?'แนวตั้ง':'แนวนอน')),th),
@@ -1621,6 +1717,7 @@ try{const d=JSON.parse(localStorage.getItem('fxCustomer')||'{}');['cName','cPhon
 
 $('#submitBtn').addEventListener('click',async()=>{
   hideErr();
+  if(clkPending.length){showErr(clkFail?'โหลดรายการ Mini Snack Clicker ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง':'กำลังโหลดรายการ Mini Snack Clicker รอสักครู่แล้วกดอีกครั้ง');if(clkFail)clkInit();return}
   const items=lines();
   if(!items.length){showErr('กรุณาเลือกสินค้าใส่ตะกร้าก่อน');return}
   const name=$('#cName').value.trim(),phone=$('#cPhone').value.trim(),self=$('#selfDeliver').checked;
@@ -1656,6 +1753,7 @@ let lastOrder=null;
 function finish(order,no){
   order.no=no;lastOrder=order;
   try{localStorage.removeItem('fxLetterCart');localStorage.removeItem('fxSwitchCart');localStorage.removeItem('fxKcCart');localStorage.removeItem('fxNpCart');localStorage.removeItem('fxXmCart');localStorage.removeItem('fxStCart');localStorage.removeItem('fxPcCart');localStorage.removeItem('fxClCart');localStorage.removeItem('fxSbCart');localStorage.removeItem('fxFixCart')}catch(e){}
+  try{new Set(clkCart.map(t=>t.S.id)).forEach(id=>localStorage.removeItem('fxClk:'+id));localStorage.removeItem('fxClkCart')}catch(e){}   // ล้างตะกร้า + แบบร่างบนหน้าเลือกปุ่มของซีรีส์ที่สั่งแล้ว
   try{localStorage.setItem('fxCustomer',JSON.stringify({cName:order.name,cPhone:order.phone,cAddr:order.self?'':$('#cAddr').value.trim(),cProv:order.prov,cZip:order.zip,cAmp:$('#cAmp').value,cTam:$('#cTam').value,cSubText:$('#cSubText').value.trim()}))}catch(e){}
   $('#dNo').textContent=no||'รอร้านยืนยัน';$('#dChk').hidden=!!no;slipReset();$('#slipBox').hidden=!no;$('#payNote').textContent=no?'โอนแล้ว แนบสลิปด้านบนได้เลย หรือส่งสลิปพร้อมเลขที่ออเดอร์ทาง TikTok / Facebook: fixtory.studio หรือโทร 081-336-8232 ร้านจะเริ่มผลิตหลังได้รับยอดโอน':'โอนแล้ว ส่งสลิปพร้อมรูปสรุปออเดอร์ให้ร้านทาง TikTok / Facebook: fixtory.studio หรือโทร 081-336-8232 ร้านจะเริ่มผลิตหลังได้รับยอดโอน';$('#dAmt').textContent=fmt(order.gt);
   $('#formView').hidden=true;$('#bar').hidden=true;$('#doneView').hidden=false;scrollTo({top:0});
@@ -1785,7 +1883,7 @@ $('#slipBtn').addEventListener('click',async()=>{if(!slipData||!lastOrder||!last
   catch(e){btn.textContent='ส่งแล้ว';slipMsg('ส่งสลิปแล้ว แต่ระบบยืนยันกลับไม่ได้ ถ้าร้านไม่ได้รับจะทักกลับไปค่ะ','ok');return}
   if(data&&data.result==='success'){btn.textContent='ส่งสลิปแล้ว ✓';slipMsg('ร้านได้รับสลิปแล้ว จะตรวจยอดและเริ่มผลิตให้ค่ะ ถ้าโอนเพิ่มเลือกรูปใหม่แล้วส่งได้อีก','ok');slipData=null;$('#slipFile').value='';return}
   btn.disabled=false;btn.textContent='ลองส่งอีกครั้ง';slipMsg('ส่งสลิปไม่สำเร็จ: '+((data&&data.message)||'ลองใหม่อีกครั้ง')+' หรือส่งทาง TikTok / Facebook แทนได้','bad')});
-$('#againBtn').addEventListener('click',()=>{osCart=[];osSave();pcCart=[];pcSave();sbCart=[];sbSave();kcCart=[];kcSave();santaCart=[];clCart=[];clSave();letterCart=[];letterSave();sfCart=[];sfSave();npCart=[];npSave();xmCart=[];xmSave();stCart=[];stSave();fixCart=[];fixSave();$('#doneView').hidden=true;$('#formView').hidden=false;$('#bar').hidden=false;renderConf();renderCart();scrollTo({top:0})});
+$('#againBtn').addEventListener('click',()=>{osCart=[];osSave();pcCart=[];pcSave();sbCart=[];sbSave();kcCart=[];kcSave();santaCart=[];clCart=[];clSave();letterCart=[];letterSave();sfCart=[];sfSave();npCart=[];npSave();xmCart=[];xmSave();stCart=[];stSave();fixCart=[];fixSave();clkCart=[];clkSave();$('#doneView').hidden=true;$('#formView').hidden=false;$('#bar').hidden=false;renderConf();renderCart();scrollTo({top:0})});
 
 renderTabs();renderConf();renderCart();
 </script>

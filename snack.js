@@ -38,7 +38,11 @@
     if (S.lede) $('lede').textContent = S.lede;
     if (S.facts) $('facts').innerHTML = S.facts.map(function (f) { return '<span>' + f + '</span>'; }).join('');
     if (S.pick) $('pickT').textContent = S.pick;
-    $('tiers').innerHTML = 'ช่องละ ' + fmt(PER) + ' · ' + SIZES.map(function (n) { return 'ฐาน ' + n + ' ช่อง <b>' + fmt(n * PER) + '</b>'; }).join(' · ') + ' · รวมฐานและห่วงพวงกุญแจแล้ว · ราคาเดียวทุกฐาน';
+    // ราคา: กฎเดียวกับหน้าสั่งซื้อ (clicker-core.js · perBase ที่ฐาน > perBase ที่ซีรีส์ > ขนาด × perSlot)
+    var priceOf = function (s) { return FxClk.priceOf(S, baseOf(s), s.size); };
+    var flat = S.perBase == null && !(S.bases || []).some(function (b) { return b.perBase != null; });
+    $('tiers').innerHTML = flat ? 'ช่องละ ' + fmt(PER) + ' · ' + SIZES.map(function (n) { return 'ฐาน ' + n + ' ช่อง <b>' + fmt(n * PER) + '</b>'; }).join(' · ') + ' · รวมฐานและห่วงพวงกุญแจแล้ว · ราคาเดียวทุกฐาน'
+      : esc(FxClk.priceText(S)) + ' · รวมฐานและห่วงพวงกุญแจแล้ว';
 
     var ok = function (id) { return byId[id] && !byId[id].hide; };
     var newSet = function (base) { return { items: [], size: DEF, base: base || (BASES[0] && BASES[0].id) }; };
@@ -110,7 +114,7 @@
       var st = $('status');
       if (!s.items.length) { st.className = 'status'; st.textContent = 'เลือกด้านล่างได้เลย'; }
       else if (left > 0) { st.className = 'status need'; st.textContent = 'เพิ่มอีก ' + left + ' ชิ้นให้เต็มกล่อง'; }
-      else { st.className = 'status ok'; st.textContent = 'เต็มกล่องแล้ว · ' + fmt(s.size * PER); }
+      else { st.className = 'status ok'; st.textContent = 'เต็มกล่องแล้ว · ' + fmt(priceOf(s)); }
 
       var cs = $('cats'); cs.textContent = '';
       [{ id: 'all', th: 'ทั้งหมด' }].concat(cats).forEach(function (c) { cs.append(el('button', { type: 'button', 'aria-pressed': String(cat === c.id), onclick: function () { cat = c.id; render(); } }, c.th)); });
@@ -125,7 +129,7 @@
 
       // ขนาด: กดได้เฉพาะขนาดที่ใส่ได้พอดี
       var sz = $('sizes'); sz.textContent = '';
-      SIZES.forEach(function (n) { sz.append(el('button', { type: 'button', 'aria-pressed': String(s.size === n), disabled: !(u <= n && b && b.sizes.indexOf(n) >= 0), onclick: function () { s.size = n; render(); } }, n + ' ช่อง · ' + fmt(n * PER))); });
+      SIZES.forEach(function (n) { sz.append(el('button', { type: 'button', 'aria-pressed': String(s.size === n), disabled: !(u <= n && b && b.sizes.indexOf(n) >= 0), onclick: function () { s.size = n; render(); } }, n + ' ช่อง · ' + fmt(FxClk.priceOf(S, b, n)))); });
       $('sizeHint').textContent = isDouble(s) ? 'มีชิ้นใหญ่ ใช้ฐานแบบช่องคู่ให้อัตโนมัติ' : 'ชิ้นใหญ่ใส่ได้ ' + MAXBIG + ' ชิ้นต่อฐาน';
       var bs = $('bases'); bs.textContent = '';
       BASES.forEach(function (x) {
@@ -139,7 +143,7 @@
       var L = $('lines'); L.textContent = '';
       var total = 0, ready = true;
       sets.forEach(function (x, i) {
-        var f = full(x), price = x.size * PER; if (f) total += price; else ready = false;
+        var f = full(x), price = priceOf(x); if (f) total += price; else ready = false;
         L.append(el('div', { class: 'line' },
           el('span', { class: 'l' }, el('span', { html: kitHtml(x, 16), style: 'display:inline-flex' }),
             el('span', {}, 'ชุดที่ ' + (i + 1) + ' · ' + baseOf(x).th + ' ' + x.size + ' ช่อง', el('br'), f ? null : el('span', { class: 'need' }, x.items.length ? 'เพิ่มอีก ' + (x.size - used(x)) + ' ชิ้นให้เต็มกล่อง' : 'ยังไม่ได้เลือก'))),
@@ -162,23 +166,10 @@
     var real = $('real'); (S.real || []).forEach(function (f) { var im = el('img', { src: IMG + f, alt: 'ตัวอย่างงานจริง', loading: 'lazy' }); im.onerror = function () { im.remove(); }; real.append(im); });
     real.parentNode.hidden = !(S.real || []).length;
 
-    // รูปแต่ละชุดสำหรับตะกร้าหน้าสั่งซื้อ (โดเมนเดียวกัน ใช้ localStorage ร่วม) · fxClkImg:<รหัส>
-    function shot(s, cb) {
-      var C = 120, G = 10, P = 14, rows = s.size === 2 ? 1 : 2, W = P * 2 + 2 * C + G, H = P * 2 + rows * C + (rows - 1) * G;
-      var cv = document.createElement('canvas'); cv.width = W + 40; cv.height = H + 40; var g = cv.getContext('2d');
-      g.fillStyle = '#F3ECE4'; g.fillRect(0, 0, cv.width, cv.height);
-      g.fillStyle = (baseOf(s) || {}).color || '#ddd'; g.beginPath(); if (g.roundRect) g.roundRect(20, 20, W, H, 18); else g.rect(20, 20, W, H); g.fill();
-      var cells = layout(s), pos = [], i = 0;
-      cells.forEach(function (c) { var r = Math.floor(i / 2), k = i % 2; if (c.big) { pos.push([20 + P, 20 + P + r * (C + G), C * 2 + G, C]); i += 2; } else { pos.push([20 + P + k * (C + G), 20 + P + r * (C + G), C, C]); i += 1; } });
-      var pending = cells.length;
-      cells.forEach(function (c, j) {
-        var p = pos[j]; g.fillStyle = '#FBF7F0'; g.fillRect(p[0], p[1], p[2], p[3]);
-        var im = new Image(); im.onload = function () { g.save(); g.globalCompositeOperation = 'multiply'; g.drawImage(im, p[0], p[1], p[2], p[3]); g.restore(); if (!--pending) cb(cv); }; im.onerror = function () { if (!--pending) cb(cv); };
-        im.src = IMG + byId[c.id].img;
-      });
-    }
+    // รูปแต่ละชุดสำหรับตะกร้าหน้าสั่งซื้อ (โดเมนเดียวกัน ใช้ localStorage ร่วม) · fxClkImg:<รหัส> · วาดด้วย clicker-core.js
+    // ถ้าหน้าสั่งซื้อเปิดก่อนรูปเสร็จ หน้าสั่งซื้อจะวาดรูปเองจากรหัส (ไม่หาย)
     $('orderBtn').addEventListener('click', function () {
-      sets.filter(full).forEach(function (s) { var c = code(s); shot(s, function (cv) { try { var K = 'fxClkImgs', l = JSON.parse(localStorage.getItem(K) || '[]').filter(function (x) { return x !== c; }); l.unshift(c); while (l.length > 30) localStorage.removeItem('fxClkImg:' + l.pop()); localStorage.setItem('fxClkImg:' + c, cv.toDataURL('image/jpeg', 0.85)); localStorage.setItem(K, JSON.stringify(l)); } catch (e) {} }); });
+      sets.filter(full).forEach(function (s) { var c = code(s); FxClk.shot(S, baseOf(s), s.size, s.items.map(function (i) { return byId[i]; })).then(function (u) { FxClk.saveImg(c, u); }); });
     }, true);
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(render, 150); });
     render();

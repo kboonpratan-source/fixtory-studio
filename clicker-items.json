@@ -7,7 +7,9 @@
     "เพิ่มหมวด: เพิ่มใน cats (id · th · en · order) · ปุ่มที่ cat ยังไม่มีในรายการจะได้แท็บชื่อ id ให้อัตโนมัติ",
     "ฐาน: bases (id 1 ตัวอักษร ห้ามเปลี่ยน · th · sub · sizes ที่มีจริง · look = basket/lid/box · color · img รูปจริงต่อขนาด)",
     "กฎต่อซีรีส์: perSlot (บาท/ช่อง) · sizes · defaultSize · maxBigPerBase · doubleTag (รหัสฐานช่องคู่) · code (หัวรหัสสั่งซื้อ)",
-    "รหัสสั่งซื้อ: <code>.<id ฐาน><ขนาด หรือ doubleTag>.<id ปุ่ม คั่นด้วย -> เช่น SN1.k4d.cy-ct-bg"
+    "รหัสสั่งซื้อ: <code>.<id ฐาน><ขนาด หรือ doubleTag>.<id ปุ่ม คั่นด้วย -> เช่น SN1.k4d.cy-ct-bg",
+    "ราคา (clicker-core.js ใช้ทั้งหน้าเลือกปุ่มและหน้าสั่งซื้อ): perBase ที่ฐาน > perBase ที่ซีรีส์ > ขนาด × perSlot · เช่น อาหาร perSlot 50 · Shelf perSlot 89 · Shop ใส่ perBase 499 ที่ฐาน (sizes [2] = เลือกปุ่ม 2 ช่อง)",
+    "หน้าสั่งซื้อ (shop-order.html) อ่านไฟล์นี้ตรวจรหัส: ซีรีส์ hide:true สั่งไม่ได้ · ปุ่ม/ฐาน hide:true สั่งไม่ได้ (ลูกค้าเห็นข้อความขออภัย) · ชื่อซีรีส์ en = ชื่อสินค้าในชีต · ซีรีส์ใหม่ที่จะเปิดสั่ง ให้เพิ่มสินค้า clicker:'<id ซีรีส์>' ใน PRODUCTS ของ shop-order.html 1 แถว"
   ],
   "series": [
     {

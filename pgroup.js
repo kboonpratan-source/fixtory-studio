@@ -14,6 +14,8 @@
     {id:'sip',name:'Sip Buddy',re:/Sip ?Buddy|\bSB\d\./i},
     {id:'keycap',name:'Alphabet Clicker',re:/Alphabet|คีย์แคป|\bKC\d\./i},
     {id:'clips',name:'คลิปหนีบเอกสาร',re:/คลิป|\bCL\d\./i},
+    // Mini Snack Clicker (รหัส SN1 · 19 ธ.ค. 2569) — ชื่อมีคำว่า Clicker แต่ห้ามตกกลุ่ม Alphabet/keycap (ชื่อสินค้าตรวจก่อนรายละเอียด)
+    {id:'snack',name:'Mini Snack Clicker',re:/Snack Clicker|ขนมจิ๋ว|\bSN\d\./i},
     {id:'other',name:'อื่น ๆ',re:null}
   ];
   const s=v=>String(v==null?'':v).trim();
