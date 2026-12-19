@@ -1,0 +1,157 @@
+/* stickyhead.js — หน้าสินค้า: หัวหน้า (ชื่อ + คำโปรย + แถบข้อมูล) ค้างบนจอเวลาเลื่อน
+ * หน้าตาหัวเหมือนเดิมทุกอย่าง (ไม่ย่อ ไม่ตัดข้อความ) · แถวโลโก้ด้านบนเลื่อนพ้นจอไปตามปกติ
+ *
+ * จอคอม (> 860px)
+ *   - หน้าแบบ "viz panel / sum panel": ห่อ .viz + .summary เป็นคอลัมน์ซ้าย (.fx-side) ติดจอใต้หัว
+ *     (ถ้าหน้ามี .side อยู่แล้ว เช่น snack.html ใช้ตัวนั้น)
+ *   - หน้าแบบ "viz sum" (รูปจริง + กล่องสั่งซื้อ): ทั้งสองคอลัมน์ติดจอใต้หัว
+ *   - จอเตี้ย: ย่อภาพตัวอย่างลงจนปุ่มสั่งซื้ออยู่ในจอ ถ้าย่อสุดแล้วยังไม่พอ คอลัมน์นั้นเลื่อนตามปกติ
+ * มือถือ (≤ 860px)
+ *   - หัว + ภาพตัวอย่าง (.viz) ค้างจอทั้งคู่ · ย่อภาพให้หัว+ภาพรวมกันราว 55% ของความสูงจอ
+ * หน้าที่ย่อภาพเอง (snack.html) ใส่ <body data-fx-fit="own"> แล้วอ่านค่า FxStickyHead.hdr() · ความสูงหัวเปลี่ยน → event 'fx:hdr'
+ * ไม่เปลี่ยนข้อความ ราคา รูป สี ฟอนต์
+ */
+(function () {
+  'use strict';
+  var header = document.querySelector('.wrap > header') || document.querySelector('header');
+  if (!header) return;
+  var root = document.documentElement;
+  var app = document.querySelector('.app');
+  var viz = app && app.querySelector(':scope > .viz, :scope > .side > .viz');
+  var MOBILE = '(max-width: 860px)';
+  var MOBILE_SHARE = 0.55;   // หัว + ภาพ บนมือถือ ไม่เกินราวนี้ของความสูงจอ
+  var GAP = 12;              // ช่องว่างใต้หัวตอนค้าง (จอคอม)
+
+  var css = '' +
+    '.fx-sticky-head { position: sticky; top: var(--fx-hdr-top, 0px); z-index: 30; background: var(--bg);' +
+    '  box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax calc(-1 * var(--fx-band, 0px)) -100vmax); }' +
+    '@media (min-width: 861px) {' +
+    '  :root { --fx-band: ' + GAP + 'px; }' +
+    '  .app.fx-has-side { grid-template-areas: "side panel" !important; grid-template-rows: auto !important; }' +
+    '  .fx-side { grid-area: side; min-width: 0; display: flex; flex-direction: column; gap: 20px; }' +
+    '  .fx-stick { position: sticky !important; top: calc(var(--fx-hdr, 0px) + ' + GAP + 'px) !important; align-self: start; }' +
+    '}' +
+    '@media (max-width: 860px) {' +
+    '  .fx-side { display: contents; }' +
+    '  .app > .viz, .app > .side > .viz { top: var(--fx-hdr, 0px) !important; }' +
+    '}';
+  var st = document.createElement('style');
+  st.id = 'fx-sticky-head-css';
+  st.textContent = css;
+  document.head.appendChild(st);
+  header.classList.add('fx-sticky-head');
+
+  // ---- จัดคอลัมน์ซ้าย (จอคอม) ----
+  var side = app && app.querySelector(':scope > .side');
+  var sum = app && app.querySelector(':scope > .summary');
+  var panel = app && app.querySelector(':scope > .panel');
+  var cols = []; // องค์ประกอบที่ค้างจอบนคอม
+  if (side) {
+    cols.push(side);
+  } else if (app && viz && sum && panel) {
+    side = document.createElement('div');
+    side.className = 'fx-side';
+    app.insertBefore(side, viz);
+    side.appendChild(viz);
+    side.appendChild(sum);
+    app.classList.add('fx-has-side');
+    cols.push(side);
+  } else if (app && viz && sum) {
+    cols.push(viz, sum);
+  }
+
+  var ownFit = document.body && document.body.getAttribute('data-fx-fit') === 'own';
+  var hdr = 0;
+
+  function measure() {
+    // แถวโลโก้ (ลูกตัวแรกของหัว ถ้าเป็น .brand) เลื่อนพ้นจอ ส่วนที่เหลือค้าง
+    var brand = header.firstElementChild;
+    var off = 0;
+    if (brand && brand.classList.contains('brand') && header.children.length > 1) {
+      var second = header.children[1];
+      off = second.getBoundingClientRect().top - header.getBoundingClientRect().top - parseFloat(getComputedStyle(second).marginTop || 0);
+      if (!(off > 0)) off = 0;
+    }
+    var prev = hdr;
+    hdr = Math.ceil(header.offsetHeight - off);
+    if (prev && prev !== hdr) setTimeout(function () { window.dispatchEvent(new Event('fx:hdr')); }, 0);
+    root.style.setProperty('--fx-hdr-top', (-off) + 'px');
+    root.style.setProperty('--fx-hdr', hdr + 'px');
+  }
+
+  // สื่อหลักของภาพตัวอย่าง (svg / รูป / เวที 3 มิติ) ตัวที่ใหญ่สุดที่มองเห็น
+  function mainMedia() {
+    if (!viz) return null;
+    var list = viz.querySelectorAll('#pv > svg, #pv > img, #pv > canvas, img.photo, .stage3d:not([hidden]), .stage');
+    var best = null, area = 0;
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i].getBoundingClientRect();
+      if (r.width * r.height > area) { area = r.width * r.height; best = list[i]; }
+    }
+    return best;
+  }
+
+  var shrunk = [];
+  function resetShrink() {
+    shrunk.forEach(function (e) { e.style.maxWidth = ''; e.style.marginInline = ''; e.style.minHeight = ''; });
+    shrunk = [];
+  }
+  // ย่อสื่อหลักแบบคงสัดส่วน (จำกัดความกว้าง) ให้ box สูงไม่เกิน budget
+  function shrinkTo(box, budget, minH) {
+    var m = mainMedia();
+    if (!m) return box.offsetHeight <= budget;
+    for (var k = 0; k < 3; k++) {
+      var over = box.offsetHeight - budget;
+      if (over <= 1) return true;
+      var pv = m.closest('.pvbox');
+      if (pv && shrunk.indexOf(pv) < 0) { pv.style.minHeight = '0px'; shrunk.push(pv); continue; }
+      var w = m.offsetWidth, h = m.offsetHeight;
+      if (!w || !h) return false;
+      var nh = Math.max(minH, h - over);
+      if (nh >= h - 0.5) return false;
+      m.style.maxWidth = Math.floor(w * nh / h) + 'px';
+      m.style.marginInline = 'auto';
+      if (shrunk.indexOf(m) < 0) shrunk.push(m);
+    }
+    return box.offsetHeight - budget <= 1;
+  }
+
+  var busy = false;
+  function fit() {
+    if (busy) return;
+    busy = true;
+    try {
+      measure();
+      if (ownFit) return;
+      resetShrink();
+      var vh = window.innerHeight;
+      if (window.matchMedia(MOBILE).matches) {
+        cols.forEach(function (c) { c.classList.remove('fx-stick'); });
+        if (viz) shrinkTo(viz, Math.round(vh * MOBILE_SHARE) - hdr, 90);
+      } else {
+        var budget = vh - hdr - GAP * 2;
+        cols.forEach(function (c) {
+          var ok = c.offsetHeight <= budget || (c === side || c === viz ? shrinkTo(c, budget, 140) : false);
+          c.classList.toggle('fx-stick', ok);
+          if (!ok && (c === side || c === viz)) resetShrink();
+        });
+      }
+    } finally { busy = false; }
+  }
+
+  var raf = 0;
+  function schedule() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; fit(); }); }
+  window.addEventListener('resize', function () { measure(); schedule(); });
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  // ภาพตัวอย่าง/สรุปเปลี่ยน (เลือกสี เพิ่มรายการ) → คิดใหม่
+  if (window.MutationObserver) {
+    var mo = new MutationObserver(schedule);
+    cols.concat(viz ? [viz] : []).forEach(function (c) { mo.observe(c, { childList: true, subtree: true, characterData: true }); });
+    mo.observe(header, { childList: true, subtree: true, characterData: true });
+  }
+  measure();
+  schedule();
+
+  window.FxStickyHead = { hdr: function () { return hdr; }, refit: schedule };
+})();

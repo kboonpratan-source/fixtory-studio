@@ -162,15 +162,30 @@
       fitSide(s);
     }
 
-    // จอกว้าง: คอลัมน์ซ้าย (ภาพชุด + สรุป) ติดจอ (CSS .side sticky) · ถ้าสูงเกินจอ ย่อภาพชุดทีละขั้นจนปุ่มสั่งซื้อพ้นจอ
+    // หัวหน้าค้างจอ (stickyhead.js) · ภาพชุดย่อทีละขั้นให้พอดีจอ
+    // จอกว้าง: คอลัมน์ซ้าย (ภาพชุด + สรุป) ติดจอใต้หัว (CSS .side sticky) · ถ้าสูงเกินจอ ย่อจนปุ่มสั่งซื้อพ้นจอ
+    // มือถือ: หัว + ภาพชุด ค้างบนจอ · ย่อภาพชุดให้รวมกันไม่เกินราว 55% ของความสูงจอ เหลือที่เลือกขนม
     function fitSide(s) {
       var side = $('side');
-      if (!side || window.matchMedia('(max-width: 860px)').matches) return;
-      for (var px = 118; px > 56; px -= 8) {
+      if (!side) return;
+      if (window.matchMedia('(max-width: 860px)').matches) {
+        var hdr = window.FxStickyHead ? FxStickyHead.hdr() : 0, budget = Math.round(window.innerHeight * 0.55) - hdr, viz = side.querySelector('.viz');
+        for (var p = 60; p > 34; p -= 4) {
+          if (viz.offsetHeight <= budget) return;
+          $('pv').innerHTML = kitHtml(s, p - 4);
+        }
+        return;
+      }
+      var lines = $('lines'); lines.style.maxHeight = '';
+      for (var px = 118; px > 46; px -= 8) {
         if (side.scrollHeight <= side.clientHeight + 1) return;
         $('pv').innerHTML = kitHtml(s, px - 8);
       }
+      // ย่อภาพสุดแล้วยังเกิน: รายการหลายชุดในกล่องสรุปเตี้ยลง (เลื่อนในกล่อง) ปุ่มสั่งซื้อยังอยู่ในจอ
+      var over = side.scrollHeight - side.clientHeight;
+      if (over > 1) lines.style.maxHeight = Math.max(64, lines.clientHeight - over) + 'px';
     }
+    window.addEventListener('fx:hdr', function () { render(); });
 
     $('q').addEventListener('input', function () { q = this.value.trim().toLowerCase(); renderMenu(); });
     $('newSet').onclick = function () { if (sets.length >= MAX_SETS) return; sets.push(newSet(sets[cur].base)); cur = sets.length - 1; notice(''); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };

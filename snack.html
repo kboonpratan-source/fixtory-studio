@@ -45,9 +45,10 @@ h1 { margin: 6px 0 0; font-family: var(--f-display); font-weight: 400; font-size
 .facts b { color: var(--ink); font-weight: 600; }
 
 .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "side panel"; gap: 20px; align-items: start; }
-/* จอกว้าง: คอลัมน์ซ้ายทั้งก้อน (ภาพชุด + สรุปราคา/ปุ่มสั่งซื้อ) ติดบนจอขณะเลื่อนรายการขนมทางขวา
+/* หัวหน้า (ชื่อ + คำโปรย + แถบข้อมูล) ค้างบนจอ: stickyhead.js (--fx-hdr = ความสูงหัวตอนค้าง)
+   จอกว้าง: คอลัมน์ซ้ายทั้งก้อน (ภาพชุด + สรุปราคา/ปุ่มสั่งซื้อ) ติดจอใต้หัว ขณะเลื่อนรายการขนมทางขวา
    ถ้าจอเตี้ย snack.js ย่อภาพชุด (fitSide) · รายการหลายชุดเลื่อนในกล่องเอง ปุ่มสั่งซื้อไม่หลุดจอ */
-.side { grid-area: side; min-width: 0; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 16px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
+.side { grid-area: side; min-width: 0; display: flex; flex-direction: column; gap: 16px; position: sticky; top: calc(var(--fx-hdr, 0px) + 12px); max-height: calc(100vh - var(--fx-hdr, 0px) - 24px); max-height: calc(100dvh - var(--fx-hdr, 0px) - 24px); }
 .side > * { flex: none; }
 .side > .summary .lines { max-height: 26vh; overflow-y: auto; overscroll-behavior: contain; }
 .viz { grid-area: viz; min-width: 0; }
@@ -150,7 +151,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
-<body>
+<body data-fx-fit="own">
 <div class="wrap">
   <header>
     <span class="brand"><svg viewBox="0 0 40 58" aria-hidden="true"><rect x="15.5" y="0" width="9" height="4.5" rx="1.6" fill="#C4714A"/><rect x="18" y="4" width="4" height="3.5" fill="#A85E3B"/><path d="M20 7.5L36 16.5L20 25.5L4 16.5Z" fill="#C97A53"/><path d="M4 16.5L20 25.5V28.5L4 19.5Z" fill="#A85E3B"/><path d="M36 16.5L20 25.5V28.5L36 19.5Z" fill="#B66A43"/><path d="M4 24.0L20 33.0L36 24.0V28.2L20 37.2L4 28.2Z" fill="#B4663F"/><path d="M4 29.2L20 38.2L36 29.2V33.4L20 42.4L4 33.4Z" fill="#9A5737"/><path d="M4 34.4L20 43.4L36 34.4V38.6L20 47.6L4 38.6Z" fill="#7C4830"/><path d="M4 39.6L20 48.6L36 39.6V43.8L20 52.8L4 43.8Z" fill="#5E3A2A"/><path d="M4 44.8L20 53.8L36 44.8V49.0L20 58.0L4 49.0Z" fill="#432D24"/></svg>FIXTORY<em>.STUDIO</em></span>
@@ -207,6 +208,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="stickyhead.js"></script>
 <script src="clicker-core.js"></script>
 <script src="snack.js"></script>
 </body>
