@@ -810,7 +810,9 @@ function lines(){ // แต่ละชิ้น = 1 แถวใน Sheet (ต�
   return out;
 }
 function subtotal(){return lines().reduce((a,b)=>a+b.priceValue,0)}
-function shipFee(){return $('#selfDeliver').checked||!lines().length?0:SHIP_FEE_FLAT}
+// ค่าส่งตามขนาด (AU 20 ธ.ค. 2569) ให้ตรงกับ shop-order.html: ซอง 35 · มีของกล่อง 1 ชิ้นขึ้นไป 50 · นัดรับ 0
+const SHIP_FEE_BOX=50;
+function shipFee(){if($('#selfDeliver').checked||!lines().length)return 0;return sipCart.length||santaCart.length?SHIP_FEE_BOX:SHIP_FEE_FLAT}
 
 function renderCart(){
   const c=$('#cart');c.replaceChildren();

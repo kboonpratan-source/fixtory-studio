@@ -332,7 +332,21 @@ textarea{min-height:76px;resize:vertical}
 const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
 // หน้าสั่งซื้อรวม — รวม Alphabet Clicker ไว้ในตะกร้าเดียวกับสินค้าแคตตาล็อก
 // ฟอร์ม keycap เดิม (index.html) ยังใช้งานแยกได้ตามปกติ
-const SHIP_FEE_FLAT=35;   // ค่าส่งเท่ากับฟอร์ม Alphabet Clicker
+// ค่าส่งตามขนาด (AU 20 ธ.ค. 2569): คิดครั้งเดียวต่อออเดอร์ ตามชิ้นที่ใหญ่สุดในตะกร้า · ไม่บวกต่อชิ้น · นัดรับ = 0
+// มีแต่ของซอง = 35 · มีของกล่องอย่างน้อย 1 ชิ้น = 50 · id ที่ไม่อยู่ใน SHIP_SIZE ตกเป็นกล่อง (ปลอดภัยกว่า)
+const SHIP_FEE={sachet:35,box:50};
+const SHIP_SIZE={
+  // ซอง
+  keycap:'sachet',letter:'sachet',oilsleeve:'sachet','oilsleeve-m':'sachet','oilsleeve-short':'sachet',
+  namepop:'sachet',xmasorn:'sachet',clips:'sachet',
+  switchframe:'sachet',   // แพ็กซองตั้งแต่ 15 พ.ย. — PM ยืนยันกับ AU
+  snack:'sachet',         // web/snack-clicker (ยังไม่ merge)
+  minivase:'sachet',shelfclicker:'sachet',   // ยังไม่ขาย
+  // กล่อง
+  phapchoo:'box',snowtree:'box',gingerhouse:'box',peppermint:'box',
+  towelcocoa:'box','towel-cocoa':'box',towelsanta:'box','towel-santa':'box',
+  sipbuddy:'box',shophouse:'box',nightlight:'box'};
+function shipSize(id){return SHIP_SIZE[id]||'box'}
 const MAX_PIECES=10;      // มากกว่านี้ให้ติดต่อร้าน
 const THAI_PROVINCES=["กรุงเทพมหานคร","กระบี่","กาญจนบุรี","กาฬสินธุ์","กำแพงเพชร","ขอนแก่น","จันทบุรี","ฉะเชิงเทรา","ชลบุรี","ชัยนาท","ชัยภูมิ","ชุมพร","เชียงราย","เชียงใหม่","ตรัง","ตราด","ตาก","นครนายก","นครปฐม","นครพนม","นครราชสีมา","นครศรีธรรมราช","นครสวรรค์","นนทบุรี","นราธิวาส","น่าน","บึงกาฬ","บุรีรัมย์","ปทุมธานี","ประจวบคีรีขันธ์","ปราจีนบุรี","ปัตตานี","พระนครศรีอยุธยา","พะเยา","พังงา","พัทลุง","พิจิตร","พิษณุโลก","เพชรบุรี","เพชรบูรณ์","แพร่","ภูเก็ต","มหาสารคาม","มุกดาหาร","แม่ฮ่องสอน","ยโสธร","ยะลา","ร้อยเอ็ด","ระนอง","ระยอง","ราชบุรี","ลพบุรี","ลำปาง","ลำพูน","เลย","ศรีสะเกษ","สกลนคร","สงขลา","สตูล","สมุทรปราการ","สมุทรสงคราม","สมุทรสาคร","สระแก้ว","สระบุรี","สิงห์บุรี","สุโขทัย","สุพรรณบุรี","สุราษฎร์ธานี","สุรินทร์","หนองคาย","หนองบัวลำภู","อ่างทอง","อำนาจเจริญ","อุดรธานี","อุตรดิตถ์","อุทัยธานี","อุบลราชธานี"];
 
@@ -1471,7 +1485,19 @@ function lines(){ // แต่ละชิ้น = 1 แถวใน Sheet (ต�
   return out;
 }
 function subtotal(){return lines().reduce((a,b)=>a+b.priceValue,0)}
-function shipFee(){return $('#selfDeliver').checked||!lines().length?0:SHIP_FEE_FLAT}
+function cartShipIds(){ // id สินค้าทุกชนิดที่อยู่ในตะกร้า (ใช้คิดค่าส่ง)
+  const ids=[];const add=(c,id)=>{if(c.length)ids.push(id)};
+  add(pcCart,'phapchoo');add(sbCart,'sipbuddy');add(clCart,'clips');add(letterCart,'letter');add(sfCart,'switchframe');
+  add(santaCart,'santa-stand');add(npCart,'namepop');add(xmCart,'xmasorn');add(stCart,'snowtree');add(kcCart,'keycap');
+  osCart.forEach(t=>ids.push(t.id));fixCart.forEach(t=>ids.push(t.id));
+  // Mini Snack Clicker (web/snack-clicker) ใช้ id ซีรีส์ — ยังไม่มีบน main จึงเช็ก typeof
+  if(typeof clkCart!=='undefined')clkCart.forEach(t=>ids.push((t.S&&t.S.id)||'snack'));
+  return ids}
+function shipFee(){
+  if($('#selfDeliver').checked)return 0;
+  if(!lines().length)return 0;
+  const ids=cartShipIds();if(!ids.length)return SHIP_FEE.box;   // ตะกร้าชนิดใหม่ที่ยังไม่อยู่ใน cartShipIds → คิดแบบกล่อง
+  return ids.some(id=>shipSize(id)==='box')?SHIP_FEE.box:SHIP_FEE.sachet}
 
 function renderCart(){
   const c=$('#cart');c.replaceChildren();
