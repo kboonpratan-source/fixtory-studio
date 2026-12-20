@@ -381,6 +381,24 @@ const SHIP_SIZE={
   towelcocoa:'box','towel-cocoa':'box',towelsanta:'box','towel-santa':'box',
   sipbuddy:'box',shophouse:'box',nightlight:'box'};
 function shipSize(id){return SHIP_SIZE[id]||'box'}
+// กันขาดทุนค่าส่ง (AU 20 ธ.ค. 2569): น้ำหนักรวมทั้งตะกร้าเกิน 1 กก. บวก ฿20 ต่อทุก 1 กก. ที่เกิน (เศษปัดขึ้น: 1.01–2.00 กก. +20 · 2.01–3.00 +40 …)
+// SHIP_WEIGHT_G = น้ำหนักแพ็กแล้วต่อชิ้นโดยประมาณ (กรัม) — ประมาณจากกรัมเส้นในทะเบียนสินค้า + ห่วง/อะไหล่ + แพ็ก (ซอง ~+20 g · กล่อง ~+150 g)
+// AU ชั่งจริงแล้วแก้ตัวเลขที่นี่ได้เลย · id ที่ไม่อยู่ในตาราง: ซอง 100 g / กล่อง 400 g · ถ้าอนาคตแคตตาล็อกมีช่อง shipWeight ให้ใช้ค่านั้นแทน
+const SHIP_OVER_G=1000,SHIP_STEP_G=1000,SHIP_STEP_FEE=20;
+const SHIP_WEIGHT_DEFAULT={sachet:100,box:400};
+const SHIP_WEIGHT_G={
+  // ซอง
+  keycap:40,letter:40,
+  oilsleeve:45,'oilsleeve-m':45,'oilsleeve-short':40,
+  namepop:45,xmasorn:60,switchframe:55,minivase:30,
+  // clips · snack · shelfclicker ยังไม่รู้น้ำหนัก → ซอง 100 g
+  // กล่อง
+  snowtree:300,gingerhouse:470,peppermint:330,towelcocoa:510,'towel-cocoa':510,nightlight:260
+  // phapchoo · towelsanta · sipbuddy · shophouse · santa-stand ยังไม่รู้น้ำหนัก → กล่อง 400 g
+};
+// ขวดยาที่ลูกค้าติ๊ก "รับขวดยาด้วย" (แก้ว + น้ำยา โดยประมาณ)
+const SHIP_BOTTLE_G={oilsleeve:30,'oilsleeve-m':20,'oilsleeve-short':15};
+function shipWeight(id){const w=SHIP_WEIGHT_G[id];return w>0?w:SHIP_WEIGHT_DEFAULT[shipSize(id)]}
 const MAX_PIECES=10;      // มากกว่านี้ให้ติดต่อร้าน
 const THAI_PROVINCES=["กรุงเทพมหานคร","กระบี่","กาญจนบุรี","กาฬสินธุ์","กำแพงเพชร","ขอนแก่น","จันทบุรี","ฉะเชิงเทรา","ชลบุรี","ชัยนาท","ชัยภูมิ","ชุมพร","เชียงราย","เชียงใหม่","ตรัง","ตราด","ตาก","นครนายก","นครปฐม","นครพนม","นครราชสีมา","นครศรีธรรมราช","นครสวรรค์","นนทบุรี","นราธิวาส","น่าน","บึงกาฬ","บุรีรัมย์","ปทุมธานี","ประจวบคีรีขันธ์","ปราจีนบุรี","ปัตตานี","พระนครศรีอยุธยา","พะเยา","พังงา","พัทลุง","พิจิตร","พิษณุโลก","เพชรบุรี","เพชรบูรณ์","แพร่","ภูเก็ต","มหาสารคาม","มุกดาหาร","แม่ฮ่องสอน","ยโสธร","ยะลา","ร้อยเอ็ด","ระนอง","ระยอง","ราชบุรี","ลพบุรี","ลำปาง","ลำพูน","เลย","ศรีสะเกษ","สกลนคร","สงขลา","สตูล","สมุทรปราการ","สมุทรสงคราม","สมุทรสาคร","สระแก้ว","สระบุรี","สิงห์บุรี","สุโขทัย","สุพรรณบุรี","สุราษฎร์ธานี","สุรินทร์","หนองคาย","หนองบัวลำภู","อ่างทอง","อำนาจเจริญ","อุดรธานี","อุตรดิตถ์","อุทัยธานี","อุบลราชธานี"];
 
@@ -1551,11 +1569,23 @@ function cartShipIds(){ // id สินค้าทุกชนิดที่�
   // Mini Snack Clicker (web/snack-clicker) ใช้ id ซีรีส์ — ยังไม่มีบน main จึงเช็ก typeof
   if(typeof clkCart!=='undefined')clkCart.forEach(t=>ids.push((t.S&&t.S.id)||'snack'));
   return ids}
-function shipFee(){
-  if($('#selfDeliver').checked)return 0;
-  if(!lines().length)return 0;
-  const ids=cartShipIds();if(!ids.length)return SHIP_FEE.box;   // ตะกร้าชนิดใหม่ที่ยังไม่อยู่ใน cartShipIds → คิดแบบกล่อง
-  return ids.some(id=>shipSize(id)==='box')?SHIP_FEE.box:SHIP_FEE.sachet}
+function cartShipPieces(){ // [{id,qty,g}] ทุกชิ้นในตะกร้า (ใช้คิดน้ำหนัก) · g = กรัมเพิ่มต่อชิ้น (เช่น ขวดยา)
+  const out=[];const add=(id,qty,g)=>{if(qty>0)out.push({id,qty,g:g||0})};
+  add('phapchoo',pcCount());add('sipbuddy',sbCount());add('clips',clCount());add('letter',letterCart.length);add('switchframe',sfCount());
+  add('santa-stand',santaCart.length);add('namepop',npCount());add('xmasorn',xmCount());add('snowtree',stCount());add('keycap',kcCart.length);
+  osCart.forEach(t=>add(t.id,t.qty,t.bottle?(SHIP_BOTTLE_G[t.id]||0):0));fixCart.forEach(t=>add(t.id,t.qty));
+  if(typeof clkCart!=='undefined')clkCart.forEach(t=>add((t.S&&t.S.id)||'snack',t.qty||1));
+  return out}
+function cartWeightG(){return cartShipPieces().reduce((a,p)=>a+(shipWeight(p.id)+p.g)*p.qty,0)}
+function shipInfo(){ // {fee,base,extra,grams}
+  if($('#selfDeliver').checked||!lines().length)return {fee:0,base:0,extra:0,grams:0};
+  const ids=cartShipIds();
+  const base=!ids.length||ids.some(id=>shipSize(id)==='box')?SHIP_FEE.box:SHIP_FEE.sachet;   // ตะกร้าชนิดใหม่ที่ยังไม่อยู่ใน cartShipIds → คิดแบบกล่อง
+  const grams=cartWeightG();
+  const extra=grams>SHIP_OVER_G?Math.ceil((grams-SHIP_OVER_G)/SHIP_STEP_G)*SHIP_STEP_FEE:0;
+  return {fee:base+extra,base,extra,grams}}
+function shipFee(){return shipInfo().fee}
+function shipLabel(sf){if(!sf)return 'ไม่มี';return fmt(sf)+(shipInfo().extra?' (น้ำหนักเกิน 1 กก.)':'')}
 
 const CART_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>';
 const saleQ=(pre)=>saleRef?pre+'sale='+encodeURIComponent(saleRef):'';
@@ -1575,7 +1605,7 @@ function cartChrome(st,sf){   // ปุ่มล่างจอ + สรุป�
   const pics=lines().slice(0,12).map(it=>{const p=it._pic;return p&&p.src?el('img',{src:p.src,alt:'',style:'width:44px;height:44px;object-fit:cover;border-radius:8px;background:var(--sunk)'}):null}).filter(Boolean);
   ms.replaceChildren(pics.length?el('div',{class:'mthumbs'},pics):'',
     el('div',{class:'mrow'},el('span',{},'สินค้า '+n+' ชิ้น'),el('span',{},fmt(st))),
-    el('div',{class:'mrow'},el('span',{},'ค่าจัดส่ง'),el('span',{},sf?fmt(sf):'ไม่มี')),
+    el('div',{class:'mrow'},el('span',{},'ค่าจัดส่ง'),el('span',{},shipLabel(sf))),
     el('div',{class:'mrow grand'},el('span',{},'ยอดรวม'),el('span',{},fmt(st+sf))),
     el('div',{style:'margin-top:8px'},el('button',{type:'button',class:'edit',onclick:()=>goCart()},'ดู / แก้ไขตะกร้า')));
 }
@@ -1645,7 +1675,7 @@ function renderCart(){
       el('div',{class:'hint',style:'margin:0'},KC_COLS[k.col].name+' · เคส'+k.caseColor+' · สาย '+KC_STRAPS[k.strap].label+' · '+(k.orient==='vertical'?'แนวตั้ง':'แนวนอน')),th),
     el('div',{style:'white-space:nowrap'},fmt(kcPrice(k.chars.length)),el('span',{class:'acts'},editA('kc',kcEncode(k),1),el('button',{type:'button',class:'x',onclick:()=>{kcCart.splice(i,1);kcSave();renderCart()}},'ลบ')))))});
   const st=subtotal(),sf=shipFee();
-  $('#sum').replaceChildren(...(st?[el('div',{},el('span',{},'ค่าสินค้า'),el('span',{},fmt(st))),el('div',{},el('span',{},'ค่าจัดส่ง'),el('span',{},sf?fmt(sf):'ไม่มี')),el('div',{class:'grand'},el('span',{},'ยอดรวม'),el('span',{},fmt(st+sf)))]:[]));
+  $('#sum').replaceChildren(...(st?[el('div',{},el('span',{},'ค่าสินค้า'),el('span',{},fmt(st))),el('div',{},el('span',{},'ค่าจัดส่ง'),el('span',{},shipLabel(sf))),el('div',{class:'grand'},el('span',{},'ยอดรวม'),el('span',{},fmt(st+sf)))]:[]));
   $('#barTotal').textContent=fmt(st+sf);
   cartChrome(st,sf);
 }
@@ -1747,13 +1777,13 @@ $('#submitBtn').addEventListener('click',async()=>{
     if(!/^\d{5}$/.test(zip)){showErr('กรุณากรอกรหัสไปรษณีย์ 5 หลัก');$('#cZip').focus();return}
     if(!house){showErr('กรุณากรอกบ้านเลขที่ ถนน');$('#cAddr').focus();return}
   }
-  const st=subtotal(),sf=shipFee(),gt=st+sf;
+  const st=subtotal(),si=shipInfo(),sf=si.fee,gt=st+sf;   // sf = ค่าส่งสุดท้าย (ฐาน 35/50 + บวกน้ำหนักเกิน 1 กก.)
   const payload={customerName:name,customerPhone:phone,customerNote:$('#cNote').value.trim(),
     shippingAddress:addr,shippingProvince:self?'':prov,shippingPostcode:self?'':zip,selfDeliver:self,
     items:items,price:st+' บาท',shippingFeeValue:sf,shippingFeeText:sf?sf+' บาท':'ไม่มี (นัดรับ)',grandTotalValue:gt,grandTotalText:gt+' บาท',
     saleRef:saleRef,source:'catalog'};
   const btn=$('#submitBtn');btn.disabled=true;btn.textContent='กำลังส่ง…';
-  const order={no:undefined,date:new Date(),name,phone,addr,prov,zip,self,items,st,sf,gt};
+  const order={no:undefined,date:new Date(),name,phone,addr,prov,zip,self,items,st,sf,sx:si.extra,gt};
   try{const c=await drawSummary(order);payload.orderImageBase64=c.toDataURL('image/png').split(',')[1]}catch(e){}
   let res=null,data=null;
   try{res=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)})}
@@ -1857,7 +1887,7 @@ async function drawSummary(o){
     y+=22});
   g.beginPath();g.moveTo(P,y-10);g.lineTo(W-P,y-10);g.stroke();y+=40;
   const kv=(k,v,big)=>{g.font=(big?'600 36px ':'28px ')+F;g.fillStyle=big?'#2C2420':'#76665C';g.fillText(k,P,y);g.textAlign='right';g.fillStyle=big?'#A9572F':'#2C2420';g.fillText(v,W-P,y);g.textAlign='left';y+=big?60:44};
-  kv('ค่าสินค้า',fmt(o.st));kv('ค่าจัดส่ง',o.sf?fmt(o.sf):'ไม่มี (นัดรับ)');kv('ยอดที่ต้องโอน',fmt(o.gt),true);y+=20;
+  kv('ค่าสินค้า',fmt(o.st));kv('ค่าจัดส่ง',o.sf?fmt(o.sf)+(o.sx?' (น้ำหนักเกิน 1 กก.)':''):'ไม่มี (นัดรับ)');kv('ยอดที่ต้องโอน',fmt(o.gt),true);y+=20;
   g.fillStyle='#F5E8DC';g.fillRect(P,y,W-2*P,96);g.font='24px '+F;g.fillStyle='#2C2420';
   g.fillText('โอนแล้ว ส่งสลิป + รูปนี้ ทาง TikTok / Facebook: fixtory.studio',P+24,y+40);g.fillText('หรือโทร 081-336-8232',P+24,y+76);
   return c;
