@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("fx-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>สรุปค่าคอม · Fixtory Studio</title>
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1EB;--surface:#fff;--sunk:#F3ECE4;--ink:#2C2420;--muted:#7A6E66;--faint:#A89D94;--line:#E6DDD3;--accent:#C4704B;--accent-soft:#F5E3D8;--on-accent:#fff;--bad:#b3261e;--ok:#23683d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#3d342e;--accent:#e08a62;--accent-soft:#3a2a21;--on-accent:#1d1916;--bad:#ff8a80;--ok:#8fd3a5}}
+:root[data-theme="dark"]{--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#3d342e;--accent:#e08a62;--accent-soft:#3a2a21;--on-accent:#1d1916;--bad:#ff8a80;--ok:#8fd3a5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top a{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}.top h1{font-size:22px;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 4px}.hint{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.6}
+.pay{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.pay .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pay .hd b{font-size:16px}.pay .due{font-size:22px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums}
+.rw{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:13.5px;font-variant-numeric:tabular-nums}.rw span:first-child{color:var(--muted)}
+.ords{font-size:12px;color:var(--faint);overflow-wrap:anywhere;margin:6px 0 8px}
+button{font:inherit;font-weight:600;font-size:13.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer}
+button.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+.ok{color:var(--ok);font-size:13px}.ok.bad{color:var(--bad)}
+.mnav{display:flex;align-items:center;gap:8px;margin:2px 0 10px}.mnav b{flex:1;text-align:center}
+.mnav button{width:34px;height:34px;padding:0;font-size:16px}
+.tbl{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12.5px;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:12px}
+tfoot td{font-weight:800;border-bottom:none}
+.chip{display:inline-block;border-radius:99px;padding:0 8px;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+.alert{background:#fdf0d5;color:#6b4700;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;margin-bottom:12px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .alert{background:#3a2f17;color:#f0c674}}
+:root[data-theme="dark"] .alert{background:#3a2f17;color:#f0c674}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="admin.html">← หลังร้าน</a><h1>สรุปค่าคอมตัวแทน</h1></div>
+  <div id="app"><section class="card"><p class="empty">กำลังโหลด…</p></section></div>
+</div>
+<script src="pgroup.js?v=1"></script>
+<script src="commission.js?v=1"></script>
+<script>
+const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const baht=n=>'฿'+Math.round(n).toLocaleString('th-TH');
+const C=FxComm,K=FX_COMM,pct=C.fmtRate;
+const KEY=(()=>{try{return localStorage.getItem('fxLabelKey')||''}catch(e){return''}})();
+const NOW=C.monthOf(new Date());
+let ROWS=[],HAS_ROUND=false,SRC='',VIEW=NOW,ASK=null;
+function shift(m,n){const[y,mo]=m.split('-').map(Number);const d=new Date(Date.UTC(y,mo-1+n,1));return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')}
+
+async function load(){
+  if(!KEY){$('#app').innerHTML='<section class="card"><p class="empty">เข้าสู่ระบบที่หน้า <a href="admin.html" style="color:var(--accent)">หลังร้าน</a> ก่อน</p></section>';return}
+  let r=null;
+  // 1) ข้อมูลจาก TierCommission.gs (มีรอบจ่ายค่าคอม) · 2) ถ้ายังไม่ได้ติดตั้ง ใช้ข้อมูลหลังร้านเดิม (?dash=1)
+  try{r=await (await fetch(GAS_URL+'?tier=1&all=1&key='+encodeURIComponent(KEY)+'&t='+Date.now())).json()}catch(e){}
+  if(r&&r.result==='success'){SRC='tier';HAS_ROUND=!!r.hasRound;ROWS=r.rows.map(x=>Object.assign({},x,{col:x.kc?'1':''}))}
+  else{
+    r=null;try{r=await (await fetch(GAS_URL+'?dash=1&key='+encodeURIComponent(KEY)+'&t='+Date.now())).json()}catch(e){}
+    if(!r||r.result!=='success'){$('#app').innerHTML='<section class="card"><p class="empty">ดึงข้อมูลไม่ได้ — ลองเข้าสู่ระบบที่หน้าหลังร้านใหม่</p></section>';return}
+    SRC='dash';ROWS=(r.rows||[]).filter(x=>x.sale).map(x=>Object.assign({},x,{round:x.round||x.payout||''}));HAS_ROUND=ROWS.some(x=>x.round);
+  }
+  render();
+}
+
+// งวดที่ถึงรอบจ่าย: เดือนก่อนเดือนนี้ · ยอดก่อน START รวมเป็นก้อนเดียวต่อคน (10% เดิม ปัดเศษครั้งเดียวเหมือนหน้าเดิม)
+function payables(){
+  const G=C.groupBySaleMonth(ROWS),out={};
+  Object.values(G).forEach(g=>{
+    if(g.month>=NOW)return;
+    const old=!C.isTiered(g.month),k=g.sale+'|'+(old?'old':g.month);
+    const o=out[k]=out[k]||{sale:g.sale,month:old?'old':g.month,ok:[]};o.ok.push(...g.ok);
+  });
+  return Object.values(out).map(o=>{
+    const unpaid=o.ok.filter(x=>!x.round);
+    if(o.month==='old'){const s=unpaid.reduce((a,x)=>a+x.price,0);return Object.assign(o,{unpaid,c:C.calc(unpaid,shift(K.START,-1)),due:Math.round(s*K.OLD_RATE),paid:0})}
+    const d=C.due({sale:o.sale,month:o.month,ok:o.ok});return Object.assign(o,{unpaid,c:d.all,due:d.due,paid:d.paid});
+  }).filter(o=>o.unpaid.length&&o.due>0).sort((a,b)=>a.month.localeCompare(b.month)||b.due-a.due);
+}
+
+function partsTxt(c){
+  if(!c.tiered)return `<div class="rw"><span>${pct(K.OLD_RATE)} ของยอด ${baht(c.base)}</span><span>${baht(c.commBase)}</span></div>`;
+  return c.parts.filter(p=>p.amt).map(p=>`<div class="rw"><span>ขั้น ${p.i+1} · ${pct(p.rate)} × ${baht(p.amt)}</span><span>${baht(p.comm)}</span></div>`).join('')+
+    (c.exc?`<div class="rw"><span>ราคาพิเศษ ${pct(K.EXCEPT_RATE)} × ${baht(c.exc)}</span><span>${baht(c.commExc)}</span></div>`:'');
+}
+
+function render(){
+  let h='';
+  if(SRC==='dash')h+=`<div class="alert">ยังไม่ได้ติดตั้งไฟล์เสริม TierCommission.gs — ตัวเลขค่าคอมถูกต้อง แต่หน้านี้ยังไม่รู้ว่าออเดอร์ไหนโอนค่าคอมไปแล้ว${HAS_ROUND?'':' (ทุกงวดจะขึ้นเป็นรอโอน)'}</div>`;
+  const P=HAS_ROUND?payables():[],tot=P.reduce((a,o)=>a+o.due,0);
+  if(!HAS_ROUND)h+=`<section class="card"><h2>ต้องโอนรอบนี้</h2><p class="hint">ยังไม่รู้ว่าออเดอร์ไหนโอนค่าคอมแล้ว — ดูตารางรายเดือนด้านล่าง (เดือนที่ปิดแล้ว) แล้วบันทึกการโอนที่ <a href="${esc(GAS_URL+'?report=commission&key='+encodeURIComponent(KEY))}" target="_blank" rel="noopener" style="color:var(--accent)">หน้าสรุปแบบเดิม</a></p></section>`;
+  else h+=`<section class="card"><h2>ต้องโอนรอบนี้ ${P.length?`· ${baht(tot)}`:''}</h2><p class="hint">ยอดเดือนที่ปิดแล้ว (ก่อน${esc(C.monthLabel(NOW,true))}) ที่จ่ายเงิน + จัดส่งแล้ว และยังไม่บันทึกว่าโอน · โอนแล้วกดบันทึกในการ์ดของคนนั้น</p>`+
+    (P.length?P.map((o,i)=>{
+      const nos=[...new Set(o.unpaid.map(x=>x.no))];
+      return `<div class="pay"><div class="hd"><b>${esc(o.sale)} <span class="chip">${o.month==='old'?`ยอดก่อน ${esc(C.monthLabel(K.START))} · ${pct(K.OLD_RATE)} เดิม`:esc(C.monthLabel(o.month))+(o.c.tiered?` · ขั้น ${o.c.tier+1}`:'')}</span></b><span class="due">${baht(o.due)}</span></div>
+        ${o.month==='old'?`<div class="rw"><span>${pct(K.OLD_RATE)} × ${baht(o.c.base)} (ยังไม่โอน)</span><span>${baht(o.due)}</span></div>`:partsTxt(o.c)+(o.paid?`<div class="rw"><span>ค่าคอมทั้งเดือน ${baht(o.c.total)} − โอนไปแล้ว</span><span>−${baht(o.paid)}</span></div>`:'')}
+        <div class="ords">${nos.length} ออเดอร์: ${esc(nos.join(', '))}</div>
+        <div>${ASK===i?`<button type="button" class="pri" data-go="${i}">ยืนยัน โอน ${baht(o.due)} ให้ ${esc(o.sale)} แล้ว</button> <button type="button" data-no>ไม่</button>`:`<button type="button" data-ask="${i}">บันทึกว่าโอนแล้ว</button>`} <span class="ok" id="m${i}"></span></div></div>`}).join('')
+    :'<p class="empty">ไม่มียอดค้างโอน</p>')+`</section>`;
+
+  // ตารางรายเดือน
+  const G=C.groupBySaleMonth(ROWS),list=Object.values(G).filter(g=>g.month===VIEW).map(g=>({g,c:C.calc(g.ok,VIEW),live:g.rows.filter(x=>!C.countable(x)&&x.status!=='ยกเลิก'&&x.pay!=='ยกเลิก').reduce((a,x)=>a+x.price,0)})).sort((a,b)=>b.c.total-a.c.total||b.live-a.live);
+  const first=ROWS.map(x=>C.monthOf(x.d)).filter(Boolean).sort()[0]||NOW,tiered=C.isTiered(VIEW);
+  h+=`<section class="card"><h2>ยอดรายเดือนต่อตัวแทน</h2><p class="hint">${VIEW===NOW?'เดือนนี้ยังไม่ปิด — เป็นค่าคอมประมาณการ':'เดือนที่ปิดแล้ว'} · ${tiered?`คิดแบบขั้น ${K.TIERS.map(t=>pct(t.rate)).join('/')} (เส้น ${K.TIERS.slice(0,-1).map(t=>baht(t.upTo)).join(' · ')})`:`คิด ${pct(K.OLD_RATE)} เดิม`}</p>
+    <div class="mnav"><button type="button" id="prev"${VIEW<=first?' disabled':''} aria-label="เดือนก่อน">‹</button><b>${esc(C.monthLabel(VIEW,true))}</b><button type="button" id="next"${VIEW>=NOW?' disabled':''} aria-label="เดือนถัดไป">›</button></div>`+
+    (list.length?`<div class="tbl"><table><thead><tr><th>ตัวแทน</th><th class="num">ยอดนับค่าคอม</th><th>ขั้น</th><th class="num">ค่าคอม</th></tr></thead><tbody>`+
+      list.map(({g,c,live})=>`<tr><td>${esc(g.sale)}${live?`<small>รอจ่าย/รอส่ง ${baht(live)}</small>`:''}</td><td class="num">${baht(c.base+c.exc)}${c.exc?`<small>ราคาพิเศษ ${baht(c.exc)}</small>`:''}</td><td>${tiered?`<span class="chip">${c.tier+1} · ${pct(c.rate)}</span>${c.toNext>0?`<small>ขาด ${baht(c.toNext)}</small>`:''}`:pct(K.OLD_RATE)}</td><td class="num"><b>${baht(c.total)}</b></td></tr>`).join('')+
+      `</tbody><tfoot><tr><td>รวม</td><td class="num">${baht(list.reduce((a,x)=>a+x.c.base+x.c.exc,0))}</td><td></td><td class="num">${baht(list.reduce((a,x)=>a+x.c.total,0))}</td></tr></tfoot></table></div>`
+    :'<p class="empty">ไม่มียอดตัวแทนในเดือนนี้</p>')+`</section>`;
+  h+=`<p class="hint">เปลี่ยนเส้น/เรต/รายการราคาพิเศษ: ไฟล์ commission.js (ที่เดียว) · <a href="${esc(GAS_URL+'?report=commission&key='+encodeURIComponent(KEY))}" target="_blank" rel="noopener" style="color:var(--accent)">หน้าสรุปแบบเดิม (10%)</a></p>`;
+  $('#app').innerHTML=h;
+  $('#prev').onclick=()=>{VIEW=shift(VIEW,-1);render()};$('#next').onclick=()=>{VIEW=shift(VIEW,1);render()};
+  document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{ASK=+b.dataset.ask;render()});
+  document.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{ASK=null;render()});
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>markPaid(P[+b.dataset.go],b,$('#m'+b.dataset.go)));
+}
+
+async function markPaid(o,btn,msg){
+  btn.disabled=true;msg.className='ok';msg.textContent='กำลังบันทึก…';
+  const nos=[...new Set(o.unpaid.map(x=>x.no))];let r=null;
+  try{r=await (await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'markCommissionPaid',key:KEY,orderNumbers:nos})})).json()}catch(e){}
+  if(r&&r.result==='success'){const lb=r.payoutLabel||'บันทึกแล้ว';ROWS.forEach(x=>{if(nos.includes(x.no))x.round=lb});ASK=null;render()}
+  else{btn.disabled=false;msg.className='ok bad';msg.textContent='บันทึกไม่สำเร็จ'+(r&&r.message?': '+r.message:'')+' — ใช้หน้าสรุปแบบเดิมแทนได้'}
+}
+load();
+</script>
+<script src="nav.js?v=10"></script>
+</body>
+</html>
