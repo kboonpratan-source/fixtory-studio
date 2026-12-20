@@ -127,6 +127,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
 @media (max-width: 380px) { .lin label { width: 52px; } .lin input { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+<script src="cart.js?v=20261220" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -454,7 +455,7 @@ function npLabel(d){return 'NAME POP '+NP_TYPES[d.t]+' Ø'+d.s+'0 มม. · '+d
     // type
     var ty = $('types'); ty.textContent = '';
     ['k', 'm', 'g'].forEach(function (t) {
-      ty.append(el('button', { type: 'button', class: 'opt', 'aria-pressed': String(d.t === t), onclick: function () { d.t = t; render(); }, html: typeIcon(t) + '<b>' + NP_TYPES[t] + '</b><span>' + (t === 'g' ? '฿159 · Ø40 เท่านั้น' : 'เริ่ม ฿99') + '</span>' }));
+      ty.append(el('button', { type: 'button', class: 'opt', 'aria-pressed': String(d.t === t), onclick: function () { d.t = t; render(); }, html: typeIcon(t) + '<b>' + NP_TYPES[t] + '</b><span>' + (t === 'g' ? '฿159 · Ø40 เท่านั้น' : '฿99–฿149') + '</span>' }));
     });
     // size
     var sz = $('sizes'); sz.textContent = '';
