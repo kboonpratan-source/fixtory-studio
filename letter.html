@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://fixtory-studio.pages.dev/cat/letter-social.jpg?v=20261218b"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350">
 <link rel="icon" href="icons/icon-192.png">
 </head>
-<body>
+<body data-fx-stage="fill">
 <!--
 Open-source fonts embedded below (Prompt, Mali and Kanit: Thai characters only, unmodified outlines; Russo One: complete):
   Prompt  - Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)
@@ -261,6 +261,18 @@ body.bulk .panel .step.bulk-only > .hint, body.bulk .panel .step.bulk-only > .co
 .rlb .rn { right: 12px; top: 50%; margin-top: -22px; }
 .rlb .rc { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); text-align: center; color: rgba(255,255,255,.88); font-size: 14px; padding: 0 16px; }
 @media (hover: none), (max-width: 600px) { .rlb .rp, .rlb .rn { display: none; } }
+/* ---- หัว + ภาพ 3 มิติค้างจอ (stickyhead.js ห่อ .viz + .summary เป็น .fx-side) ----
+   861–1099px (และจอกว้างแต่เตี้ยกว่า 640px): คอลัมน์ซ้าย = ภาพ + ราคา/ปุ่มสั่ง ติดจอใต้หัว · ขวา = ชื่อ/Font/ตัวอักษร แล้วต่อด้วยสี
+   ≥1100px: คง 3 คอลัมน์เดิม (ภาพ | ขั้นตอน+ราคา | สี) · ภาพติดจอใต้หัว สูงพอดีจอที่เหลือ */
+@media (min-width: 861px) {
+  body .app.fx-has-side { grid-template-areas: "side panel" "side col" !important; grid-template-rows: auto 1fr !important; }
+}
+@media (min-width: 1100px) and (min-height: 640px) {
+  body .app.fx-has-side { grid-template-areas: "viz panel col" "viz sum col" !important; grid-template-rows: auto 1fr !important; }
+  .app > .fx-side { display: contents; }
+  .app .viz { position: sticky; top: calc(var(--fx-hdr, 0px) + 12px); height: calc(100vh - var(--fx-hdr, 0px) - 24px); }
+  .app .viz .stage { height: auto; flex: 1 1 auto; min-height: 360px; }
+}
 </style>
 
 <div class="wrap">
@@ -1997,6 +2009,6 @@ body.bulk .panel .step.bulk-only > .hint, body.bulk .panel .step.bulk-only > .co
   else window.addEventListener('load', tryBoot);
 })();
 </script>
-
+<script src="stickyhead.js"></script>
 </body>
 </html>
