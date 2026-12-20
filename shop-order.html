@@ -1490,10 +1490,13 @@ function cartShipIds(){ // id สินค้าทุกชนิดที่�
   add(pcCart,'phapchoo');add(sbCart,'sipbuddy');add(clCart,'clips');add(letterCart,'letter');add(sfCart,'switchframe');
   add(santaCart,'santa-stand');add(npCart,'namepop');add(xmCart,'xmasorn');add(stCart,'snowtree');add(kcCart,'keycap');
   osCart.forEach(t=>ids.push(t.id));fixCart.forEach(t=>ids.push(t.id));
+  // Mini Snack Clicker (web/snack-clicker) ใช้ id ซีรีส์ — ยังไม่มีบน main จึงเช็ก typeof
+  if(typeof clkCart!=='undefined')clkCart.forEach(t=>ids.push((t.S&&t.S.id)||'snack'));
   return ids}
 function shipFee(){
   if($('#selfDeliver').checked)return 0;
-  const ids=cartShipIds();if(!ids.length)return 0;
+  if(!lines().length)return 0;
+  const ids=cartShipIds();if(!ids.length)return SHIP_FEE.box;   // ตะกร้าชนิดใหม่ที่ยังไม่อยู่ใน cartShipIds → คิดแบบกล่อง
   return ids.some(id=>shipSize(id)==='box')?SHIP_FEE.box:SHIP_FEE.sachet}
 
 function renderCart(){
