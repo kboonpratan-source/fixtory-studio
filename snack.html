@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ร่าง: ยังไม่เปิดขาย · ห้ามลิงก์จากหน้าอื่น · noindex จนกว่า AU สั่งเปิด -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="เลือกขนมจิ๋วที่ชอบ แล้วเลือกฐาน ได้พวงกุญแจขนมจิ๋วกดได้มีเสียงคลิก · Fixtory Studio">
+<link rel="icon" href="icons/icon-192.png">
+<title>Mini Snack Clicker · พวงกุญแจขนมจิ๋ว | Fixtory Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Prompt:wght@400;500;600&display=swap">
+<style>
+/* Layout ตาม keycap.html: พื้นครีม สีส้มอิฐ · ภาพชุดด้านบน (sticky บนมือถือ) · ขั้นเลือกขนม → เลือกฐาน · สรุปราคาท้าย */
+:root {
+  --bg: #FAF8F4; --surface: #FFFFFF; --sunk: #F5E8DC; --ink: #2C2420; --muted: #6F6056; --line: #EDE2D6;
+  --accent: #C4714A; --accent-text: #A9572F; --accent-ink: #FFFFFF; --ok: #4E6B3A;
+  --stage: #EFE4D8; --cell: #FBF7F0;
+  --shadow: 0 1px 2px rgba(44,36,32,.06), 0 8px 24px -12px rgba(44,36,32,.22);
+  --f-display: "DM Serif Display", "Prompt", Georgia, serif;
+  --f-body: "DM Sans", "Prompt", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1B1613; --surface: #26201C; --sunk: #322822; --ink: #F5E8DC; --muted: #BFAE9F; --line: #3A302A;
+  --accent: #E08A60; --accent-text: #EFA07A; --accent-ink: #1B1613; --ok: #A7C48A; --stage: #2A231F;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1B1613; --surface: #26201C; --sunk: #322822; --ink: #F5E8DC; --muted: #BFAE9F; --line: #3A302A;
+  --accent: #E08A60; --accent-text: #EFA07A; --accent-ink: #1B1613; --ok: #A7C48A; --stage: #2A231F;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -14px rgba(0,0,0,.6); color-scheme: dark }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-direction: column; gap: 4px; }
+.brand { display: flex; align-items: center; gap: 8px; font-family: var(--f-display); letter-spacing: .1em; text-transform: uppercase; font-size: 15px; }
+.brand svg { width: 18px; height: 26px; display: block; }
+.brand em { font-style: normal; color: var(--accent); }
+h1 { margin: 6px 0 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; color: var(--accent-text); text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.facts b { color: var(--ink); font-weight: 600; }
+
+.app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-areas: "side panel"; gap: 20px; align-items: start; }
+/* หัวหน้า (ชื่อ + คำโปรย + แถบข้อมูล) ค้างบนจอ: stickyhead.js (--fx-hdr = ความสูงหัวตอนค้าง)
+   จอกว้าง: คอลัมน์ซ้ายทั้งก้อน (ภาพชุด + สรุปราคา/ปุ่มสั่งซื้อ) ติดจอใต้หัว ขณะเลื่อนรายการขนมทางขวา
+   ถ้าจอเตี้ย snack.js ย่อภาพชุด (fitSide) · รายการหลายชุดเลื่อนในกล่องเอง ปุ่มสั่งซื้อไม่หลุดจอ */
+.side { grid-area: side; min-width: 0; display: flex; flex-direction: column; gap: 16px; position: sticky; top: calc(var(--fx-hdr, 0px) + 12px); max-height: calc(100vh - var(--fx-hdr, 0px) - 24px); max-height: calc(100dvh - var(--fx-hdr, 0px) - 24px); }
+.side > * { flex: none; }
+.side > .summary .lines { max-height: 26vh; overflow-y: auto; overscroll-behavior: contain; }
+.viz { grid-area: viz; min-width: 0; }
+.panel { grid-area: panel; background: var(--surface); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 24px; box-shadow: var(--shadow); min-width: 0; }
+.summary { grid-area: sum; background: var(--surface); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); grid-template-areas: "viz" "panel" "sum"; }
+  .side { display: contents; } .side > .summary .lines { max-height: none; overflow: visible; } }
+
+.pvbox { background: var(--stage); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 12px 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.settabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.settabs button { border: 0; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; min-height: 32px; }
+.settabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
+.settabs button .st { font-size: 11px; margin-left: 4px; }
+.pvnote { font-size: 12px; color: var(--muted); text-align: center; }
+.status { font-size: 14px; font-weight: 600; text-align: center; min-height: 1.5em; }
+.status.need { color: var(--accent-text); }
+.status.ok { color: var(--ok); }
+@media (max-width: 860px) { .viz { position: sticky; top: 0; z-index: 5; } .pvbox { border-radius: 0 0 18px 18px; margin-inline: -16px; padding: 8px 10px 8px; gap: 6px; } }
+
+/* ---- ฐาน (ภาพจำลอง วาดด้วย CSS · แทนด้วยรูปจริงได้ที่ BASES[].img) ---- */
+.kit { position: relative; display: flex; flex-direction: column; align-items: center; }
+.ring { width: calc(var(--c) * .3 + 6px); height: calc(var(--c) * .3 + 6px); border-radius: 50%; border: calc(var(--c) * .03 + 1.5px) solid #CFCFCF; margin-bottom: calc(var(--c) * -.04); position: relative; z-index: 1; }
+.ring::after { content: ""; position: absolute; left: 50%; top: 100%; width: calc(var(--c) * .05 + 1px); height: calc(var(--c) * .08 + 2px); transform: translateX(-50%); background: #BDBDBD; border-radius: 2px; }
+.base { position: relative; padding: calc(var(--c) * .085 + 1px); border-radius: calc(var(--c) * .14 + 2px); display: grid; gap: calc(var(--c) * .06 + 1px); }
+.base.s2 { grid-template-columns: repeat(2, var(--c)); grid-template-rows: var(--c); }
+.base.s4 { grid-template-columns: repeat(2, var(--c)); grid-template-rows: repeat(2, var(--c)); }
+.base .cell { background: var(--cell); border-radius: calc(var(--c) * .08 + 1px); overflow: hidden; display: grid; place-items: center; box-shadow: inset 0 2px 4px rgba(0,0,0,.18); position: relative; }
+.base .cell.big { grid-column: 1 / -1; }
+.base .cell img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; display: block; }
+.base .cell.big img { object-fit: contain; }
+.base .cell.empty { background: repeating-linear-gradient(45deg, #F4EDE3 0 6px, #EFE6DA 6px 12px); color: #A89584; font-size: calc(var(--c) * .2 + 4px); font-weight: 600; }
+/* หน้าตาฐาน: look-box (กล่อง) · look-lid (กล่องฝาใส) · look-basket (ตะกร้าหูหิ้ว) · สีจาก bases[].color */
+.base { background: var(--bc, #D7B48A); box-shadow: inset 0 -4px 0 rgba(0,0,0,.12), 0 6px 14px -6px rgba(0,0,0,.35); }
+.base.look-lid::after { content: ""; position: absolute; inset: 4px; border-radius: 13px; border: 2px solid rgba(255,255,255,.7); background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(255,255,255,0) 45%); pointer-events: none; }
+/* ตะกร้า (หูหิ้ว) */
+.base.look-basket { background: var(--bc) repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 3px, transparent 3px 9px); box-shadow: inset 0 0 0 3px rgba(0,0,0,.12), 0 6px 14px -6px rgba(0,0,0,.35); }
+.handle { position: absolute; left: 18%; right: 18%; top: calc(var(--c) * -.26); height: calc(var(--c) * .4); border: calc(var(--c) * .05 + 1px) solid var(--bc); filter: brightness(.88); border-bottom: 0; border-radius: 999px 999px 0 0; }
+.kit.has-handle .ring { margin-bottom: calc(var(--c) * .16); }
+
+.step { display: flex; flex-direction: column; gap: 10px; }
+.step-t { display: flex; align-items: baseline; gap: 10px; font-weight: 600; font-size: 16px; flex-wrap: wrap; }
+.step-t i { font-style: normal; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--sunk); color: var(--accent-text); font-size: 13px; font-weight: 600; flex: none; }
+.hint { font-size: 13px; color: var(--muted); font-weight: 400; }
+.seg { display: inline-flex; background: var(--bg); border-radius: 999px; padding: 3px; box-shadow: inset 0 0 0 1.5px var(--line); flex-wrap: wrap; }
+.seg button { border: 0; background: none; border-radius: 999px; padding: 6px 14px; font-size: 14px; cursor: pointer; color: var(--muted); min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg button:disabled { opacity: .4; cursor: not-allowed; }
+.seg.scroll { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+.seg.scroll button { flex: none; }
+.q { font: inherit; color: inherit; width: 100%; border: 0; border-radius: 12px; padding: 9px 14px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); min-height: 42px; }
+.q:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.empty-q { color: var(--muted); font-size: 13.5px; grid-column: 1 / -1; padding: 8px 2px; }
+
+.menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); grid-auto-flow: dense; gap: 8px; }
+.tile { border: 0; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 14px; padding: 6px 6px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12.5px; line-height: 1.3; text-align: center; position: relative; }
+.tile.big { grid-column: span 2; }
+.tile .ph { width: 100%; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #fff; }
+.tile.big .ph { aspect-ratio: 2 / 1; }
+.tile .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile.big .ph img { object-fit: contain; }
+.tile .badge { position: absolute; top: 4px; left: 4px; background: var(--ink); color: var(--bg); font-size: 11px; border-radius: 999px; padding: 1px 7px; }
+.tile .n { position: absolute; top: 4px; right: 4px; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 600; border-radius: 999px; min-width: 22px; height: 22px; display: grid; place-items: center; padding: 0 6px; }
+.tile:active { transform: scale(.97); }
+.picked { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 6px; background: var(--sunk); border-radius: 999px; padding: 3px 4px 3px 4px; font-size: 13px; }
+.chip img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.chip button { border: 0; background: var(--surface); width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 1; }
+.notice { background: var(--sunk); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.notice[hidden] { display: none; }
+
+.bases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bopt { border: 0; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 14px; padding: 8px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; line-height: 1.3; }
+.bopt[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--accent); background: var(--sunk); }
+.bopt .bimg { width: 100%; aspect-ratio: 1; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: var(--surface); }
+.bopt .bimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bopt small { color: var(--muted); font-size: 12px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none; min-height: 44px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn.sm { min-height: 34px; padding: 5px 12px; font-size: 13.5px; font-weight: 500; }
+.order-btn { width: 100%; font-size: 16px; padding-block: 12px; }
+.order-btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.price { font-family: var(--f-display); font-size: 34px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.tiers { font-size: 13px; color: var(--muted); }
+.tiers b { color: var(--ink); font-weight: 600; }
+.lines { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.line { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.line .l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.line .need { color: var(--accent-text); font-size: 12.5px; }
+.line .x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 13px; text-decoration: underline; padding: 4px; }
+.lines .tot { font-weight: 600; font-size: 16px; border-top: 1px solid var(--line); padding-top: 6px; }
+.code { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line); border-radius: 8px; padding: 3px 8px; word-break: break-all; user-select: all; }
+.real { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.real img { height: 150px; width: auto; border-radius: 12px; flex: none; display: block; }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 8px; }
+.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--ink); color: var(--bg); border-radius: 999px; padding: 8px 16px; font-size: 14px; z-index: 20; max-width: calc(100% - 32px); text-align: center; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script src="cart.js?v=20261220" defer></script>
+</head>
+<body data-fx-fit="own">
+<div class="wrap">
+  <header>
+    <span class="brand"><svg viewBox="0 0 40 58" aria-hidden="true"><rect x="15.5" y="0" width="9" height="4.5" rx="1.6" fill="#C4714A"/><rect x="18" y="4" width="4" height="3.5" fill="#A85E3B"/><path d="M20 7.5L36 16.5L20 25.5L4 16.5Z" fill="#C97A53"/><path d="M4 16.5L20 25.5V28.5L4 19.5Z" fill="#A85E3B"/><path d="M36 16.5L20 25.5V28.5L36 19.5Z" fill="#B66A43"/><path d="M4 24.0L20 33.0L36 24.0V28.2L20 37.2L4 28.2Z" fill="#B4663F"/><path d="M4 29.2L20 38.2L36 29.2V33.4L20 42.4L4 33.4Z" fill="#9A5737"/><path d="M4 34.4L20 43.4L36 34.4V38.6L20 47.6L4 38.6Z" fill="#7C4830"/><path d="M4 39.6L20 48.6L36 39.6V43.8L20 52.8L4 43.8Z" fill="#5E3A2A"/><path d="M4 44.8L20 53.8L36 44.8V49.0L20 58.0L4 49.0Z" fill="#432D24"/></svg>FIXTORY<em>.STUDIO</em></span>
+    <h1 id="h1">Mini Snack Clicker · พวงกุญแจขนมจิ๋ว</h1>
+    <p class="lede" id="lede">เลือกขนมจิ๋วที่อยากได้ แล้วเลือกฐานใส่ให้เต็มกล่อง ทุกชิ้นกดได้มีเสียงคลิก</p>
+    <div class="facts" id="facts"><span>ได้ <b>ปุ่มขนม + ฐาน + ห่วงพวงกุญแจ</b></span><span>ผลิตภายใน <b>1–3 วันทำการ</b></span><span>Licensed design</span></div>
+  </header>
+
+  <div class="app">
+    <div class="side" id="side">
+    <section class="viz" aria-label="ภาพชุดที่เลือก">
+      <div class="pvbox">
+        <div class="settabs" id="setTabs"></div>
+        <div id="pv"></div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <div class="pvnote">ภาพจำลอง ขนาดและสีจริงอาจต่างเล็กน้อย</div>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="สรุปและสั่งซื้อ">
+      <div class="price-row"><span class="hint" id="setCount"></span><span class="price" id="total">฿0</span></div>
+      <div class="tiers" id="tiers">ช่องละ ฿50 · ฐาน 2 ช่อง <b>฿100</b> · ฐาน 4 ช่อง <b>฿200</b> · รวมฐานและห่วงพวงกุญแจแล้ว · ราคาเดียวทุกฐาน</div>
+      <div class="lines" id="lines"></div>
+      <button type="button" class="btn ghost" id="newSet">+ เพิ่มอีกชุด</button>
+      <a class="btn primary order-btn" id="orderBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">เลือกขนมก่อนสั่ง</a>
+      <div class="hint">รหัสแบบ (สั่งทาง TikTok / Facebook): <span id="codes">—</span></div>
+    </section>
+    </div>
+
+    <section class="panel" aria-label="เลือกขนมและฐาน">
+      <div class="step">
+        <div class="step-t"><i>1</i><span id="pickT">เลือกขนม</span> <span class="hint">แตะเพื่อใส่ · เลือกข้ามหมวดได้</span></div>
+        <input type="search" id="q" class="q" placeholder="ค้นหา" aria-label="ค้นหา" autocomplete="off">
+        <div class="seg scroll" role="group" id="cats"></div>
+        <div class="menu" id="menu"></div>
+        <div class="notice" id="notice" hidden></div>
+        <div class="step-t" style="font-size:14px">ในชุดนี้ <span class="hint" id="slotCnt"></span></div>
+        <div class="picked" id="picked"></div>
+      </div>
+      <div class="step">
+        <div class="step-t"><i>2</i>เลือกฐาน</div>
+        <div class="seg" role="group" id="sizes"></div>
+        <div class="hint" id="sizeHint"></div>
+        <div class="bases" id="bases"></div>
+      </div>
+      <div class="step">
+        <div class="step-t" style="font-size:15px">ตัวอย่างงานจริง</div>
+        <div class="real" id="real"></div>
+      </div>
+    </section>
+
+  </div>
+  <footer>ผลิตและจำหน่ายโดย Fixtory Studio · fixtory.studio · 081-336-8232</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="stickyhead.js"></script>
+<script src="clicker-core.js"></script>
+<script src="snack.js"></script>
+</body>
+</html>

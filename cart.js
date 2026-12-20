@@ -18,7 +18,9 @@
   // ตะกร้าแต่ละชนิดที่หน้า shop-order.html เก็บไว้ (นับจำนวนชิ้นให้ตัวเลขบนไอคอน)
   var KEYS = ['fxPcCart', 'fxSbCart', 'fxClCart', 'fxLetterCart', 'fxSwitchCart', 'fxNpCart', 'fxXmCart', 'fxStCart', 'fxOsCart', 'fxFixCart', 'fxKcCart', 'fxClkCart'];
   function rd(k) { try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
-  function qtyOf(search) { try { var n = parseInt(new URLSearchParams(search).get('qty'), 10); return n > 0 ? Math.min(n, 99) : 1; } catch (e) { return 1; } }
+  function qtyOf(search) {   // จำนวนชิ้นของรายการในคิว (Mini Snack Clicker ส่งหลายชุดเป็น clk=รหัส,รหัส)
+    try { var P = new URLSearchParams(search), c = P.get('clk'), n = parseInt(P.get('qty'), 10); if (c) return Math.min(c.split(',').filter(Boolean).length || 1, 99); return n > 0 ? Math.min(n, 99) : 1; } catch (e) { return 1; }
+  }
   function count() {
     var n = 0;
     KEYS.forEach(function (k) {
@@ -169,7 +171,7 @@
     ob.parentNode.insertBefore(row, ob); row.appendChild(add); row.appendChild(ob);
     ob.removeAttribute('target');   // ซื้อเลย = แท็บเดิม (ตะกร้าเดียวกัน)
     var relabel = function () {
-      var t = ob.textContent, n = t.replace(/^สั่งซื้อแบบนี้/, 'ซื้อเลย').replace(/^สั่งซื้อ(?=$|\s·)/, 'ซื้อเลย');
+      var t = ob.textContent, n = t.replace(/^สั่งซื้อแบบนี้/, 'ซื้อเลย').replace(/^สั่งซื้อ(?=$|\s)/, 'ซื้อเลย');
       if (n !== t) ob.textContent = n;
       add.disabled = ob.getAttribute('aria-disabled') === 'true';
       row.style.display = ob.style.display === 'none' ? 'none' : '';   // หน้าสินค้าที่ยังไม่เปิดขายซ่อนปุ่มสั่ง

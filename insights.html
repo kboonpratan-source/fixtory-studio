@@ -13,15 +13,15 @@
 <style>
 :root{--bg:#F6F1EB;--surface:#fff;--sunk:#F3ECE4;--ink:#2C2420;--muted:#7A6E66;--faint:#A89D94;--line:#E6DDD3;--grid:#EFE8E0;--accent:#C4704B;--on-accent:#fff;--bad:#b3261e;
   --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--bar:#C4704B;
-  --s5:#d6457a;--s6:#7b5bd6;--s7:#0f9bb3;--s8:#b0521f;--s9:#6d8f1f;--s10:#c43d3d;--s0:#9a8f86;
+  --s5:#d6457a;--s6:#7b5bd6;--s7:#0f9bb3;--s8:#b0521f;--s9:#6d8f1f;--s10:#c43d3d;--s11:#a8780f;--s0:#9a8f86;
   --ok:#23683d;--ok-bg:#e3f3e8;--warn:#8a5a12;--warn-bg:#fdf0dc;--info:#1c5cab;--info-bg:#e3eefb}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#433932;--grid:#3a312b;--accent:#e08a62;--on-accent:#1d1916;--bad:#ff8a80;
   --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--bar:#e08a62;
-  --s5:#e86393;--s6:#9a80ef;--s7:#2bb5cc;--s8:#d9773f;--s9:#8fb33a;--s10:#e86060;--s0:#7d726a;
+  --s5:#e86393;--s6:#9a80ef;--s7:#2bb5cc;--s8:#d9773f;--s9:#8fb33a;--s10:#e86060;--s11:#d9a33a;--s0:#7d726a;
   --ok:#8fd3a5;--ok-bg:#1f3527;--warn:#f0c27a;--warn-bg:#3a2d17;--info:#86b6ef;--info-bg:#1b2a3d}}
 :root[data-theme="dark"]{--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#433932;--grid:#3a312b;--accent:#e08a62;--on-accent:#1d1916;--bad:#ff8a80;
   --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--bar:#e08a62;
-  --s5:#e86393;--s6:#9a80ef;--s7:#2bb5cc;--s8:#d9773f;--s9:#8fb33a;--s10:#e86060;--s0:#7d726a;
+  --s5:#e86393;--s6:#9a80ef;--s7:#2bb5cc;--s8:#d9773f;--s9:#8fb33a;--s10:#e86060;--s11:#d9a33a;--s0:#7d726a;
   --ok:#8fd3a5;--ok-bg:#1f3527;--warn:#f0c27a;--warn-bg:#3a2d17;--info:#86b6ef;--info-bg:#1b2a3d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
@@ -122,7 +122,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:10px
   </main>
 </div>
 
-<script src="pgroup.js?v=1"></script>
+<script src="pgroup.js?v=2"></script>
 <script>
 const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
 const $=s=>document.querySelector(s);
@@ -130,7 +130,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const baht=n=>'฿'+Math.round(n).toLocaleString('th-TH');
 const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 // กลุ่มสินค้า (pgroup.js · กฎเดียวกับ review.html) = สีประจำตัวคงที่ ไม่สลับตามอันดับ
-const PCOLOR={oilsleeve:'--s5',letter:'--s6',switchframe:'--s7',namepop:'--s8',xmasorn:'--s10',snowtree:'--s9',phapchoo:'--s1',sip:'--s2',keycap:'--s3',clips:'--s4',other:'--s0'};
+const PCOLOR={oilsleeve:'--s5',letter:'--s6',switchframe:'--s7',namepop:'--s8',xmasorn:'--s10',snowtree:'--s9',phapchoo:'--s1',sip:'--s2',keycap:'--s3',clips:'--s4',snack:'--s11',other:'--s0'};
 const PRODUCTS=PGROUPS.map(G=>({id:G.id,name:G.name,v:PCOLOR[G.id]||'--s0'}));
 const PBY=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
