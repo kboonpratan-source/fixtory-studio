@@ -241,7 +241,7 @@
   function countOf(d) { return d ? d.slip.length + d.ship.length + d.rv.length : 0; }
   function refreshBadge(force) { return loadInbox(force).then(function (d) { bellCnt = countOf(d); paintBell(); return d; }).catch(function () { return null; }); }
   function item(href, emoji, title, sub) { return '<a class="it" href="' + href + '"><i>' + emoji + '</i><span>' + title + '<em>' + sub + '</em></span><small>›</small></a>'; }
-  var PN = { phapchoo: 'น้องพับชู่', sipbuddy: 'Sip Buddy', keycap: 'Alphabet Clicker', clips: 'คลิปหนีบเอกสาร', bloombox: 'Bloom Box' };
+  var PN = { phapchoo: 'น้องพับชู่', sipbuddy: 'Sip Buddy', keycap: 'ABC Clicker', clips: 'คลิปหนีบเอกสาร', bloombox: 'Bloom Box' };
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function renderInbox(d, err) {
     var h = '<div class="pn"><div class="gr"></div><div class="ih"><b>เรื่องที่ต้องจัดการ</b><small>' + (ibAt ? 'อัปเดต ' + new Date(ibAt).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) : '') + '</small><button type="button" id="fxIbRe">รีเฟรช</button></div>';

@@ -180,7 +180,7 @@ function drawLabel(o,S){
   y+=30;g.font=F(700,30);g.fillText(o.items.length&&!o.manual?'รายการสินค้า ('+o.items.length+' ชิ้น)':'รายการสินค้า',M,y);y+=40;
   g.font=F(400,27);const limit=noteTop-10;let shown=0;
   for(const it of o.items){
-    const ls=wrap(g,(o.manual&&o.items.length===1?'':(shown+1)+'. ')+it.name+(it.detail?' — '+it.detail:''),W-2*M-12,2);
+    const ls=wrap(g,(o.manual&&o.items.length===1?'':(shown+1)+'. ')+String(it.name||'').replace(/Alphabet Clicker/gi,'ABC Clicker')+(it.detail?' — '+it.detail:''),W-2*M-12,2);
     if(y+ls.length*34>limit-(shown<o.items.length-1?34:0)){g.font=F(700,27);g.fillText('+ อีก '+(o.items.length-shown)+(o.manual?' รายการ':' ชิ้น (ดูในชีต)'),M+12,y);break}
     ls.forEach(l=>{g.fillText(l,M+12,y);y+=34});shown++;
   }
@@ -275,6 +275,6 @@ KEY=store.get('fxLabelKey');if(KEY)load();else show('login');
 document.querySelectorAll('input[type=password]').forEach(function(i){var w=document.createElement('span');w.className='pw';i.parentNode.insertBefore(w,i);w.appendChild(i);var b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','แสดงรหัส');b.innerHTML=O;w.appendChild(b);
 b.onclick=function(){var s=i.type==='password';i.type=s?'text':'password';b.innerHTML=s?C:O;b.setAttribute('aria-label',s?'ซ่อนรหัส':'แสดงรหัส');i.focus()}})})();</script>
 <script src="qrcode.js"></script>
-<script src="nav.js?v=10"></script>
+<script src="nav.js?v=11"></script>
 </body>
 </html>

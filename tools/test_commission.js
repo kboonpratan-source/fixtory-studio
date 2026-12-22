@@ -24,6 +24,16 @@ const c=FxComm.calc([row(4900),row(35,{product:'Alphabet Clicker ตัวเด
 eq('Alphabet/Letter/กรอบสวิตช์/ราคาส่ง นับยอดปกติ',c.base,5083);eq('ไม่มียอดราคาพิเศษ',c.exc,0);eq('ขึ้นขั้น 2 ได้',c.tier,1);
 eq('ค่าคอม 500 + 83×12% = 509.96 → 510',c.total,510);
 eq('Alphabet ฿35 ไม่ใช่ข้อยกเว้น',FxComm.exceptionOf(row(35,{product:'Alphabet Clicker'})),null);
+// AU 22 ธ.ค.: Alphabet Clicker เปลี่ยนชื่อเป็น ABC Clicker — แถวชื่อเก่า/ใหม่/แถวเก่าช่องสินค้าว่าง ต้องได้กลุ่มเดียวกันและแสดงชื่อใหม่
+const W=ctx.window,KCROWS=[{product:'Alphabet Clicker'},{product:'ABC Clicker'},{product:'',col:'Pastel',letters:['A:ฟ้า']},{product:'',detail:'รหัส KC1.p14v.FIX.012'}];
+for(const r of KCROWS){eq('กลุ่ม keycap: '+JSON.stringify(r),W.pgroupOf(r),'keycap');eq('ชื่อที่แสดง: '+JSON.stringify(r),W.pnameOf(r),'ABC Clicker')}
+eq('ชื่อกลุ่ม',W.PGROUP_NAME.keycap,'ABC Clicker');
+eq('Fixtory Letter สลักชื่อ ABC ไม่ปนกลุ่ม keycap',W.pgroupOf({product:'Fixtory Letter',detail:'ชื่อ "ABC Clicker"'}),'letter');
+for(const m of ['2026-12','2027-01'])eq('ค่าคอมชื่อเก่า = ชื่อใหม่ '+m,FxComm.calc([row(8000,{product:'ABC Clicker'})],m).total,FxComm.calc([row(8000,{product:'Alphabet Clicker'})],m).total);
+// กฎเดียวกันใน review.html และ tools/sold_count.py
+const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+const rv=new RegExp(read('review.html').match(/\[\/([^\/]*)\/i,'keycap'\]/)[1],'i'),sc=new RegExp(read('tools/sold_count.py').match(/\('keycap', r'([^']*)'\)/)[1],'i');
+for(const n of ['Alphabet Clicker','ABC Clicker']){eq('review.html จับ '+n,rv.test(n),true);eq('sold_count.py จับ '+n,sc.test(n),true)}
 // ขวดยา: ไม่นับยอด ไม่มีค่าคอม (หักออกจากแถวก่อนคิด)
 const os=(price,detail,product)=>row(price,{product:product||'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ',detail});
 eq('ปลอกขวด ฿129 + ขวด ฿65 (คำใหม่ "+ ขวดยา ฿65") → ค่าขวด',FxComm.bottleOf(os(194,'ปลอกขวดยาดมลูกกลิ้ง ใส่ชื่อ (ขวดลูกกลิ้ง 8 ซีซี ทรงยาว) · ... + ขวดยา ฿65 ยาน้ำมันตราวังว่าน + แถมจี้ดอกไม้ (สีสุ่ม) · รหัส OS2.l.1234.AOM.b')),65);

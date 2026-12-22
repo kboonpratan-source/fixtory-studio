@@ -24,6 +24,16 @@ HEAD = ('<!doctype html><html lang="th"><head><meta charset="utf-8">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
         '<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>\n')
 
+# (ข้อความใน artifact, ข้อความบนเว็บ)
+WEB_ONLY = [
+    ('</style>\n<header class="top">',
+     '</style>\n<script src="cart.js?v=20261220" defer></script>\n<header class="top">'),
+    ("cur:' บาท',from:'เริ่ม'}",
+     "cur:' บาท',from:''}"),
+    ("el('div',{class:'row'},el('span',{class:'price'+(p.price==null||p.price===''?' ask':'')},(p.priceFrom||tiers(p).length>1&&!p.perPiece)&&p.price!=null&&p.price!==''?el('small',{},t('from')):null,priceText(p),p.perPiece?el('small',{style:'margin:0 0 0 4px'},'/ '+(lang==='en'?(p.unitEn||'pc'):(p.unit||'ชิ้น'))):null),",
+     "el('div',{class:'row'},el('span',{class:'price'+(p.price==null||p.price===''?' ask':'')},priceText(p),(p.perPiece||((p.priceFrom||tiers(p).length>1)&&p.price!=null&&p.price!==''))?el('small',{style:'margin:0 0 0 4px'},'/ '+(lang==='en'?(p.unitEn||'pc'):(p.unit||'ชิ้น'))):null),"),
+]
+
 
 def load_data(s):
     m = DATA_RE.search(s)
@@ -74,13 +84,28 @@ def main():
     if os.path.exists(EXTRA):
         mp.update(json.load(open(EXTRA, encoding='utf-8')))
 
+    # ร่างใหม่ที่ยังไม่เคยอยู่ใน catalog.html → ไม่เอาขึ้นเว็บ (รูปยังไม่มีใน cat/ และยังไม่ประกาศ) · เอาขึ้นตอนเปิดขาย (status live)
     m = DATA_RE.search(src)
     raw = m.group(2)
+    if os.path.exists(OUT):
+        data = json.loads(raw.replace('<\\/', '</'))
+        skip = [p['id'] for p in data['products'] if p.get('status') != 'live' and p.get('id') not in ob]
+        if skip:
+            data['products'] = [p for p in data['products'] if p['id'] not in skip]
+            raw = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+            print('ข้ามร่างใหม่ (ยังไม่ขึ้นเว็บ):', ', '.join(skip))
     missing = sorted(set(re.findall(r'/_blob/[0-9a-f]+', raw)) - set(mp))
     if missing:
         sys.exit('blob ที่ยังไม่มีไฟล์ใน cat/ (ใส่ใน tools/catalog_blob_map.json):\n' + '\n'.join(missing))
     raw = re.sub(r'/_blob/[0-9a-f]+', lambda x: mp[x.group(0)], raw)
     src = src[:m.start(2)] + raw + src[m.end(2):]
+    # ส่วนที่มีเฉพาะบนเว็บ (ตะกร้า + ป้ายราคา "/ ชิ้น" แทน "เริ่ม" · AU 20 ธ.ค.) — artifact ไม่มี ต้องใส่ทุกครั้งที่สร้าง
+    for a, b in WEB_ONLY:
+        if b in src:
+            continue
+        if src.count(a) != 1:
+            sys.exit('ใส่ส่วนเฉพาะเว็บไม่ได้ (โค้ด artifact เปลี่ยน) แก้ WEB_ONLY: ' + a[:80])
+        src = src.replace(a, b)
     if '/_blob/' in src[m.start():m.start() + len(raw) + 100]:
         sys.exit('ยังมี /_blob/ เหลือในข้อมูล')
 

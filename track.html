@@ -153,7 +153,7 @@ function render(){
     if(D.review)h+='<div class="card"><h2>ได้รับของแล้วใช่ไหม</h2><p class="muted" style="margin:0 0 12px">ช่วยรีวิวสินค้าสั้น ๆ ให้ร้านหน่อยนะคะ ให้ดาวและแนบรูปได้</p><a class="btn primary" href="'+esc(D.review)+'">รีวิวสินค้า ★</a></div>';
   }
   if(!x&&s!==3)h+='<div class="card" id="nt"></div>';
-  h+='<div class="card"><h2>รายการสินค้า</h2><div class="items">'+D.items.map(it=>'<div><b style="font-weight:500">'+esc(it.name)+'</b>'+(it.detail?'<span>'+esc(it.detail)+'</span>':'')+'</div>').join('')+'<div class="tot"><span>ยอดรวม</span><span>'+baht(D.sum)+'</span></div></div></div>';
+  h+='<div class="card"><h2>รายการสินค้า</h2><div class="items">'+D.items.map(it=>'<div><b style="font-weight:500">'+esc(String(it.name||'').replace(/Alphabet Clicker/gi,'ABC Clicker'))+'</b>'+(it.detail?'<span>'+esc(it.detail)+'</span>':'')+'</div>').join('')+'<div class="tot"><span>ยอดรวม</span><span>'+baht(D.sum)+'</span></div></div></div>';
   h+='<p class="note">บันทึกหน้านี้ไว้เพื่อเช็กสถานะได้ตลอด · มีคำถามทักร้านทาง TikTok / Facebook: fixtory.studio<br><a href="track.html" style="color:var(--accent-text)">ดูออเดอร์อื่น / ค้นหาออเดอร์</a></p>';
   $('#app').innerHTML=h;
   const cp=$('#cp');if(cp)cp.onclick=()=>copy(D.tracking,cp);

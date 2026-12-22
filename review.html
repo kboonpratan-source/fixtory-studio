@@ -95,13 +95,13 @@ const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUC
 const IMG={phapchoo:'phapchoo.jpg',sipbuddy:'sipbuddy.jpg',keycap:'kc/keycap-thumb.jpg',clips:'clips.jpg',bloombox:'cat/bloom-2.jpg',
   oilsleeve:'cat/oilsleeve-1.jpg',letter:'letter.jpg',switchframe:'switchframe_1.jpg',namepop:'cat/namepop-1.jpg',xmasorn:'cat/xmasorn-1.jpg',snowtree:'cat/snowtree-1.jpg',
   gingerhouse:'cat/gingerhouse-1.jpg',peppermint:'cat/peppermint-1.jpg',towelcocoa:'cat/towel-cocoa-1.jpg',towelsanta:'cat/towel-santa-1.jpg',petmedbox:''};
-const NAME={phapchoo:'น้องพับชู่',sipbuddy:'Sip Buddy',keycap:'Alphabet Clicker',clips:'คลิปหนีบเอกสาร',bloombox:'Bloom Box',
+const NAME={phapchoo:'น้องพับชู่',sipbuddy:'Sip Buddy',keycap:'ABC Clicker',clips:'คลิปหนีบเอกสาร',bloombox:'Bloom Box',
   oilsleeve:'ปลอกขวดยาดม ใส่ชื่อได้',letter:'Fixtory Letter',switchframe:'กรอบสวิตช์ไฟแบบคันโยก',namepop:'NAME POP',xmasorn:"พวงกุญแจ X'mas",snowtree:'ต้นคริสต์มาสเกล็ดหิมะ',
   gingerhouse:'บ้านขิง',peppermint:'ถาดลูกอมเปปเปอร์มินต์',towelcocoa:'ที่ตั้งทิชชูม้วน แก้วโกโก้',towelsanta:'ที่ตั้งทิชชูม้วน หมวกซานต้า',petmedbox:'กล่องจัดเก็บยาสัตว์'};
 // แปลงรายการในออเดอร์ → id สินค้าแคตตาล็อก (หลังร้านเก่าตอบ pid 'other' ให้สินค้าใหม่ → เดาจากชื่อ/รหัสแบบในชีตแทน · ขนาดย่อยของปลอกขวดยาดม = สินค้าเดียว)
 const PID_ALIAS={'oilsleeve-m':'oilsleeve','oilsleeve-short':'oilsleeve',poysian:'oilsleeve',sip:'sipbuddy'};
 const PID_RULES=[[/ปลอก(ขวด)?ยา|ยาดม|\bOS\d\./i,'oilsleeve'],[/Fixtory Letter|\bMN\d\./i,'letter'],[/สวิตช์|\bSF\d\./i,'switchframe'],[/NAME ?POP|\bNP\d\./i,'namepop'],
-  [/X'?mas|\bXM\d\./i,'xmasorn'],[/เกล็ดหิมะ|\bST\d\./i,'snowtree'],[/พับชู่|\bPC\d\./i,'phapchoo'],[/Sip ?Buddy|\bSB\d\./i,'sipbuddy'],[/Alphabet|คีย์แคป|\bKC\d\./i,'keycap'],
+  [/X'?mas|\bXM\d\./i,'xmasorn'],[/เกล็ดหิมะ|\bST\d\./i,'snowtree'],[/พับชู่|\bPC\d\./i,'phapchoo'],[/Sip ?Buddy|\bSB\d\./i,'sipbuddy'],[/Alphabet|ABC ?Clicker|คีย์แคป|\bKC\d\./i,'keycap'],
   [/คลิป|\bCL\d\./i,'clips'],[/Bloom/i,'bloombox'],[/บ้านขิง/,'gingerhouse'],[/เปปเปอร์มินต์/,'peppermint'],[/แก้วโกโก้/,'towelcocoa'],[/หมวกซานต้า/,'towelsanta'],[/ยาสัตว์/,'petmedbox']];
 function pidOf(it){
   let p=String(it.pid||'').trim();p=PID_ALIAS[p]||p;

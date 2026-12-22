@@ -90,14 +90,14 @@ button.pri{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10p
   </div>
 </div>
 
-<script src="pgroup.js?v=1"></script>
+<script src="pgroup.js?v=2"></script>
 <script>
 const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const baht=n=>'฿'+Math.round(n).toLocaleString('th-TH');
-// ชื่อสินค้า/กลุ่มสินค้า: pnameOf / pgroupOf ใน pgroup.js (ชื่อจากชีตตามจริง · ไม่เดาเป็น Alphabet Clicker)
+// ชื่อสินค้า/กลุ่มสินค้า: pnameOf / pgroupOf ใน pgroup.js (ชื่อจากชีตตามจริง · ไม่เดาเป็น keycap · ชื่อเก่า Alphabet Clicker แสดงเป็น ABC Clicker)
 const FILTERS=[['todo','ต้องทำ'],['wait','รอโอน'],['make','รอส่ง'],['done','ส่งแล้ว'],['x','ยกเลิก'],['all','ทั้งหมด']];
 let KEY='',ORD=[],F='todo',OPEN=null,LIMIT=40,CONFIRM=null;const RVL={},INFO={},SHIP={};const CARRIERS=['J&T Express','ไปรษณีย์ไทย','Flash Express','KEX (Kerry)','ส่งเอง / นัดรับ'];
 
@@ -242,6 +242,6 @@ KEY=store.get('fxLabelKey');if(KEY)load();else show('login');
 <script>(function(){const O='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',C='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
 document.querySelectorAll('input[type=password]').forEach(function(i){var w=document.createElement('span');w.className='pw';i.parentNode.insertBefore(w,i);w.appendChild(i);var b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','แสดงรหัส');b.innerHTML=O;w.appendChild(b);
 b.onclick=function(){var s=i.type==='password';i.type=s?'text':'password';b.innerHTML=s?C:O;b.setAttribute('aria-label',s?'ซ่อนรหัส':'แสดงรหัส');i.focus()}})})();</script>
-<script src="nav.js?v=10"></script>
+<script src="nav.js?v=11"></script>
 </body>
 </html>
