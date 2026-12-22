@@ -337,8 +337,8 @@ const PRODUCTS={
     info:{summary:'ที่ใส่กล่องนมและน้ำผลไม้รูปสัตว์ มีหูจับสองข้าง ใช้กับกล่องทรงสูง 150–250 มล. (ไม่รองรับกล่องทรงแบนกว้าง)',points:['เลือกได้ 13 แบบ แจ้งหมายเลขแบบตอนสั่งซื้อ','พิมพ์ด้วยเส้นสีรุ้ง สีไล่เองระหว่างพิมพ์ ทุกใบจึงไม่ซ้ำกัน','แบบ Color Pop เพิ่มสีที่ใบหน้าตัวสัตว์','สลักชื่อด้านหลังได้ ไทยหรืออังกฤษ 4–6 ตัวอักษร'],spec:[['วัสดุ','PLA'],['ระยะเวลาผลิต','1–3 วันทำการ'],['ที่มาของแบบ','Licensed design']]},
     options:[['สีเดียว',590,false],['หลายสี (Color Pop)',690,false],['หลายสี + สลักชื่อด้านหลัง',790,true]],
     designs:['ไดโนเสาร์','จิ้งจอกยิ้ม','น้องหมา','น้องแมว','ก้อนเมฆ','น้องไก่','น้องหมี','แมวยิ้ม','เม่น','แพนด้า','บีเวอร์','จิ้งจอกคลาสสิก','นกฮูก']},
-  keycap:{name:'Alphabet Clicker',sub:'พวงกุญแจคีย์แคป',img:'kc/keycap-thumb.jpg'+IMG_V,big:'kc/keycap-th.jpg'+IMG_V,from:35,perPiece:true,unit:'ตัว',
-    info:{summary:'พวงกุญแจคีย์แคปกดคลิกได้ เรียงตัวอักษรเป็นชื่อหรือคำที่ชอบ เลือกสีคีย์ สีเคส และสายคล้องเองได้ ราคารวมฐาน (เคส) และสายคล้องแล้ว',points:['ตัวอักษร A–Z หน้ายิ้ม 7 แบบ และหัวใจ ผสมกันได้ รวมไม่เกิน 8 ช่อง','เลือกสีคีย์ทีละตัว จาก 3 คอลเลกชัน: Pastel, Dark mode, Polar White','สีเคส 5 สี สายคล้อง 8 แบบ','ราคา 3 ตัว 100 บาท ตัวต่อไปตัวละ 35 บาท รวมฐาน (เคส) และสายคล้องแล้ว'],spec:[['วัสดุ','PLA'],['ระยะเวลาผลิต','1–3 วันทำการ'],['ที่มาของแบบ','ร้านออกแบบเอง']],
+  keycap:{name:'Alphabet Clicker',sub:'พวงกุญแจปุ่มกด',img:'kc/keycap-thumb.jpg'+IMG_V,big:'kc/keycap-th.jpg'+IMG_V,from:35,perPiece:true,unit:'ตัว',
+    info:{summary:'พวงกุญแจปุ่มกดคลิกได้ เรียงตัวอักษรเป็นชื่อหรือคำที่ชอบ เลือกสีคีย์ สีเคส และสายคล้องเองได้ ราคารวมฐาน (เคส) และสายคล้องแล้ว',points:['ตัวอักษร A–Z หน้ายิ้ม 7 แบบ และหัวใจ ผสมกันได้ รวมไม่เกิน 8 ช่อง','เลือกสีคีย์ทีละตัว จาก 3 คอลเลกชัน: Pastel, Dark mode, Polar White','สีเคส 5 สี สายคล้อง 8 แบบ','ราคา 3 ตัว 100 บาท ตัวต่อไปตัวละ 35 บาท รวมฐาน (เคส) และสายคล้องแล้ว'],spec:[['วัสดุ','PLA'],['ระยะเวลาผลิต','1–3 วันทำการ'],['ที่มาของแบบ','ร้านออกแบบเอง']],
       gallery:['kc/keycap-set.jpg','kc/keycap-tor.jpg','kc/keycap-kao.jpg','kc/keycap-tui.jpg','kc/col-1.jpg','kc/col-2.jpg','kc/col-4.jpg','kc/col-3.jpg','kc/col-5.jpg']}}
   ,letter:{name:'Fixtory Letter',sub:'พวงกุญแจตัวอักษรตัวโต',img:'letter.jpg'+IMG_V,from:69,perPiece:true,hidden:true/* ยังไม่เปิดขาย: โชว์เฉพาะเมื่อมาจากหน้าออกแบบ (?p=letter) — เปิดขายเมื่อไรให้ลบ hidden ออก */,noCatalog:true,
     info:{summary:'พวงกุญแจตัวอักษรตัวโต มีชื่อเต็มฝังเรียบในเนื้อ เลือกสไตล์น่ารักหรือเท่ ตัวอักษรไทยหรืออังกฤษ และสีได้เอง แถมจี้ดอกไม้ทุกชิ้น',
@@ -460,7 +460,7 @@ function kcShade(hex,k){ // k<0 เข้มขึ้น, k>0 สว่างข
   const n=parseInt((hex||'#cccccc').slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;
   const f=v=>Math.round(k<0?v*(1+k):v+(255-v)*k);return '#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
 }
-// คีย์แคปแบบนูน (มองจากด้านบน): ขอบข้างเอียงสีเข้ม + หน้าคีย์เล็กกว่าฐานและสว่าง + เงาตกกระทบ
+// ปุ่มกดแบบนูน (มองจากด้านบน): ขอบข้างเอียงสีเข้ม + หน้าคีย์เล็กกว่าฐานและสว่าง + เงาตกกระทบ
 function kcKey(x,y,s,body,frame,ch,ghost){
   const B=KC_HEX[body]||'#cccccc',F=KC_HEX[frame]||'#ffffff';
   const tx=x+s*.13,ty=y+s*.07,tw=s*.74,th=s*.72; // หน้าคีย์ (ยกขึ้นด้านบนเล็กน้อย เห็นขอบล่างหนากว่า)
@@ -541,7 +541,7 @@ let kc={chars:[],colors:[],col:'pastel',caseColor:'ดำ',strap:0,orient:'verti
 
 function renderTabs(){
   $('#ptabs').replaceChildren(...Object.entries(PRODUCTS).filter(([id,p])=>!p.hidden||id===params.get('p')||id===current).map(([id,p])=>el('button',{type:'button',class:'ptab','aria-pressed':String(id===current),onclick:()=>{current=id;renderTabs();renderConf()}},
-    el('span',{class:'pimg',role:'button',tabindex:'0','aria-label':'ดูรูปและรายละเอียด '+p.name,onclick:e=>{e.stopPropagation();openDetail(id)},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openDetail(id)}}},el('img',{src:p.img,alt:''}),el('i',{'aria-hidden':'true',html:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5M10.5 7.5v6M7.5 10.5h6"/></svg>'})),el('div',{},el('b',{},p.name),el('span',{},p.sub+(p.perPiece?' · '+fmt(p.from)+' / '+(p.unit||'ชิ้น'):' · เริ่ม '+fmt(p.from))+(p.tag?' · '+p.tag:'')),el('small',{class:'ptip'},'แตะรูปเพื่อดูรายละเอียด')))));
+    el('span',{class:'pimg',role:'button',tabindex:'0','aria-label':'ดูรูปและรายละเอียด '+p.name,onclick:e=>{e.stopPropagation();openDetail(id)},onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();openDetail(id)}}},el('img',{src:p.img,alt:''}),el('i',{'aria-hidden':'true',html:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5M10.5 7.5v6M7.5 10.5h6"/></svg>'})),el('div',{},el('b',{},p.name),el('span',{},p.sub+(' · '+fmt(p.from)+' / '+(p.unit||'ชิ้น'))+(p.tag?' · '+p.tag:'')),el('small',{class:'ptip'},'แตะรูปเพื่อดูรายละเอียด')))));
 }
 function openDetail(id){
   const p=PRODUCTS[id],i=p.info||{};
@@ -810,7 +810,9 @@ function lines(){ // แต่ละชิ้น = 1 แถวใน Sheet (ต�
   return out;
 }
 function subtotal(){return lines().reduce((a,b)=>a+b.priceValue,0)}
-function shipFee(){return $('#selfDeliver').checked||!lines().length?0:SHIP_FEE_FLAT}
+// ค่าส่งตามขนาด (AU 20 ธ.ค. 2569) ให้ตรงกับ shop-order.html: ซอง 35 · มีของกล่อง 1 ชิ้นขึ้นไป 50 · นัดรับ 0
+const SHIP_FEE_BOX=50;
+function shipFee(){if($('#selfDeliver').checked||!lines().length)return 0;return sipCart.length||santaCart.length?SHIP_FEE_BOX:SHIP_FEE_FLAT}
 
 function renderCart(){
   const c=$('#cart');c.replaceChildren();
