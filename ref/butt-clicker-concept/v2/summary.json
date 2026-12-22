@@ -1,0 +1,241 @@
+{
+ "corgi": {
+  "size_WxDxH_mm": [
+   39.0,
+   31.8,
+   36.3
+  ],
+  "vol_body_cm3": 14.1,
+  "vol_butt_cm3": 2.76,
+  "colors": {
+   "main": "#E39A4C",
+   "pink": "#F2A7B0",
+   "white": "#FBF6EE"
+  },
+  "genus": {
+   "body": 2,
+   "butt": 0
+  },
+  "components": {
+   "body": 1,
+   "butt": 1
+  },
+  "overhang_gt46deg_mm2": {
+   "body": 445.9,
+   "butt": 43.2
+  },
+  "status_ok": true
+ },
+ "corgi_stl": {
+  "Fixtory_ButtClicker_Corgi_V1_body.stl": {
+   "watertight": true,
+   "winding_ok": true,
+   "volume_cm3": 14.1,
+   "tris": 9088,
+   "bbox_mm": [
+    39.0,
+    31.76,
+    36.3
+   ]
+  },
+  "Fixtory_ButtClicker_Corgi_V1_body_orange.stl": {
+   "watertight": true,
+   "winding_ok": true,
+   "volume_cm3": 13.41,
+   "tris": 6768,
+   "bbox_mm": [
+    39.0,
+    27.46,
+    36.3
+   ]
+  },
+  "Fixtory_ButtClicker_Corgi_V1_body_white.stl": {
+   "watertight": true,
+   "winding_ok": true,
+   "volume_cm3": 0.66,
+   "tris": 4816,
+   "bbox_mm": [
+    31.2,
+    13.2,
+    5.0
+   ]
+  },
+  "Fixtory_ButtClicker_Corgi_V1_body_pink.stl": {
+   "watertight": true,
+   "winding_ok": true,
+   "volume_cm3": 0.03,
+   "tris": 2580,
+   "bbox_mm": [
+    26.34,
+    6.6,
+    4.22
+   ]
+  },
+  "Fixtory_ButtClicker_Corgi_V1_butt.stl": {
+   "watertight": true,
+   "winding_ok": true,
+   "volume_cm3": 2.76,
+   "tris": 4706,
+   "bbox_mm": [
+    27.3,
+    11.4,
+    15.8
+   ]
+  },
+  "Fixtory_ButtClicker_Corgi_V1_butt_orange.stl": {
+   "watertight": true,
+   "winding_ok": true,
+   "volume_cm3": 2.23,
+   "tris": 5234,
+   "bbox_mm": [
+    27.3,
+    10.52,
+    15.8
+   ]
+  },
+  "Fixtory_ButtClicker_Corgi_V1_butt_white.stl": {
+   "watertight": true,
+   "winding_ok": true,
+   "volume_cm3": 0.52,
+   "tris": 6298,
+   "bbox_mm": [
+    26.4,
+    8.4,
+    15.8
+   ]
+  }
+ },
+ "shiba": {
+  "size_WxDxH_mm": [
+   39.0,
+   31.8,
+   35.4
+  ],
+  "vol_body_cm3": 14.29,
+  "vol_butt_cm3": 2.69,
+  "colors": {
+   "cream": "#F7E6C8",
+   "main": "#D8732C",
+   "pink": "#F2A7B0"
+  },
+  "genus": {
+   "body": 2,
+   "butt": 0
+  },
+  "components": {
+   "body": 1,
+   "butt": 1
+  },
+  "overhang_gt46deg_mm2": {
+   "body": 456.9,
+   "butt": 33.3
+  },
+  "status_ok": true
+ },
+ "tabby": {
+  "size_WxDxH_mm": [
+   39.0,
+   31.8,
+   40.1
+  ],
+  "vol_body_cm3": 14.21,
+  "vol_butt_cm3": 2.69,
+  "colors": {
+   "dark": "#C55A17",
+   "main": "#F28C33",
+   "pink": "#F2A7B0"
+  },
+  "genus": {
+   "body": 2,
+   "butt": 0
+  },
+  "components": {
+   "body": 1,
+   "butt": 1
+  },
+  "overhang_gt46deg_mm2": {
+   "body": 461.4,
+   "butt": 28.8
+  },
+  "status_ok": true
+ },
+ "black_cat": {
+  "size_WxDxH_mm": [
+   39.0,
+   31.8,
+   40.1
+  ],
+  "vol_body_cm3": 14.22,
+  "vol_butt_cm3": 2.69,
+  "colors": {
+   "main": "#2E2C30",
+   "pink": "#F2A7B0"
+  },
+  "genus": {
+   "body": 2,
+   "butt": 0
+  },
+  "components": {
+   "body": 1,
+   "butt": 1
+  },
+  "overhang_gt46deg_mm2": {
+   "body": 460.5,
+   "butt": 28.4
+  },
+  "status_ok": true
+ },
+ "bunny": {
+  "size_WxDxH_mm": [
+   39.0,
+   35.8,
+   43.3
+  ],
+  "vol_body_cm3": 14.38,
+  "vol_butt_cm3": 3.01,
+  "colors": {
+   "main": "#FBF7F1",
+   "pink": "#F2A7B0"
+  },
+  "genus": {
+   "body": 2,
+   "butt": 0
+  },
+  "components": {
+   "body": 1,
+   "butt": 1
+  },
+  "overhang_gt46deg_mm2": {
+   "body": 444.0,
+   "butt": 52.1
+  },
+  "status_ok": true
+ },
+ "pig": {
+  "size_WxDxH_mm": [
+   39.0,
+   31.8,
+   35.4
+  ],
+  "vol_body_cm3": 13.79,
+  "vol_butt_cm3": 2.74,
+  "colors": {
+   "hoof": "#7A5446",
+   "main": "#F4B3C0",
+   "rose": "#E27D96"
+  },
+  "genus": {
+   "body": 2,
+   "butt": 0
+  },
+  "components": {
+   "body": 1,
+   "butt": 1
+  },
+  "overhang_gt46deg_mm2": {
+   "body": 444.5,
+   "butt": 33.5
+  },
+  "status_ok": true
+ }
+}
