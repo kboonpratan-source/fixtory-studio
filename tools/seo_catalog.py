@@ -9,6 +9,9 @@
 """
 import html, json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from catalog_declutter import HEAD_TH
+
 BASE = 'https://fixtory-studio.pages.dev/'
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(REPO, 'catalog.html')
@@ -21,7 +24,7 @@ absu = lambda u: u if re.match(r'https?://', u or '') else BASE + (u or '').lstr
 names = [p['name'] for p in live]
 
 TITLE = 'แคตตาล็อกสินค้า Fixtory Studio · งานพิมพ์ 3 มิติ กรุงเทพฯ'
-DESC = ('Fixtory Studio ร้านงานพิมพ์ 3 มิติในกรุงเทพฯ ออกแบบและผลิตเอง ใส่ชื่อได้ — '
+DESC = ('Fixtory Studio ร้านงานพิมพ์ 3 มิติ ' + HEAD_TH + ' · ใส่ชื่อได้ — '
         + ' · '.join(names)
         + ' · สั่งออนไลน์ ส่งทั่วประเทศ')
 OGD = ' · '.join(names[:4]) + ' — ดูสินค้าและสั่งซื้อออนไลน์ได้เลย'
@@ -31,7 +34,7 @@ org = {
     '@type': 'OnlineStore', '@id': BASE + '#store',
     'name': 'Fixtory Studio', 'alternateName': 'fixtory.studio',
     'url': BASE + 'catalog', 'logo': BASE + 'icons/icon-512.png', 'image': BASE + 'og-catalog.jpg',
-    'description': 'ร้านงานพิมพ์ 3 มิติในกรุงเทพฯ ออกแบบและผลิตเองในสตูดิโอ — ของใช้ ของแต่งบ้าน พวงกุญแจใส่ชื่อ สั่งออนไลน์ ส่งทั่วประเทศ',
+    'description': 'ร้านงานพิมพ์ 3 มิติ ' + HEAD_TH + ' — พวงกุญแจใส่ชื่อ ของใช้ในบ้านและโต๊ะทำงาน สั่งออนไลน์ ส่งทั่วประเทศ',
     'telephone': '+66-81-336-8232',
     'address': {'@type': 'PostalAddress', 'addressLocality': 'Bangkok', 'addressRegion': 'กรุงเทพมหานคร', 'addressCountry': 'TH'},
     'areaServed': {'@type': 'Country', 'name': 'Thailand'},
@@ -66,10 +69,12 @@ head = ('<!--seo:start-->\n<title>' + e(TITLE) + '</title>\n'
         '<script type="application/ld+json">' + LD + '</script>\n<!--seo:end-->')
 lis = ''.join('<li><h2><a href="' + e(p.get('orderUrl') or 'catalog') + '">' + e(p['name']) + '</a></h2><p>' + e(p.get('summary', '').strip())
               + '</p><p>ราคา ฿' + e(p.get('price')) + (' – ' + e(p['priceMax']) if (p.get('priceMax') or 0) > (p.get('price') or 0) else '') + (' · ' + e(p['priceNote']) if p.get('priceNote') else '') + '</p></li>' for p in live)
-body = ('<!--seo-body:start--><noscript><main><h1>Fixtory Studio · แคตตาล็อกสินค้า</h1><p>' + e(shop.get('tagline'))
+body = ('<!--seo-body:start--><noscript><main><h1>Fixtory Studio · แคตตาล็อกสินค้า</h1><p>' + e(HEAD_TH)
         + '</p><ul>' + lis + '</ul><p>' + e(shop.get('contact')) + '</p></main></noscript>'
-        '<footer class="fx-about"><a href="about">เกี่ยวกับ Fixtory Studio</a> · <a href="tel:0813368232">โทร 081-336-8232</a></footer>'
-        '<script>(function(){try{var m=location.search.match(/[?&]sale=([^&#]*)/)||[0,sessionStorage.getItem("fixtorySaleRef")];if(!m[1])return;var a=document.querySelector(".fx-about a[href=about]");if(a)a.href="about?sale="+m[1]}catch(e){}})()</script>'
+        '<footer class="fx-about"><a href="about">เกี่ยวกับ Fixtory Studio</a></footer>'
+        '<script>(function(){try{var m=location.search.match(/[?&]sale=([^&#]*)/)||[0,sessionStorage.getItem("fixtorySaleRef")];if(!m[1])return;var a=document.querySelector(".fx-about a[href=about]");if(a)a.href="about?sale="+m[1]}catch(e){}})();'
+        # ลิงก์ท้ายหน้าเปลี่ยนภาษาตามปุ่ม TH/EN (หน้าแคตตาล็อกตั้ง <html lang> ทุกครั้งที่สลับ)
+        '(function(){var h=document.documentElement,a=document.querySelector(".fx-about a[href^=about]");if(!a)return;function f(){a.textContent=h.lang==="en"?"About Fixtory Studio":"เกี่ยวกับ Fixtory Studio"}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]})})()</script>'
         '<style>.fx-about{text-align:center;font:13px/1.6 "DM Sans","Prompt",system-ui,sans-serif;color:#6F6056;padding:4px 16px calc(28px + env(safe-area-inset-bottom))}.fx-about a{color:#A9572F}</style><!--seo-body:end-->')
 
 s = re.sub(r'<!--seo:start-->.*?<!--seo:end-->\n?', '', s, flags=re.S)

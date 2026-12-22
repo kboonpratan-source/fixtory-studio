@@ -12,6 +12,9 @@
 """
 import json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalog_declutter
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, 'catalog.html')
 EXTRA = os.path.join(REPO, 'tools', 'catalog_blob_map.json')
@@ -71,6 +74,9 @@ def main():
     src = re.sub(r'^<title>[^<]*</title>\n', '', src, count=1)
     src = re.sub(r'^<meta name="claude:viewport-fit-sides" content="cover">\n', '', src, count=1)
     src = src.replace('\\n<meta name="claude:viewport-fit-sides" content="cover">\\n', '\\n\\n')
+
+    # ลดหมวด/ข้อมูลซ้ำ (AU 22 ธ.ค.) — ใส่ให้ทุกครั้ง ไม่ว่า artifact จะแก้แล้วหรือยัง
+    src = catalog_declutter.apply(src)
 
     # คู่ blob → ไฟล์ใน cat/
     mp = {}
