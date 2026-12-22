@@ -10,6 +10,7 @@
 <meta property="og:description" content="ใส่ชื่อ เลือกตัวอักษรและสี ดูภาพ 3 มิติ แล้วสั่งได้เลย">
 <meta property="og:image" content="https://fixtory-studio.pages.dev/cat/letter-social.jpg?v=20261218b"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350">
 <link rel="icon" href="icons/icon-192.png">
+<script src="cart.js?v=20261220" defer></script>
 </head>
 <body>
 <!--
@@ -859,6 +860,21 @@ body.bulk .panel .step.bulk-only > .hint, body.bulk .panel .step.bulk-only > .co
   var MAXL = 12;
   var st = { kase: 'upper', letterEdited: false, nf: 'P', lf: 'm', side: 'a', inkC: 'Burgundy', baseC: 'Mercerized White' };
   var fonts = {}, result = null, lastText = '', lastLetter = '';
+  // แก้ไขจากตะกร้า (?code=MN2.…): เปิดแบบเดิมให้แก้ (ตะกร้าแบบ Shopee 20 ธ.ค. 2569 · รหัสเดียวกับ designCode)
+  (function () {
+    try {
+      var c = new URLSearchParams(location.search).get('code') || '', p = c.split('.');
+      if (p.length !== 5 || p[0] !== 'MN2' || p[3].length !== 3 || p[4].length !== 2 || Array.from(p[1]).length !== 1) return;
+      var nm = p[2];
+      if (nm[0] === '~') { var bin = atob(nm.slice(1).replace(/-/g, '+').replace(/_/g, '/')); nm = new TextDecoder().decode(Uint8Array.from(bin, function (ch) { return ch.charCodeAt(0); })); }
+      else nm = nm.replace(/_/g, ' ');
+      var ink = ORDER[parseInt(p[4][0], 36)], base = ORDER[parseInt(p[4][1], 36)];
+      if (!nm || !ink || !base || !FONTS.some(function (f) { return f[0] === p[3][0]; })) return;
+      $('name').value = nm; $('letter').value = p[1]; st.letterEdited = true;
+      st.kase = /[a-z]/.test(p[1]) ? 'lower' : 'upper';
+      st.nf = p[3][0]; st.lf = p[3][1]; st.side = p[3][2]; st.inkC = ink; st.baseC = base;
+    } catch (e) {}
+  })();
 
   // ---- colour buttons ----
   function swatchBtn(ink, base, label) {
