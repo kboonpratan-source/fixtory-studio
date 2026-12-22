@@ -23,16 +23,18 @@
     star: '<path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1 6L12 17l-5.35 2.85 1-6L3.3 9.6l6-.9z"/>',
     link: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'
   };
+  // หน้าที่เปิดอยู่ในเมนู "เพิ่มเติม" (agents = อีกแท็บของ ตัวแทน & ค่าคอม)
+  var CUR = (page === 'agents' ? 'commission' : page) + '.html';
   function ic(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[k] + '</svg>'; }
   var standaloneNow = false; try { standaloneNow = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) {}
   var TABS = [['admin', 'home', 'หน้าแรก', 'admin.html'], ['orders', 'list', 'ออเดอร์', 'orders.html'], ['insights', 'chart', 'ยอดขาย', 'insights.html']];
   var MORE = [
     ['เครื่องมือร้าน'],
+    ['coin', 'เงินเข้าออก', 'https://claude.ai/artifact/5pNQJQY18XDQvEnXSPBYp2', 1],
     ['print', 'พิมพ์ใบปะหน้า', 'labels.html'],
     ['star', 'รีวิวลูกค้า', 'reviews.html'],
-    ['users', 'ตัวแทน', 'agents.html'],
-    ['stock', 'สต๊อก & ต้นทุน', 'dashboard.html'],
-    ['coin', 'สรุปค่าคอมตัวแทน', 'commission.html'],
+    ['users', 'ตัวแทน & ค่าคอม', 'commission.html'],
+    ['stock', 'สต๊อก', 'stock.html'],
     ['sheet', 'ชีตออเดอร์', SHEET_URL, 1],
     ['edit', 'แก้ข้อมูลสินค้า', 'https://claude.ai/artifact/464DJRbj5uyXQzqGRXmeTy', 1],
     ['หน้าของลูกค้า'],
@@ -62,6 +64,7 @@
     '.fxsheet h3{font-size:12px;color:var(--faint,#A89D94);font-weight:600;letter-spacing:.04em;margin:12px 12px 4px}' +
     '.fxsheet a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none;color:inherit;font-size:15px;font-weight:600}' +
     '.fxsheet a:active,.fxsheet a:hover{background:var(--sunk,color-mix(in srgb,var(--ink,#2C2420) 6%,transparent))}' +
+    '.fxsheet a.cur{color:var(--accent,#C4704B)}' +
     '.fxsheet a i{width:38px;height:38px;border-radius:11px;background:var(--accent-soft,color-mix(in srgb,var(--accent,#C4704B) 18%,transparent));color:var(--accent,#C4704B);display:grid;place-items:center;flex:none}' +
     '.fxsheet a i svg{width:20px;height:20px}' +
     '.fxsheet a span{flex:1}.fxsheet a small{font-size:12px;color:var(--faint,#A89D94);font-weight:400}' +
@@ -86,7 +89,7 @@
   bar.className = 'fxbar'; bar.setAttribute('aria-label', 'เมนูหลังร้าน');
   bar.innerHTML = TABS.map(function (t) {
     return '<a href="' + t[3] + '"' + (page === t[0] ? ' class="on" aria-current="page"' : '') + '>' + ic(t[1]) + t[2] + '</a>';
-  }).join('') + '<button type="button" id="fxMoreBtn"' + (['labels', 'agents', 'reviews'].indexOf(page) > -1 ? ' class="on"' : '') + '>' + ic('more') + 'เพิ่มเติม</button>';
+  }).join('') + '<button type="button" id="fxMoreBtn"' + (['labels', 'agents', 'commission', 'stock', 'reviews'].indexOf(page) > -1 ? ' class="on"' : '') + '>' + ic('more') + 'เพิ่มเติม</button>';
   document.body.appendChild(bar);
 
   var sheet = document.createElement('div');
@@ -95,7 +98,7 @@
     if (m.length === 1) return '<h3>' + m[0] + '</h3>';
     var inApp = standaloneNow && !/^https?:/.test(m[2]);
     var ext = m[3] && !inApp ? ' target="_blank" rel="noopener"' : '';
-    return '<a href="' + m[2] + '"' + ext + (m[2] === '#copy' ? ' id="fxCopy"' : '') + '><i>' + ic(m[0]) + '</i><span>' + m[1] + '</span>' + (m[3] ? '<small>↗</small>' : '') + '</a>';
+    return '<a href="' + m[2] + '"' + ext + (m[2] === CUR ? ' class="cur" aria-current="page"' : '') + (m[2] === '#copy' ? ' id="fxCopy"' : '') + '><i>' + ic(m[0]) + '</i><span>' + m[1] + '</span>' + (m[3] ? '<small>↗</small>' : '') + '</a>';
   }).join('') + '</div>';
   document.body.appendChild(sheet);
 
@@ -299,7 +302,7 @@
     var a = e.currentTarget, h = a.getAttribute('href');
     if (!h || a.target === '_blank' || h.charAt(0) === '#') return;
     e.preventDefault();
-    var adminPage = /^(admin|orders|insights|labels|agents|reviews)\.html/.test(h);
+    var adminPage = /^(admin|orders|insights|labels|agents|commission|stock|reviews)\.html/.test(h);
     if (isHome || h === 'admin.html' || !adminPage) { location.href = h; } else { location.replace(h); }
   }
   bar.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', go); });

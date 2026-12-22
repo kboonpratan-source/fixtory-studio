@@ -43,9 +43,6 @@ button.pri{background:var(--accent);color:var(--on-accent);box-shadow:none}
 .tile .k{font-size:12.5px;color:var(--muted)}.tile .v{font-size:24px;font-weight:800;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
 .tile .s{font-size:12px;color:var(--muted);margin-top:2px}
 .grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
-.pipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pipe div{border-radius:12px;padding:10px 12px}.pipe b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.pipe span{font-size:12.5px}
-.p-wait{background:var(--warn-bg);color:var(--warn)}.p-make{background:var(--info-bg);color:var(--info)}.p-done{background:var(--ok-bg);color:var(--ok)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:2px 0 8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .chart{position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
@@ -83,7 +80,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:10px
 <div class="wrap">
   <div class="top">
     <div><h1>ยอดขาย Fixtory Studio</h1><p class="sub" id="asof">ข้อมูลสดจากชีต Fixtory Orders</p></div>
-    <div class="row" id="topBtns" hidden><button id="reload" style="padding:7px 14px;font-size:13.5px">รีเฟรช</button><a href="admin.html" style="color:var(--accent);font-weight:600;font-size:13.5px;text-decoration:none">← หลังร้าน</a></div>
+    <div class="row" id="topBtns"><button id="reload" hidden style="padding:7px 14px;font-size:13.5px">รีเฟรช</button><a href="admin.html" style="color:var(--accent);font-weight:600;font-size:13.5px;text-decoration:none">← หลังร้าน</a></div>
   </div>
 
   <section id="login" class="card" hidden>
@@ -105,10 +102,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:10px
     <div class="grid2">
       <section class="card"><h2 id="trendTitle">ยอดขายรายวัน</h2><div class="legend" id="trendLegend"></div><div class="chart" id="trend"></div>
         <details><summary>ดูเป็นตาราง</summary><div id="trendTable"></div></details></section>
-      <div>
-        <section class="card"><h2>งานที่ต้องตามต่อ</h2><div class="pipe" id="pipe"></div></section>
-        <section class="card"><h2>ยอดขายแยกสินค้า</h2><div class="hb" id="byProduct"></div></section>
-      </div>
+      <section class="card"><h2>ยอดขายแยกสินค้า</h2><div class="hb" id="byProduct"></div></section>
     </div>
 
     <section class="card">
@@ -117,7 +111,7 @@ details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:10px
       <div id="pdetail"></div>
     </section>
 
-    <section class="card" id="saleCard"><h2>ยอดขายแยกตามเซลล์</h2><div id="bySale"></div></section>
+    <section class="card" id="saleCard"><h2>ยอดขายแยกตามเซลล์</h2><p class="sub" style="margin:-6px 0 10px">ยอดขายทุกออเดอร์ที่ไม่ยกเลิก · ยอดที่ใช้คิดค่าคอมดูที่ <a href="commission.html" style="color:var(--accent);font-weight:600">ตัวแทน &amp; ค่าคอม</a></p><div id="bySale"></div></section>
     <p class="sub">นับเฉพาะออเดอร์ที่ไม่ได้ยกเลิก · ยอดขาย = ค่าสินค้า ไม่รวมค่าส่ง · ออเดอร์จากฟอร์ม keycap เดิม (ช่องสินค้าว่าง) นับเป็น ABC Clicker · ปลอกขวดยาดมทุกขนาดรวมเป็นกลุ่มเดียว</p>
   </main>
 </div>
@@ -141,7 +135,7 @@ let KEY='',RAW=null,RANGE=store.get('fxDashRange')||'30',PTAB='phapchoo';
 const RANGES=[['month','เดือนนี้'],['30','30 วัน'],['90','90 วัน'],['all','ทั้งหมด']];
 
 const productOf=r=>pgroupOf(r);
-function show(v){$('#login').hidden=v!=='login';$('#main').hidden=v!=='main';$('#loading').hidden=v!=='loading';$('#topBtns').hidden=v!=='main'}
+function show(v){$('#login').hidden=v!=='login';$('#main').hidden=v!=='main';$('#loading').hidden=v!=='loading';$('#reload').hidden=v!=='main'}
 
 async function load(){
   show('loading');let r;
@@ -177,12 +171,6 @@ function render(){
     ['จำนวนชิ้น',rows.length.toLocaleString('th-TH'),O.length?('เฉลี่ย '+(rows.length/O.length).toFixed(1)+' ชิ้น/ออเดอร์'):'—'],
     ['ยอดเฉลี่ยต่อออเดอร์',O.length?baht(sales/O.length):'—','ค่าสินค้า ไม่รวมค่าส่ง']
   ].map(([k,v,s])=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
-  // ---- pipeline (ทั้งหมด ไม่ขึ้นกับช่วงเวลา เพราะเป็นงานค้าง)
-  const all={};RAW.filter(live).forEach(r=>{(all[r.no]=all[r.no]||{pay:r.pay,status:r.status,sum:0}).sum+=r.price});
-  const A=Object.values(all),wait=A.filter(o=>o.pay!=='จ่ายแล้ว'&&o.status!=='จัดส่งแล้ว'),make=A.filter(o=>o.pay==='จ่ายแล้ว'&&o.status!=='จัดส่งแล้ว'),done=O.filter(o=>o.status==='จัดส่งแล้ว');
-  $('#pipe').innerHTML=`<div class="p-wait"><span>รอโอน</span><b>${wait.length}</b><span>${baht(wait.reduce((a,o)=>a+o.sum,0))}</span></div>`+
-    `<div class="p-make"><span>จ่ายแล้ว รอส่ง</span><b>${make.length}</b><span>ต้องผลิต/แพ็ก</span></div>`+
-    `<div class="p-done"><span>ส่งแล้ว</span><b>${done.length}</b><span>ในช่วงที่เลือก</span></div>`;
   // ---- by product
   const per=PRODUCTS.map(p=>{const rr=rows.filter(r=>r.pid===p.id);return{p,sum:rr.reduce((a,r)=>a+r.price,0),n:rr.length}}).filter(x=>x.n);
   const maxP=Math.max(1,...per.map(x=>x.sum));
@@ -295,6 +283,6 @@ KEY=store.get('fxLabelKey');if(KEY)load();else show('login');
 <script>(function(){const O='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',C='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
 document.querySelectorAll('input[type=password]').forEach(function(i){var w=document.createElement('span');w.className='pw';i.parentNode.insertBefore(w,i);w.appendChild(i);var b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','แสดงรหัส');b.innerHTML=O;w.appendChild(b);
 b.onclick=function(){var s=i.type==='password';i.type=s?'text':'password';b.innerHTML=s?C:O;b.setAttribute('aria-label',s?'ซ่อนรหัส':'แสดงรหัส');i.focus()}})})();</script>
-<script src="nav.js?v=11"></script>
+<script src="nav.js?v=12"></script>
 </body>
 </html>

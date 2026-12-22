@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("fx-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>สรุปค่าคอม · Fixtory Studio</title>
+<title>ตัวแทน &amp; ค่าคอม · Fixtory Studio</title>
 <link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
 .wrap{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top a{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}.top h1{font-size:22px;margin:0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}.top a{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}.top h1{font-size:22px;margin:0;flex:1}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 h2{font-size:15px;margin:0 0 4px}.hint{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.6}
 .pay{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
@@ -40,12 +40,16 @@ tfoot td{font-weight:800;border-bottom:none}
 .alert{background:#fdf0d5;color:#6b4700;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;margin-bottom:12px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .alert{background:#3a2f17;color:#f0c674}}
 :root[data-theme="dark"] .alert{background:#3a2f17;color:#f0c674}
+.vtabs{display:flex;background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.vtabs a{flex:1;text-align:center;padding:9px 8px;border-radius:11px;text-decoration:none;font-weight:600;font-size:14px;color:var(--muted)}
+.vtabs a[aria-current]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a href="admin.html">← หลังร้าน</a><h1>สรุปค่าคอมตัวแทน</h1></div>
+  <div class="top"><a href="admin.html">← หลังร้าน</a><h1>ตัวแทน &amp; ค่าคอม</h1></div>
+  <nav class="vtabs" aria-label="ตัวแทน &amp; ค่าคอม"><a href="commission.html" aria-current="page">ค่าคอมที่ต้องโอน</a><a href="agents.html">รายชื่อ/ลิงก์ตัวแทน</a></nav>
   <div id="app"><section class="card"><p class="empty">กำลังโหลด…</p></section></div>
 </div>
 <script src="pgroup.js?v=2"></script>
@@ -101,7 +105,7 @@ function render(){
   let h='';
   if(SRC==='dash')h+=`<div class="alert">ยังไม่ได้ติดตั้งไฟล์เสริม TierCommission.gs — ตัวเลขค่าคอมถูกต้อง แต่หน้านี้ยังไม่รู้ว่าออเดอร์ไหนโอนค่าคอมไปแล้ว${HAS_ROUND?'':' (ทุกงวดจะขึ้นเป็นรอโอน)'}</div>`;
   const P=HAS_ROUND?payables():[],tot=P.reduce((a,o)=>a+o.due,0);
-  if(!HAS_ROUND)h+=`<section class="card"><h2>ต้องโอนรอบนี้</h2><p class="hint">ยังไม่รู้ว่าออเดอร์ไหนโอนค่าคอมแล้ว — ดูตารางรายเดือนด้านล่าง (เดือนที่ปิดแล้ว) แล้วบันทึกการโอนที่ <a href="${esc(GAS_URL+'?report=commission&key='+encodeURIComponent(KEY))}" target="_blank" rel="noopener" style="color:var(--accent)">หน้าสรุปแบบเดิม</a></p></section>`;
+  if(!HAS_ROUND)h+=`<section class="card"><h2>ต้องโอนรอบนี้</h2><p class="hint">ยังไม่รู้ว่าออเดอร์ไหนโอนค่าคอมแล้ว — ดูยอดเดือนที่ปิดแล้วในตารางด้านล่าง · ปุ่มบันทึกว่าโอนแล้วจะขึ้นเมื่อ${SRC==='dash'?'ติดตั้งไฟล์เสริม TierCommission.gs':'ชีตมีคอลัมน์ "รอบจ่ายค่าคอม"'}</p></section>`;
   else h+=`<section class="card"><h2>ต้องโอนรอบนี้ ${P.length?`· ${baht(tot)}`:''}</h2><p class="hint">ยอดเดือนที่ปิดแล้ว (ก่อน${esc(C.monthLabel(NOW,true))}) ที่จ่ายเงิน + จัดส่งแล้ว และยังไม่บันทึกว่าโอน · โอนแล้วกดบันทึกในการ์ดของคนนั้น</p>`+
     (P.length?P.map((o,i)=>{
       const nos=[...new Set(o.unpaid.map(x=>x.no))];
@@ -120,7 +124,7 @@ function render(){
       list.map(({g,c,live})=>`<tr><td>${esc(g.sale)}${live?`<small>รอจ่าย/รอส่ง ${baht(live)}</small>`:''}</td><td class="num">${baht(c.base+c.exc)}${c.bottle?`<small>+ ขวดยา ${baht(c.bottle)} ไม่นับยอด</small>`:''}${c.exc?`<small>ราคาพิเศษ ${baht(c.exc)}</small>`:''}</td><td>${tiered?`<span class="chip">${c.tier+1} · ${pct(c.rate)}</span>${c.toNext>0?`<small>ขาด ${baht(c.toNext)}</small>`:''}`:pct(K.OLD_RATE)}</td><td class="num"><b>${baht(c.total)}</b></td></tr>`).join('')+
       `</tbody><tfoot><tr><td>รวม</td><td class="num">${baht(list.reduce((a,x)=>a+x.c.base+x.c.exc,0))}</td><td></td><td class="num">${baht(list.reduce((a,x)=>a+x.c.total,0))}</td></tr></tfoot></table></div>`
     :'<p class="empty">ไม่มียอดตัวแทนในเดือนนี้</p>')+`</section>`;
-  h+=`<p class="hint">ทุกสินค้าคิดตามขั้น ยกเว้นค่าขวดยาไม่นับยอด · เปลี่ยนเส้น/เรต/ค่าขวด: ไฟล์ commission.js (ที่เดียว) · <a href="${esc(GAS_URL+'?report=commission&key='+encodeURIComponent(KEY))}" target="_blank" rel="noopener" style="color:var(--accent)">หน้าสรุปแบบเดิม (10%)</a></p>`;
+  h+=`<p class="hint">ทุกสินค้าคิดตามขั้น ยกเว้นค่าขวดยาไม่นับยอด · เปลี่ยนเส้น/เรต/ค่าขวด: ไฟล์ commission.js (ที่เดียว)</p>`;
   $('#app').innerHTML=h;
   $('#prev').onclick=()=>{VIEW=shift(VIEW,-1);render()};$('#next').onclick=()=>{VIEW=shift(VIEW,1);render()};
   document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{ASK=+b.dataset.ask;render()});
@@ -133,10 +137,12 @@ async function markPaid(o,btn,msg){
   const nos=[...new Set(o.unpaid.map(x=>x.no))];let r=null;
   try{r=await (await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'markCommissionPaid',key:KEY,orderNumbers:nos})})).json()}catch(e){}
   if(r&&r.result==='success'){const lb=r.payoutLabel||'บันทึกแล้ว';ROWS.forEach(x=>{if(nos.includes(x.no))x.round=lb});ASK=null;render()}
-  else{btn.disabled=false;msg.className='ok bad';msg.textContent='บันทึกไม่สำเร็จ'+(r&&r.message?': '+r.message:'')+' — ใช้หน้าสรุปแบบเดิมแทนได้'}
+  else{btn.disabled=false;msg.className='ok bad';msg.textContent='บันทึกไม่สำเร็จ'+(r&&r.message?': '+r.message:'')+' — ลองใหม่อีกครั้ง'}
 }
+// สลับแท็บแบบแทนที่หน้าเดิม เพื่อให้ปุ่มย้อนกลับไปหน้าหลังร้านเสมอ
+document.querySelectorAll('.vtabs a').forEach(a=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();location.replace(a.getAttribute('href'))}));
 load();
 </script>
-<script src="nav.js?v=11"></script>
+<script src="nav.js?v=12"></script>
 </body>
 </html>
