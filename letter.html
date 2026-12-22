@@ -12,7 +12,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <script src="cart.js?v=20261220" defer></script>
 </head>
-<body data-fx-stage="fill">
+<body data-fx-stage="fill" data-fx-end="fit">
 <!--
 Open-source fonts embedded below (Prompt, Mali and Kanit: Thai characters only, unmodified outlines; Russo One: complete):
   Prompt  - Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)
@@ -265,14 +265,24 @@ body.bulk .panel .step.bulk-only > .hint, body.bulk .panel .step.bulk-only > .co
 /* ---- หัว + ภาพ 3 มิติค้างจอ (stickyhead.js ห่อ .viz + .summary เป็น .fx-side) ----
    861–1099px (และจอกว้างแต่เตี้ยกว่า 640px): คอลัมน์ซ้าย = ภาพ + ราคา/ปุ่มสั่ง ติดจอใต้หัว · ขวา = ชื่อ/Font/ตัวอักษร แล้วต่อด้วยสี
    ≥1100px: คง 3 คอลัมน์เดิม (ภาพ | ขั้นตอน+ราคา | สี) · ภาพติดจอใต้หัว สูงพอดีจอที่เหลือ */
+/* รูปจริงอยู่แถวสุดท้ายใน .app (ภาพ 3 มิติค้างได้แค่ในกรอบ .app) → ค้างต่อเนื่องจนสุดหน้า */
+.real { grid-area: gal; min-width: 0; }
+@media (max-width: 860px) { .app { grid-template-areas: "viz" "panel" "col" "sum" "gal"; } }
+/* มือถือ: หัว+ภาพค้างราว 55% ของจอ → ช่องกรอก/ปุ่มที่โฟกัสต้องเลื่อนมาอยู่ใต้ภาพ ไม่โดนบัง */
+@media (max-width: 860px) { html { scroll-padding-top: calc(55vh + 16px); } }
 @media (min-width: 861px) {
-  body .app.fx-has-side { grid-template-areas: "side panel" "side col" !important; grid-template-rows: auto 1fr !important; }
+  body .app.fx-has-side { grid-template-areas: "side panel" "side col" "side gal" !important; grid-template-rows: auto auto 1fr !important; }
+  .rgrid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  /* cart.js ห่อปุ่มสั่งซื้อไว้ใน .fxc-row → จอเตี้ย (fx-tight) ให้ทั้งแถวติดขอบล่างกล่อง */
+  .fx-side.fx-tight .fxc-row { position: sticky; bottom: 0; z-index: 1; background: var(--surface); box-shadow: 0 10px 0 10px var(--surface); }
+  .fx-side.fx-tight .fxc-row > .order-btn { position: static; box-shadow: none; }
 }
 @media (min-width: 1100px) and (min-height: 640px) {
-  body .app.fx-has-side { grid-template-areas: "viz panel col" "viz sum col" !important; grid-template-rows: auto 1fr !important; }
+  body .app.fx-has-side { grid-template-areas: "viz panel col" "viz sum col" "viz gal gal" !important; grid-template-rows: auto auto 1fr !important; }
   .app > .fx-side { display: contents; }
-  .app .viz { position: sticky; top: calc(var(--fx-hdr, 0px) + 12px); height: calc(100vh - var(--fx-hdr, 0px) - 24px); }
+  .app .viz { position: sticky; top: calc(var(--fx-hdr, 0px) + 12px); height: calc(100vh - var(--fx-hdr, 0px) - 24px); margin-bottom: -10px; } /* -10px: กันขอบท้ายหน้าดันภาพขึ้นตอนเลื่อนสุด */
   .app .viz .stage { height: auto; flex: 1 1 auto; min-height: 360px; }
+  .rgrid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 }
 </style>
 
@@ -386,12 +396,12 @@ body.bulk .panel .step.bulk-only > .hint, body.bulk .panel .step.bulk-only > .co
         <span class="hint">เลือกสีเดียวกันทั้งสองแถว = ทั้งชิ้นสีเดียว</span>
       </div>
     </div>
+    <section class="real" aria-labelledby="realH">
+      <h2 id="realH">รูปจริงจากงานที่ส่งลูกค้า</h2>
+      <p class="hint">แตะรูปเพื่อดูภาพใหญ่</p>
+      <div class="rgrid" id="realGrid"></div>
+    </section>
   </div>
-  <section class="real" aria-labelledby="realH">
-    <h2 id="realH">รูปจริงจากงานที่ส่งลูกค้า</h2>
-    <p class="hint">แตะรูปเพื่อดูภาพใหญ่</p>
-    <div class="rgrid" id="realGrid"></div>
-  </section>
   <div class="rlb" id="realLb" role="dialog" aria-modal="true" aria-label="รูปจริง" hidden>
     <img id="realImg" alt="">
     <button type="button" class="rb rx" id="realX" aria-label="ปิด">✕</button>
