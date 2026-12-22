@@ -9,6 +9,8 @@
  *     ปุ่มสั่งซื้อติดขอบล่างกล่อง (fx-tight) · ถ้ายังไม่พออีก คอลัมน์นั้นเลื่อนตามปกติ
  * มือถือ (≤ 860px)
  *   - หัว + ภาพตัวอย่าง (.viz) ค้างจอทั้งคู่ · ย่อภาพให้หัว+ภาพรวมกันราว 55% ของความสูงจอ
+ * ท้ายหน้าสั้น (เช่น switchframe.html มีแค่ footer ต่อจากตัวเลือก): ใส่ <body data-fx-end="fit"> ให้คอลัมน์ที่ติดจอ
+ *   ไม่ไหลขึ้นไปอยู่ใต้หัวตอนเลื่อนถึงท้ายหน้า (คิดระยะท้ายหน้าเข้าไปในความสูงที่ใช้ได้ ถ้ายังไม่พอ ให้คอลัมน์ล้นลงที่ว่างท้ายหน้า)
  * หน้าที่ย่อภาพเอง (snack.html) ใส่ <body data-fx-fit="own"> แล้วอ่านค่า FxStickyHead.hdr() · ความสูงหัวเปลี่ยน → event 'fx:hdr'
  * ไม่เปลี่ยนข้อความ ราคา รูป สี ฟอนต์
  */
@@ -69,6 +71,10 @@
   }
 
   var ownFit = document.body && document.body.getAttribute('data-fx-fit') === 'own';
+  var endFit = document.body && document.body.getAttribute('data-fx-end') === 'fit';
+  // ภาพ 3 มิติที่คำนวณขนาดกล้องตามกรอบเอง (ResizeObserver): <body data-fx-stage="fill"> ย่อด้วยความสูงแทนความกว้าง
+  var fillStage = document.body && document.body.getAttribute('data-fx-stage') === 'fill';
+  var foot = endFit ? document.querySelector('.wrap > footer') : null;
   var hdr = 0;
 
   function measure() {
@@ -101,7 +107,7 @@
 
   var shrunk = [];
   function resetShrink() {
-    shrunk.forEach(function (e) { e.style.maxWidth = ''; e.style.marginInline = ''; e.style.minHeight = ''; });
+    shrunk.forEach(function (e) { e.style.maxWidth = ''; e.style.marginInline = ''; e.style.minHeight = ''; e.style.height = ''; e.style.aspectRatio = ''; });
     shrunk = [];
   }
   // ย่อสื่อหลักแบบคงสัดส่วน (จำกัดความกว้าง) ให้ box สูงไม่เกิน budget
@@ -119,8 +125,14 @@
       if (!w || !h) return false;
       var nh = Math.max(minH, h - over);
       if (nh >= h - 0.5) return false;
-      m.style.maxWidth = Math.floor(w * nh / h) + 'px';
-      m.style.marginInline = 'auto';
+      if (fillStage && m.matches('.stage, .stage3d')) {
+        // ภาพ 3 มิติ: ลดความสูง คงความกว้างเต็มช่อง (กล้องคำนวณสัดส่วนใหม่เอง) ปุ่ม/คำแนะนำในกรอบไม่ชนกัน
+        m.style.aspectRatio = 'auto';
+        m.style.height = Math.floor(nh) + 'px';
+      } else {
+        m.style.maxWidth = Math.floor(w * nh / h) + 'px';
+        m.style.marginInline = 'auto';
+      }
       if (shrunk.indexOf(m) < 0) shrunk.push(m);
     }
     return box.offsetHeight - budget <= 1;
@@ -136,26 +148,52 @@
       resetShrink();
       var vh = window.innerHeight;
       if (window.matchMedia(MOBILE).matches) {
-        cols.forEach(function (c) { c.classList.remove('fx-stick'); });
+        cols.forEach(function (c) { c.classList.remove('fx-stick'); c.style.marginBottom = ''; c.style.maxHeight = ''; });
+        if (foot) foot.style.paddingLeft = '';
         if (viz) shrinkTo(viz, Math.round(vh * MOBILE_SHARE) - hdr, 90);
       } else {
         var budget = vh - hdr - GAP * 2;
         cols.forEach(function (c) {
-          c.classList.remove('fx-tight');
-          var isSide = c === side, ok = c.offsetHeight <= budget;
-          // ภาพตัวอย่างย่อได้ แต่ไม่เล็กกว่าราว 30% ของพื้นที่
-          if (!ok && (isSide || c === viz)) ok = shrinkTo(c, budget, Math.max(120, Math.round(budget * 0.3)));
-          if (!ok && isSide && sum) {
-            c.classList.add('fx-tight');
-            var ob = sum.querySelector('.order-btn');
-            ok = c.offsetHeight <= budget + 1 && sum.clientHeight >= Math.min(sum.scrollHeight, 130) && (!ob || ob.getBoundingClientRect().bottom <= c.getBoundingClientRect().bottom + 1);
-            if (!ok) c.classList.remove('fx-tight');
+          c.style.marginBottom = '';
+          if (foot) foot.style.paddingLeft = '';
+          if (endFit && c === side && app) {
+            // ระยะจากท้าย .app ถึงท้ายหน้า: ตอนเลื่อนสุด คอลัมน์ติดจอจะถูกดันขึ้นด้วยระยะนี้
+            var tail = Math.max(0, root.scrollHeight - (app.getBoundingClientRect().bottom + window.scrollY));
+            var room = vh - hdr - GAP - tail;       // ความสูงที่คอลัมน์ใช้ได้โดยไม่มุดใต้หัวตอนเลื่อนสุด
+            if (room < budget && fitCol(c, room)) return;
+            if (fitCol(c, budget)) {
+              var over = c.offsetHeight - room;     // ยังเกิน → ให้ล้นลงที่ว่างท้ายหน้า (ไม่เกินระยะท้ายหน้า)
+              if (over > 0) {
+                c.style.marginBottom = -Math.min(over, tail) + 'px';
+                // footer อยู่ในที่ว่างนั้น → จัดข้อความ footer ไปอยู่กลางพื้นที่ขวาของคอลัมน์ ไม่ให้โดนบัง (ข้อความเหมือนเดิม)
+                if (foot) foot.style.paddingLeft = Math.max(0, Math.ceil(c.getBoundingClientRect().right - foot.getBoundingClientRect().left + 20)) + 'px';
+              }
+            }
+            return;
           }
-          c.classList.toggle('fx-stick', ok);
-          if (!ok && (isSide || c === viz)) resetShrink();
+          fitCol(c, budget);
         });
       }
     } finally { busy = false; }
+  }
+
+  function fitCol(c, budget) {
+    c.classList.remove('fx-tight');
+    c.style.maxHeight = '';
+    resetShrink();
+    var isSide = c === side, ok = c.offsetHeight <= budget;
+    // ภาพตัวอย่างย่อได้ แต่ไม่เล็กกว่าราว 30% ของพื้นที่
+    if (!ok && (isSide || c === viz)) ok = shrinkTo(c, budget, Math.max(120, Math.round(budget * 0.3)));
+    if (!ok && isSide && sum) {
+      c.classList.add('fx-tight');
+      c.style.maxHeight = budget + 'px'; // = ค่าใน CSS (fx-tight) ยกเว้นตอนคิดระยะท้ายหน้า (data-fx-end)
+      var ob = sum.querySelector('.order-btn');
+      ok = c.offsetHeight <= budget + 1 && sum.clientHeight >= Math.min(sum.scrollHeight, 130) && (!ob || ob.getBoundingClientRect().bottom <= c.getBoundingClientRect().bottom + 1);
+      if (!ok) { c.classList.remove('fx-tight'); c.style.maxHeight = ''; }
+    }
+    c.classList.toggle('fx-stick', ok);
+    if (!ok && (isSide || c === viz)) resetShrink();
+    return ok;
   }
 
   var raf = 0;

@@ -10,7 +10,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <script src="cart.js?v=20261220" defer></script>
 </head>
-<body>
+<body data-fx-end="fit" data-fx-stage="fill">
 <title>กรอบสวิตช์ไฟแบบคันโยก · Fixtory Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,6 +152,11 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
 .order-btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 .lever-tg { position: absolute; right: 12px; bottom: 10px; }
 .stage .state { position: absolute; left: 14px; top: 10px; font-size: 13px; font-weight: 600; background: var(--surface); border-radius: 999px; padding: 3px 12px; box-shadow: var(--shadow); }
+/* มือถือ: ภาพ 3 มิติค้างจอและเตี้ยลง → ย้ายคำแนะนำไปมุมขวาบน ไม่ให้ชนปุ่มคันโยกมุมขวาล่าง */
+@media (max-width: 860px) { .stage .tip { left: auto; right: 14px; top: 13px; bottom: auto; } }
+/* จอเตี้ย (fx-tight): cart.js ห่อปุ่มสั่งซื้อไว้ใน .fxc-row → ให้ทั้งแถว (ใส่ตะกร้า + ซื้อเลย) ติดขอบล่างกล่องแทนปุ่มเดี่ยว ไม่งั้นภาพ/กล่องเลิกค้างจอ */
+.fx-side.fx-tight .fxc-row { position: sticky; bottom: 0; z-index: 1; background: var(--surface); box-shadow: 0 10px 0 10px var(--surface); }
+.fx-side.fx-tight .fxc-row > .order-btn { position: static; box-shadow: none; }
 </style>
 <div class="wrap">
   <header>
@@ -316,6 +321,8 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
     var ball = new THREE.Mesh(new THREE.SphereGeometry(12, 48, 32), ballMat); ball.position.z = 40;
     leverGroup.add(stem, ball); scene.add(leverGroup);
     resize(); window.addEventListener('resize', resize);
+    // ภาพถูกย่อ/ขยายโดยไม่ได้เปลี่ยนขนาดหน้าต่าง (หัว+ภาพค้างจอ) → คำนวณขนาดภาพ 3 มิติใหม่ ไม่ให้ภาพยืด/เบลอ
+    if (window.ResizeObserver) new ResizeObserver(resize).observe($('stage'));
     // tap the lever to flip it
     var ray = new THREE.Raycaster(), down = null;
     renderer.domElement.addEventListener('pointerdown', function (e) { down = [e.clientX, e.clientY]; });
