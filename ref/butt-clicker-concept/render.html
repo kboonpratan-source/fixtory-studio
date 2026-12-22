@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<title>Butt clicker render</title>
+<style>
+@font-face{font-family:Prompt;src:url(fonts/prompt-thai-400-normal.woff2) format("woff2");font-weight:400;unicode-range:U+0E00-0E7F}
+@font-face{font-family:Prompt;src:url(fonts/prompt-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Prompt;src:url(fonts/prompt-thai-600-normal.woff2) format("woff2");font-weight:600;unicode-range:U+0E00-0E7F}
+@font-face{font-family:Prompt;src:url(fonts/prompt-latin-600-normal.woff2) format("woff2");font-weight:600}
+html,body{margin:0;background:#f4efe8;font-family:Prompt,sans-serif;color:#3a2f28}
+#wrap{position:relative;width:var(--w);height:var(--h)}
+canvas{display:block}
+.lab{position:absolute;text-align:center;transform:translateX(-50%);white-space:nowrap}
+.lab b{display:block;font-size:30px;font-weight:600}
+.lab span{font-size:19px;opacity:.75}
+#title{position:absolute;left:36px;top:26px;font-size:34px;font-weight:600}
+#sub{position:absolute;left:36px;top:74px;font-size:19px;opacity:.7}
+#stamp{position:absolute;right:28px;bottom:20px;font-size:17px;color:#a33;border:2px solid #a33;padding:4px 12px;border-radius:8px;background:#fff8}
+.dim{position:absolute;font-size:17px;background:#fffd;padding:2px 8px;border-radius:6px;border:1px solid #bbb}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="wrap"><div id="title"></div><div id="sub"></div><div id="stamp">ภาพร่างภายใน · ไม่ใช่รูปสินค้า</div></div>
+<script type="module">
+import * as THREE from 'three';
+import {toCreasedNormals} from 'three/addons/utils/BufferGeometryUtils.js';
+const P=new URLSearchParams(location.search);
+const view=P.get('view')||'compare';
+const W=+P.get('w')||1600, H=+P.get('h')||1000;
+document.documentElement.style.setProperty('--w',W+'px');document.documentElement.style.setProperty('--h',H+'px');
+const wrap=document.getElementById('wrap');
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setPixelRatio(1);r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+wrap.prepend(r.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#f4efe8');
+scene.add(new THREE.HemisphereLight(0xffffff,0xb9a58f,1.5));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-60,-90,140);sun.castShadow=true;
+sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-120,right:120,top:120,bottom:-120,near:1,far:500});sun.shadow.bias=-0.0004;sun.shadow.radius=6;
+scene.add(sun);
+const fill=new THREE.DirectionalLight(0xfff2e6,0.8);fill.position.set(90,-120,60);scene.add(fill);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),new THREE.ShadowMaterial({opacity:.18}));ground.receiveShadow=true;scene.add(ground);
+
+async function load(name,offset=[0,0,0],lift=0){
+  const js=await (await fetch(name+'.json')).json();
+  const g=new THREE.Group();
+  for(const p of js.parts){
+    let geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(p.pos,3));geo.setIndex(p.idx);
+    geo=toCreasedNormals(geo,Math.PI/5);
+    const mat=new THREE.MeshStandardMaterial({color:p.color,roughness:.62,metalness:0,side:THREE.DoubleSide});
+    const mesh=new THREE.Mesh(geo,mat);mesh.castShadow=true;mesh.receiveShadow=true;
+    if(p.kind==='cap') mesh.position.z=lift;
+    g.add(mesh);
+  }
+  g.position.set(...offset);scene.add(g);return g;
+}
+function cam(pos,target,fov=24){const c=new THREE.PerspectiveCamera(fov,W/H,1,2000);c.up.set(0,0,1);c.position.set(...pos);c.lookAt(...target);return c;}
+function label(x,y,b,s){const d=document.createElement('div');d.className='lab';d.style.left=x+'px';d.style.top=y+'px';d.innerHTML=`<b>${b}</b><span>${s}</span>`;wrap.append(d);}
+function proj(c,v){const p=new THREE.Vector3(...v).project(c);return[(p.x+1)/2*W,(1-p.y)/2*H];}
+const T=(t,s)=>{document.getElementById('title').textContent=t;document.getElementById('sub').textContent=s||'';};
+const INFO={corgi:['คอร์กี้','ก้นหัวใจขาว · หางกุดฟู'],orange_cat:['แมวส้ม','ลายสลิด · หางยาวพาดหลัง'],shiba:['ชิบะ','หางม้วนวง · ใต้ก้นสีครีม'],bunny:['กระต่าย','หางปอมปอม · เท้ายาว']};
+let c;
+if(view==='compare'){
+  const names=['corgi','orange_cat','shiba','bunny'];
+  for(let i=0;i<4;i++){const g=await load(names[i],[(i-1.5)*62,0,0]);g.rotation.z=0.42;}
+  c=cam([0,-440,150],[0,0,6],13.5);
+  T('Clicker ก้นสัตว์ · 4 แบบเทียบกัน','มุมหลังเฉียง · ขนาดราว 39×38×28 มม. · กดที่ก้นแล้วคลิก (สวิตช์ MX)');
+  r.render(scene,c);
+  names.forEach((n,i)=>{const [x,y]=proj(c,[(i-1.5)*62,-14,0]);label(x,y+30,...INFO[n]);});
+}else if(view==='single'){
+  const name=P.get('model');
+  // ซ้าย = มุมหลัง, ขวา = มุมข้าง (โมเดลชุดที่สองหมุน)
+  const a=await load(name,[-30,0,0]);
+  const b=await load(name,[32,0,0]);b.rotation.z=-Math.PI/2;b.position.set(30,0,0);
+  c=cam([0,-360,80],[0,0,12],12);
+  T(INFO[name][0]+' · '+INFO[name][1],'ซ้าย: มุมหลัง · ขวา: มุมข้าง · ชิ้นก้น = ปุ่มกด (กดเข้าหาตัว) · ชิ้นตัว+ขา = ฐานใส่สวิตช์');
+  r.render(scene,c);
+}else if(view==='section'){
+  await load('section',[0,0,0]);
+  c=cam([-260,-6,40],[0,1,13],12.5);
+  T('ภาพตัดครึ่ง (คอร์กี้) · ช่องสวิตช์','ฐาน: ช่อง 14×14 บนเพลตหนา 1.5 มม. · ฝาก้น: รูกากบาท 4.15×1.35 (+0.1) · กดก้นเข้าหาตัว ~3.8 มม.');
+  r.render(scene,c);
+  const dims=[[[0,7.35,20.6],'เพลต 14×14 หนา 1.5',[300,215]],[[0,11,11],'สวิตช์ MX (นอนแกนหน้า-หลัง)',[170,470]],[[0,14,5],'ฐาน = ตัว + ขาหลัง (สีหลัก)',[200,800]],[[0,-3.3,14],'รูกากบาท 4.25×1.45 ลึก 3.8',[1130,560]],[[0,-1.9,25.5],'ช่องว่างกด ~3.8 มม.',[1000,170]],[[0,-12,21],'ฝาก้น = ปุ่มกด (ชิ้นตัน)',[1180,330]]];
+  dims.forEach(([v,t,L])=>{const[x,y]=proj(c,v);const d=document.createElement('div');d.className='dim';d.textContent=t;d.style.left=L[0]+'px';d.style.top=(L[1]-16)+'px';wrap.append(d);
+    const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width',W);s.setAttribute('height',H);s.style.cssText='position:absolute;left:0;top:0;pointer-events:none';
+    const lx=L[0]<x?L[0]+d.offsetWidth:L[0];
+    s.innerHTML=`<line x1="${x}" y1="${y}" x2="${lx}" y2="${L[1]}" stroke="#555" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="5" fill="#d23b3b" stroke="#fff" stroke-width="1.5"/>`;wrap.append(s);});
+}
+await document.fonts.ready;
+document.body.dataset.done='1';
+</script></body></html>
