@@ -154,6 +154,9 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
 .stage .state { position: absolute; left: 14px; top: 10px; font-size: 13px; font-weight: 600; background: var(--surface); border-radius: 999px; padding: 3px 12px; box-shadow: var(--shadow); }
 /* มือถือ: ภาพ 3 มิติค้างจอและเตี้ยลง → ย้ายคำแนะนำไปมุมขวาบน ไม่ให้ชนปุ่มคันโยกมุมขวาล่าง */
 @media (max-width: 860px) { .stage .tip { left: auto; right: 14px; top: 13px; bottom: auto; } }
+/* จอเตี้ย (fx-tight): cart.js ห่อปุ่มสั่งซื้อไว้ใน .fxc-row → ให้ทั้งแถว (ใส่ตะกร้า + ซื้อเลย) ติดขอบล่างกล่องแทนปุ่มเดี่ยว ไม่งั้นภาพ/กล่องเลิกค้างจอ */
+.fx-side.fx-tight .fxc-row { position: sticky; bottom: 0; z-index: 1; background: var(--surface); box-shadow: 0 10px 0 10px var(--surface); }
+.fx-side.fx-tight .fxc-row > .order-btn { position: static; box-shadow: none; }
 </style>
 <div class="wrap">
   <header>
