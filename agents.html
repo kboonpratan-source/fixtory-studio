@@ -80,6 +80,8 @@ button.warn{background:var(--bad);color:#fff;border-color:var(--bad)}.ok.bad{col
   </section>
 </div>
 
+<script src="pgroup.js?v=1"></script>
+<script src="commission.js?v=2"></script>
 <script>
 const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
 const SITE="https://fixtory-studio.pages.dev";
@@ -90,7 +92,7 @@ const KEY=(()=>{try{return localStorage.getItem('fxLabelKey')||''}catch(e){retur
 const clean=s=>s.toLowerCase().replace(/[^a-z0-9_-]/g,'');
 function urls(n){const q='?sale='+encodeURIComponent(n);return[
   {k:'cat',t:'ลิงก์สำหรับลูกค้า',who:'ตัวแทนส่งลิงก์นี้ลิงก์เดียวให้ลูกค้า — ดูสินค้าครบทุกตัวแล้วกดสั่งได้เลย ยอดนับเป็นของตัวแทนอัตโนมัติ',u:SITE+'/catalog'+q},
-  {k:'me',t:'ลิงก์สำหรับตัวแทนเอง',who:'ให้ตัวแทนเก็บไว้ดูยอดขาย ค่าคอม และอัปเดตสถานะออเดอร์ของตัวเอง — ห้ามส่งให้ลูกค้า',u:GAS_URL+q}]}
+  {k:'me',t:'ลิงก์สำหรับตัวแทนเอง',who:'ให้ตัวแทนเก็บไว้ดูยอดขาย ค่าคอม และอัปเดตสถานะออเดอร์ของตัวเอง — ห้ามส่งให้ลูกค้า',u:SITE+'/sales'+q}]}
 async function copy(t,el){try{await navigator.clipboard.writeText(t);if(el){el.textContent='คัดลอกแล้ว ✓';setTimeout(()=>el.textContent='',2000)}}catch(e){prompt('คัดลอกลิงก์นี้',t)}}
 function render(){
   const n=clean($('#nm').value);if($('#nm').value!==n)$('#nm').value=n;
@@ -105,7 +107,7 @@ function render(){
   $('#links').innerHTML=U.map(x=>`<div class="ln"><b>${x.t}</b><span class="who">${x.who}</span><code>${esc(x.u)}</code><div class="row"><button type="button" data-u="${esc(x.u)}" class="${x.k==='cat'?'pri':''}">คัดลอก</button><a href="${esc(x.u)}" target="_blank" rel="noopener"><button type="button">เปิดดู</button></a><span class="ok"></span></div></div>`).join('');
   $('#links').hidden=false;
   $('#links').querySelectorAll('button[data-u]').forEach(b=>b.onclick=()=>copy(b.dataset.u,b.parentNode.querySelector('.ok')));
-  const m=`สวัสดีค่ะ ลิงก์ตัวแทนขาย Fixtory Studio ของ ${n}\n\n🛍 ส่งให้ลูกค้า (แคตตาล็อก + สั่งซื้อ):\n${U[0].u}\n\n📊 ไว้ดูยอดขาย/ค่าคอมของตัวเอง (ห้ามส่งให้ลูกค้า):\n${U[1].u}\n\nออเดอร์ที่ลูกค้าสั่งผ่านลิงก์แรก จะนับเป็นยอดของ ${n} อัตโนมัติ ค่าคอม 10% จ่ายทุกวันที่ 1 ของเดือนถัดไป (นับเฉพาะออเดอร์ที่จ่ายเงินและจัดส่งแล้ว)`;
+  const m=`สวัสดีค่ะ ลิงก์ตัวแทนขาย Fixtory Studio ของ ${n}\n\n🛍 ส่งให้ลูกค้า (แคตตาล็อก + สั่งซื้อ):\n${U[0].u}\n\n📊 ไว้ดูยอดขาย/ค่าคอมของตัวเอง (ห้ามส่งให้ลูกค้า):\n${U[1].u}\n\nออเดอร์ที่ลูกค้าสั่งผ่านลิงก์แรก จะนับเป็นยอดของ ${n} อัตโนมัติ ค่าคอมจ่ายทุกวันที่ 1 ของเดือนถัดไป (นับเฉพาะออเดอร์ที่จ่ายเงินและจัดส่งแล้ว ไม่รวมค่าส่ง)\n\nค่าคอมแบบขั้น (ยอดตั้งแต่ ${FxComm.monthLabel(FX_COMM.START,true)}) คิดต่อเดือน เฉพาะส่วนที่เกิน:\n${FX_COMM.TIERS.map((t,i)=>{const f=i?FX_COMM.TIERS[i-1].upTo:0;return '• '+(t.upTo===Infinity?'ส่วนที่เกิน '+baht(f):i?'ส่วนที่เกิน '+baht(f)+'–'+baht(t.upTo):baht(0)+'–'+baht(t.upTo)+' แรก')+' = '+FxComm.fmtRate(t.rate)}).join('\n')}\n(ทุกสินค้าคิดตามขั้น ยกเว้นค่าขวดยาไม่นับยอด) · ดูยอดเดือนนี้ ขั้น และขาดอีกเท่าไรได้ที่ลิงก์ที่สอง`;
   $('#msg').textContent=m;$('#msgCard').hidden=false;
   $('#copyMsg').onclick=()=>copy(m,$('#msgOk'));
   $('#shareMsg').hidden=!navigator.share;$('#shareMsg').onclick=()=>navigator.share({text:m}).catch(()=>{});
@@ -119,6 +121,9 @@ async function loadAgents(){
   AG={};const get=n=>{const k=n.toLowerCase();return AG[k]=AG[k]||{name:n,status:'ใช้งาน',o:new Set(),sum:0,listed:false}};
   (r.agents||[]).forEach(a=>{const g=get(a.name);g.status=a.status||'ใช้งาน';g.listed=true;g.display=a.display||'';g.contact=a.contact||''});
   r.rows.filter(x=>x.sale&&x.status!=='ยกเลิก'&&x.pay!=='ยกเลิก').forEach(x=>{const g=get(x.sale);g.o.add(x.no);g.sum+=x.price});
+  // เดือนนี้: ยอดที่นับค่าคอม (จ่ายแล้ว+จัดส่งแล้ว) → ขั้น + ค่าคอมประมาณการ (commission.js)
+  const NOWM=FxComm.monthOf(new Date());
+  Object.values(FxComm.groupBySaleMonth(r.rows)).filter(g=>g.month===NOWM).forEach(g=>{const a=get(g.rows[0].sale);a.mc=FxComm.calc(g.ok,NOWM)});
   renderAgents();render();
 }
 let ASK=null;
@@ -127,7 +132,7 @@ function renderAgents(){
   const all=Object.values(AG).sort((a,b)=>b.sum-a.sum||a.name.localeCompare(b.name));
   const on=all.filter(a=>a.status!=='เลิกแล้ว'),off=all.filter(a=>a.status==='เลิกแล้ว');
   const row=a=>{const isOff=a.status==='เลิกแล้ว',k=esc(a.name);
-    return `<tr${isOff?' style="opacity:.75"':''}><td>${k} <span class="st ${isOff?'off':'on'}">${isOff?'เลิกแล้ว':'ใช้งาน'}</span>${a.contact&&!isOff?`<br><span style="font-size:12px;color:var(--muted)">โชว์ลูกค้า: ${esc(a.display||a.name)} · ${esc(a.contact)}</span>`:''}</td><td class="num">${a.o.size}</td><td class="num">${baht(a.sum)}</td><td style="text-align:right;white-space:nowrap">`+
+    return `<tr${isOff?' style="opacity:.75"':''}><td>${k} <span class="st ${isOff?'off':'on'}">${isOff?'เลิกแล้ว':'ใช้งาน'}</span>${a.mc&&a.mc.sales>0?`<br><span style="font-size:12px;color:var(--muted)">เดือนนี้ นับ ${baht(a.mc.base+a.mc.exc)}${a.mc.bottle?` (+ ขวดยา ${baht(a.mc.bottle)} ไม่นับยอด)`:''}${a.mc.tiered?` · ขั้น ${a.mc.tier+1} (${FxComm.fmtRate(a.mc.rate)})`:''} · คอม ≈ ${baht(a.mc.total)}${a.mc.tiered&&a.mc.toNext>0?` · ขาด ${baht(a.mc.toNext)}`:''}</span>`:''}${a.contact&&!isOff?`<br><span style="font-size:12px;color:var(--muted)">โชว์ลูกค้า: ${esc(a.display||a.name)} · ${esc(a.contact)}</span>`:''}</td><td class="num">${a.o.size}</td><td class="num">${baht(a.sum)}</td><td style="text-align:right;white-space:nowrap">`+
       (ASK===a.name.toLowerCase()?`<button type="button" class="${isOff?'pri':'warn'}" data-do="${k}" data-st="${isOff?'ใช้งาน':'เลิกแล้ว'}">${isOff?'ยืนยันเปิด':'ยืนยันปิด'}</button> <button type="button" data-no>ไม่</button>`
         :`${isOff?'':`<button type="button" data-n="${k}">ดูลิงก์</button> `}<button type="button" data-ask="${k}">${isOff?'เปิดใช้':'ปิดใช้'}</button>`)+`</td></tr>`};
   const table=list=>'<table><thead><tr><th>ตัวแทน</th><th class="num">ออเดอร์</th><th class="num">ยอดขาย</th><th></th></tr></thead><tbody>'+list.map(row).join('')+'</tbody></table>';
@@ -159,6 +164,6 @@ async function saveContact(n){
 }
 loadAgents();
 </script>
-<script src="nav.js?v=9"></script>
+<script src="nav.js?v=10"></script>
 </body>
 </html>

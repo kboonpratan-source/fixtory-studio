@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("fx-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ยอดขายตัวแทน · Fixtory Studio</title>
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1EB;--surface:#fff;--sunk:#F3ECE4;--ink:#2C2420;--muted:#7A6E66;--faint:#A89D94;--line:#E6DDD3;--accent:#C4704B;--accent-soft:#F5E3D8;--on-accent:#fff;--bad:#b3261e;--ok:#23683d;--t1:#E3C9B8;--t2:#D9946F;--t3:#B85C36}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#3d342e;--accent:#e08a62;--accent-soft:#3a2a21;--on-accent:#1d1916;--bad:#ff8a80;--ok:#8fd3a5;--t1:#5a4436;--t2:#a8674a;--t3:#e08a62}}
+:root[data-theme="dark"]{--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#3d342e;--accent:#e08a62;--accent-soft:#3a2a21;--on-accent:#1d1916;--bad:#ff8a80;--ok:#8fd3a5;--t1:#5a4436;--t2:#a8674a;--t3:#e08a62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+h1{font-size:21px;margin:0}.sub{font-size:13px;color:var(--muted);margin:2px 0 14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 10px}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.mnav b{font-size:15px}
+.mnav button{font:inherit;font-weight:700;font-size:16px;width:36px;height:36px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.mnav button:disabled{opacity:.35;cursor:default}
+.lbl{font-size:13px;color:var(--muted)}
+.big{font-size:34px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.bar{position:relative;display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--sunk);margin:14px 0 4px}
+.bar i{display:block;height:100%}
+.bar .seg{position:absolute;top:0;bottom:0;width:2px;background:var(--surface)}
+.ticks{position:relative;height:16px;font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.next{margin:10px 0 0;font-size:15px;line-height:1.55}.next b{color:var(--accent)}
+.comm{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:2px}
+.comm .big{color:var(--ok)}
+.rows{margin-top:10px;border-top:1px solid var(--line)}
+.rw{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.rw span:first-child{color:var(--muted)}.rw span:last-child{white-space:nowrap;text-align:right}.rw.dim{opacity:.5}.rw small{font-size:12px;color:var(--faint)}.rw{align-items:center}.rw.tot{font-weight:800;border-bottom:none}
+.note{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+.pend{background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;margin-top:12px}
+.tiers{display:grid;gap:6px}
+.tr{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.tr i{width:14px;height:14px;border-radius:4px}.tr b{font-variant-numeric:tabular-nums}
+.ex{font-size:13px;color:var(--muted);line-height:1.7;margin:10px 0 0;padding-left:18px}
+.od{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.od:last-child{border-bottom:none}.od .p{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.od .m{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;border-radius:99px;padding:0 7px;font-size:11.5px;font-weight:600;margin-left:4px;background:var(--sunk);color:var(--muted)}
+.tag.ok{background:#e3f3e8;color:#23683d}.tag.x{background:#fdf0d5;color:#8a5a00}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.ok{background:#1f3527;color:#8fd3a5}:root:not([data-theme="light"]) .tag.x{background:#3a2f17;color:#f0c674}}
+:root[data-theme="dark"] .tag.ok{background:#1f3527;color:#8fd3a5}:root[data-theme="dark"] .tag.x{background:#3a2f17;color:#f0c674}
+a.btn{display:block;text-align:center;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--accent);border:1.5px solid var(--accent);border-radius:99px;padding:10px 14px}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+.alert{background:#fdf0d5;color:#6b4700;border-radius:12px;padding:12px;font-size:14px;line-height:1.6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .alert{background:#3a2f17;color:#f0c674}}
+:root[data-theme="dark"] .alert{background:#3a2f17;color:#f0c674}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="ttl">ยอดขายตัวแทน</h1>
+  <p class="sub">Fixtory Studio · อัปเดตทุกครั้งที่เปิดหน้านี้ · <b>ห้ามส่งลิงก์นี้ให้ลูกค้า</b></p>
+  <div id="app"><section class="card"><p class="empty">กำลังโหลด…</p></section></div>
+</div>
+<script src="pgroup.js?v=1"></script>
+<script src="commission.js?v=2"></script>
+<script>
+const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const baht=n=>'฿'+Math.round(n).toLocaleString('th-TH');
+const C=FxComm,K=FX_COMM,pct=C.fmtRate;
+const SALE=(new URLSearchParams(location.search).get('sale')||'').trim().toLowerCase();
+const OLD_URL=GAS_URL+'?sale='+encodeURIComponent(SALE);
+const NOW=C.monthOf(new Date());
+let ROWS=[],VIEW=NOW,FIRST=NOW;
+const TC=['var(--t1)','var(--t2)','var(--t3)'];
+
+function shift(m,n){const[y,mo]=m.split('-').map(Number);const d=new Date(Date.UTC(y,mo-1+n,1));return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')}
+function oldLink(){return `<a class="btn" href="${esc(OLD_URL)}" target="_blank" rel="noopener">อัปเดตสถานะ / การชำระเงินของออเดอร์ →</a>`}
+
+async function load(){
+  if(!SALE){$('#app').innerHTML='<section class="card"><p class="empty">ลิงก์ไม่ครบ — ขอลิงก์ "ไว้ดูยอดขาย/ค่าคอม" จากร้านอีกครั้ง</p></section>';return}
+  $('#ttl').textContent='ยอดขายของ '+SALE;document.title='ยอดขาย '+SALE+' · Fixtory Studio';
+  let r=null;try{r=await (await fetch(GAS_URL+'?tier=1&sale='+encodeURIComponent(SALE)+'&t='+Date.now())).json()}catch(e){}
+  if(!r||r.result!=='success'){
+    $('#app').innerHTML=`<section class="card"><div class="alert">ยังดึงยอดแบบขั้นไม่ได้ตอนนี้ — ดูยอดและอัปเดตออเดอร์ได้ที่หน้าเดิมก่อน</div><div style="margin-top:12px">${oldLink()}</div></section>`;return}
+  ROWS=r.rows.map(x=>Object.assign({},x,{col:x.kc?'1':''}));
+  const ms=ROWS.map(x=>C.monthOf(x.d)).filter(Boolean).sort();FIRST=ms[0]&&ms[0]<NOW?ms[0]:NOW;
+  render();
+}
+
+function tierBar(c){
+  const T=K.TIERS,max=T[T.length-2].upTo*1.25,w=v=>Math.min(100,v/max*100);
+  let segs='',from=0;
+  T.forEach((t,i)=>{const to=Math.min(t.upTo,max),fill=Math.max(0,Math.min(c.base,to)-from);segs+=`<i style="width:${w(fill)}%;background:${TC[i]}"></i>`;from=to});
+  const marks=T.slice(0,-1).map(t=>`<span class="seg" style="left:${w(t.upTo)}%"></span>`).join('');
+  const ticks=['฿0'].concat(T.slice(0,-1).map(t=>`<span style="left:${w(t.upTo)}%">${baht(t.upTo)}</span>`));
+  return `<div class="bar" role="img" aria-label="ยอด ${baht(c.base)} จากเส้นขั้น ${T.slice(0,-1).map(t=>baht(t.upTo)).join(' และ ')}">${segs}${marks}</div>
+    <div class="ticks"><span style="left:0">฿0</span>${ticks.slice(1).join('')}</div>`;
+}
+
+function render(){
+  const m=VIEW,all=ROWS.filter(x=>C.monthOf(x.d)===m),ok=all.filter(C.countable);
+  const live=all.filter(x=>!C.countable(x)&&x.status!=='ยกเลิก'&&x.pay!=='ยกเลิก');
+  const c=C.calc(ok,m),isNow=m===NOW,ML=C.monthLabel(m,true);
+  const liveSum=live.reduce((a,x)=>a+x.price,0),liveOrders=new Set(live.map(x=>x.no)).size;
+  let h=`<section class="card">
+    <div class="mnav"><button type="button" id="prev" aria-label="เดือนก่อน"${m<=FIRST?' disabled':''}>‹</button><b>${isNow?'เดือนนี้ · ':''}${esc(ML)}</b><button type="button" id="next" aria-label="เดือนถัดไป"${m>=NOW?' disabled':''}>›</button></div>
+    <div class="lbl">ยอดที่นับค่าคอม (จ่ายเงิน + จัดส่งแล้ว)</div>
+    <div class="big">${baht(c.base+c.exc)}</div>`;
+  if(c.tiered){
+    h+=`<div style="margin-top:6px"><span class="chip">ขั้น ${c.tier+1} · ${pct(c.rate)}</span>${c.exc?` <span class="lbl">นับขึ้นขั้น ${baht(c.base)} · ราคาพิเศษ ${baht(c.exc)}</span>`:''}${c.bottle?` <span class="lbl">+ ค่าขวดยา ${baht(c.bottle)} ไม่นับยอด</span>`:''}</div>
+      ${tierBar(c)}
+      <p class="next">${c.toNext>0?`ขาดอีก <b>${baht(c.toNext)}</b> ถึงขั้น ${c.tier+2} (ส่วนที่เกินได้ ${pct(c.nextRate)})`:`อยู่ขั้นสูงสุดแล้ว — ยอดที่เกิน ${baht(K.TIERS[K.TIERS.length-2].upTo)} ได้ ${pct(c.rate)} 🎉`}</p>`;
+  }else{
+    h+=`<p class="note" style="margin-top:6px">เดือนนี้คิดค่าคอม ${pct(K.OLD_RATE)} ทุกออเดอร์เหมือนเดิม · เริ่มคิดแบบขั้นกับยอดเดือน ${esc(C.monthLabel(K.START,true))}</p>`;
+  }
+  h+=`<div class="rows" style="margin-top:14px"><div class="comm"><span class="lbl">${isNow?'ค่าคอมประมาณการเดือนนี้':'ค่าคอมเดือนนี้'}</span><span class="big" style="font-size:28px">${baht(c.total)}</span></div>`;
+  if(c.tiered){
+    c.parts.forEach(p=>{const rng=p.to===Infinity?`ส่วนเกิน ${baht(p.from)}`:p.from?`${baht(p.from)}–${baht(p.to)}`:`${baht(p.from)}–${baht(p.to)} แรก`;
+      h+=`<div class="rw${p.amt?'':' dim'}"><span>ขั้น ${p.i+1} · ${pct(p.rate)}<br><small>${rng}</small></span><span>${baht(p.amt)} → <b>${baht(p.comm)}</b></span></div>`});
+    if(c.exc)h+=`<div class="rw"><span>ราคาพิเศษ · ${pct(K.EXCEPT_RATE)}<br><small>คงที่ ไม่นับขึ้นขั้น</small></span><span>${baht(c.exc)} → <b>${baht(c.commExc)}</b></span></div>`;
+    if(c.bottle)h+=`<div class="rw"><span>ค่าขวดยา<br><small>ไม่นับยอด · ไม่มีค่าคอม</small></span><span>${baht(c.bottle)} → <b>${baht(0)}</b></span></div>`;
+  }else h+=`<div class="rw"><span>${pct(K.OLD_RATE)} ของยอด</span><span>${baht(c.base)} → <b>${baht(c.total)}</b></span></div>`;
+  h+=`</div>`;
+  const paidRows=ok.filter(x=>x.round);
+  if(ok.length)h+=`<p class="note">${paidRows.length===ok.length?`โอนค่าคอมเดือนนี้แล้ว (รอบ ${esc(paidRows[0].round)})`:isNow?'ร้านโอนค่าคอมวันที่ 1 ของเดือนถัดไป · ตัวเลขเปลี่ยนได้จนสิ้นเดือน':paidRows.length?'โอนไปแล้วบางส่วน · ส่วนที่เหลือโอนรอบถัดไป':'รอโอนวันที่ 1 รอบถัดไป'}</p>`;
+  if(liveSum)h+=`<div class="pend">⏳ ยังไม่นับ: <b>${baht(liveSum)}</b> จาก ${liveOrders} ออเดอร์ที่ยังรอจ่ายเงินหรือรอจัดส่ง — จะนับเข้ายอดเดือนนี้เมื่อจ่ายเงินและจัดส่งแล้ว${c.tiered&&c.toNext>0&&liveSum>=c.toNext?` <b>(ถ้าครบ จะขึ้นขั้น ${c.tier+2})</b>`:''}</div>`;
+  h+=`</section>`;
+
+  // ออเดอร์ของเดือน
+  const byNo={};all.forEach(x=>{const o=byNo[x.no]=byNo[x.no]||{no:x.no,d:new Date(x.d),name:x.name,status:x.status,pay:x.pay,sum:0,items:[],exc:false,bottle:0};o.sum+=x.price;o.items.push(pnameOf(x));if(c.tiered&&C.countable(x)&&C.exceptionOf(x))o.exc=true;if(c.tiered)o.bottle+=C.bottleOf(x)});
+  const ords=Object.values(byNo).sort((a,b)=>b.d-a.d);
+  h+=`<section class="card"><h2>ออเดอร์เดือนนี้ (${ords.length})</h2>`+(ords.length?ords.map(o=>{
+    const cnt=o.pay==='จ่ายแล้ว'&&o.status==='จัดส่งแล้ว',cancel=o.status==='ยกเลิก'||o.pay==='ยกเลิก';
+    const items=[...new Set(o.items)].join(', ');
+    return `<div class="od"><span><b>${esc(o.no)}</b> <span class="tag${cnt?' ok':''}">${cancel?'ยกเลิก':cnt?'นับค่าคอม':esc(o.pay)+' · '+esc(o.status)}</span>${o.exc?'<span class="tag x">ราคาพิเศษ</span>':''}${o.bottle?`<span class="tag x">ขวดยา ${baht(o.bottle)} ไม่นับยอด</span>`:''}</span><span class="p">${baht(o.sum)}</span>
+      <span class="m">${o.d.toLocaleDateString('th-TH',{day:'numeric',month:'short',timeZone:'Asia/Bangkok'})} · ${esc(o.name)} · ${esc(items)}</span></div>`}).join(''):'<p class="empty">ยังไม่มีออเดอร์ในเดือนนี้</p>')+`<div style="margin-top:12px">${oldLink()}</div></section>`;
+
+  // กติกา
+  const T=K.TIERS;
+  h+=`<section class="card"><h2>ค่าคอมแบบขั้น (ยอดตั้งแต่ ${esc(C.monthLabel(K.START,true))})</h2><div class="tiers">`+T.map((t,i)=>{const from=i?T[i-1].upTo:0;
+    return `<div class="tr"><i style="background:${TC[i]}"></i><span>${t.upTo===Infinity?`ส่วนที่เกิน ${baht(from)}`:i?`ส่วนที่เกิน ${baht(from)} ถึง ${baht(t.upTo)}`:`${baht(0)}–${baht(t.upTo)} แรก`}</span><b>${pct(t.rate)}</b></div>`}).join('')+
+    `</div><p class="note">คิดต่อเดือน เฉพาะออเดอร์ที่จ่ายเงินและจัดส่งแล้ว ไม่รวมค่าส่ง · คิดเฉพาะส่วนที่เกิน เช่น ยอด ${baht(8000)} = ${baht(500)} + ${baht(360)} = <b>${baht(C.calc([{price:8000}],K.START).total)}</b></p>`+
+    `<p class="note"><b>ทุกสินค้าคิดตามขั้น ยกเว้นค่าขวดยาไม่นับยอด</b> (ขวดยาที่ลูกค้าซื้อเพิ่มกับปลอกขวดยาดมเป็นราคาทุน จึงไม่นับยอดและไม่มีค่าคอม · ตัวปลอกนับตามปกติ)</p>`+
+    (K.EXCEPTIONS.length?`<p class="note" style="margin-bottom:0">ราคาพิเศษ/ราคาส่ง ได้ ${pct(K.EXCEPT_RATE)} คงที่ และไม่นับขึ้นขั้น:</p><ul class="ex">${K.EXCEPTIONS.map(e=>`<li>${esc(e.label)}</li>`).join('')}</ul>`:'')+`</section>`;
+  $('#app').innerHTML=h;
+  $('#prev').onclick=()=>{VIEW=shift(VIEW,-1);render()};$('#next').onclick=()=>{VIEW=shift(VIEW,1);render()};
+}
+load();
+</script>
+</body>
+</html>

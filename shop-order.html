@@ -1543,8 +1543,9 @@ function lines(){ // แต่ละชิ้น = 1 แถวใน Sheet (ต�
     const it={productName:'ต้นคริสต์มาสเกล็ดหิมะ',detail:stLabel(t)+' · รหัส '+t.code,price:ST_UNIT+' บาท',priceValue:ST_UNIT};
     const im=stImg(t.code);
     Object.defineProperty(it,'_pic',{value:im?{src:im,h:150}:{svg:stSVG(t,300),h:110},enumerable:false});out.push(it)}});
+  // "+ ขวดยา ฿65" ในรายละเอียด = ให้ commission.js หักค่าขวดออกจากยอด (ขวดยาไม่นับยอด/ไม่มีค่าคอม · AU 22 ธ.ค.)
   osCart.forEach(t=>{const P=OS[t.id];for(let i=0;i<t.qty;i++){
-    const code=osCode(t),u=osUnit(t),it={productName:P.name,detail:osLabel(t)+(t.bottle?' + ขวด'+P.bBrand:'')+' + แถมจี้ดอกไม้ (สีสุ่ม)'+(code?' · รหัส '+code:''),price:u+' บาท',priceValue:u};
+    const code=osCode(t),u=osUnit(t),it={productName:P.name,detail:osLabel(t)+(t.bottle?' + ขวดยา ฿'+P.bottle+(P.bBrand?' '+P.bBrand:''):'')+' + แถมจี้ดอกไม้ (สีสุ่ม)'+(code?' · รหัส '+code:''),price:u+' บาท',priceValue:u};
     const im=osImg(t);
     Object.defineProperty(it,'_pic',{value:{src:im||P.img+IMG_V,h:150},enumerable:false});out.push(it)}});
   fixCart.forEach(t=>{const P=FIX[t.id];for(let i=0;i<t.qty;i++){

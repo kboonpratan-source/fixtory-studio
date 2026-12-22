@@ -32,7 +32,7 @@
     ['star', 'รีวิวลูกค้า', 'reviews.html'],
     ['users', 'ตัวแทน', 'agents.html'],
     ['stock', 'สต๊อก & ต้นทุน', 'dashboard.html'],
-    ['coin', 'สรุปค่าคอมเซลล์', GAS_URL + '?report=commission&key=' + encodeURIComponent(key), 1],
+    ['coin', 'สรุปค่าคอมตัวแทน', 'commission.html'],
     ['sheet', 'ชีตออเดอร์', SHEET_URL, 1],
     ['edit', 'แก้ข้อมูลสินค้า', 'https://claude.ai/artifact/464DJRbj5uyXQzqGRXmeTy', 1],
     ['หน้าของลูกค้า'],
