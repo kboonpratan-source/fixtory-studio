@@ -1,4 +1,4 @@
-// Fixtory · ค่าคอมตัวแทน — ไฟล์ค่าตั้งเดียว + ตัวคำนวณ (AU OK 20 ธ.ค. 2569)
+// Fixtory · ค่าคอมตัวแทน — ไฟล์ค่าตั้งเดียว + ตัวคำนวณ (AU OK 20 ธ.ค. 2569 · ปรับ 22 ธ.ค.: ทุกสินค้าคิดตามขั้น · ขวดยาไม่นับยอด)
 // ใช้ร่วมกัน: sales.html (หน้ายอดตัวแทน) · commission.html (สรุปค่าคอมของร้าน) · agents.html (รายชื่อตัวแทน)
 // ต้องโหลด pgroup.js ก่อนไฟล์นี้ (ใช้ pgroupOf แยกกลุ่มสินค้า)
 //
@@ -15,20 +15,21 @@
       { upTo: 10000, rate: 0.12 },
       { upTo: Infinity, rate: 0.15 }
     ],
-    // รายการยกเว้น (ราคาส่งทางแชต/ราคาพิเศษ): ได้ EXCEPT_RATE คงที่ และ "ไม่นับ" ขึ้นขั้น
-    // group = กลุ่มสินค้าใน pgroup.js · price = ราคาของแถวนั้น (ตรงเป๊ะ) · re = คำในชื่อสินค้า/รายละเอียด
-    // แถวเข้าเงื่อนไขเมื่อตรงทุกช่องที่ใส่ไว้ในรายการนั้น
+    // รายการยกเว้น: ได้ EXCEPT_RATE คงที่ และ "ไม่นับ" ขึ้นขั้น — กลไกเก็บไว้ แต่ตอนนี้ไม่มีรายการ
+    // AU 22 ธ.ค. 2569: ทุกสินค้าคิดตามขั้นเหมือนกัน (ยกเลิก Alphabet ฿35 · Letter ฿49 · กรอบสวิตช์ ฿99 · ราคาส่ง/ราคาพิเศษ)
+    // ถ้าวันหน้าจะเปิดอีก: { label: 'ชื่อที่โชว์', group: 'keycap', price: 35 } · re: /คำในชื่อ|รายละเอียด/ · ตรงทุกช่องที่ใส่
     EXCEPT_RATE: 0.10,
-    EXCEPTIONS: [
-      { label: 'Alphabet ตัวเดียว ฿35', group: 'keycap', price: 35 },
-      { label: 'Fixtory Letter 10+ ฿49', group: 'letter', price: 49 },
-      { label: 'กรอบสวิตช์ 10+ ฿99', group: 'switchframe', price: 99 },
-      { label: 'ราคาส่ง/ราคาพิเศษ (เขียนไว้ในรายละเอียด)', re: /ราคาส่ง|ราคาพิเศษ/ }
-      // ร่างจาก Pricing 20 ธ.ค. — รอ PM/AU ยืนยันก่อน (ลบ // หน้าบรรทัดเพื่อเปิดใช้):
-      // ,{ label: 'Fixtory Letter 5–9 ฿55', group: 'letter', price: 55 }
-    ],
-    // เลขที่ออเดอร์ที่ทั้งออเดอร์เป็นราคาพิเศษ (ใช้เมื่อจับจากราคา/ชื่อสินค้าไม่ได้) เช่น ['FX061','FX070']
-    EXCEPT_ORDERS: []
+    EXCEPTIONS: [],
+    EXCEPT_ORDERS: [],
+    // ขวดยาที่ลูกค้าซื้อเพิ่มกับปลอกขวดยาดม (ราคาทุน) — ไม่นับยอดขั้น และไม่มีค่าคอม (AU 22 ธ.ค. 2569)
+    // หักค่าขวดออกจากราคาของแถวนั้นก่อนคิด · ใช้กับเดือนที่คิดแบบขั้นเท่านั้น (เดือนเก่าคง 10% ทั้งแถว)
+    // จับจาก: "+ ขวดยา ฿65" ในรายละเอียด (หน้าตะกร้าส่งแบบนี้ตั้งแต่ 22 ธ.ค.) → ใช้ตัวเลขนั้น
+    //   หรือแถวปลอกขวดที่มีรหัสลงท้าย .b / คำว่า "+ ขวด" / ราคาแถว = ราคาปลอก + ขวด → ใช้ราคาขวดตามขนาด
+    BOTTLE: {
+      group: 'oilsleeve',
+      sizes: { l: { sleeve: 129, bottle: 65 }, m: { sleeve: 119, bottle: 42 }, s: { sleeve: 109, bottle: 25 } },
+      label: 'ค่าขวดยา (ไม่นับยอด · ไม่มีค่าคอม)'
+    }
   };
   // ────────────────────────────────────────────────────────────────────
 
@@ -64,6 +65,30 @@
     return null;
   }
 
+  // ค่าขวดยาในแถวนี้ (บาท) · 0 = ไม่มีขวด
+  function sizeOf(text) {
+    const m = text.match(/\bOS[12]\.([lms])\./i);
+    if (m) return m[1].toLowerCase();
+    if (/5\s*ซีซี/.test(text)) return 'm';
+    if (/เตี้ย|3\s*ซีซี/.test(text)) return 's';
+    return 'l';
+  }
+  function bottleOf(r) {
+    const B = FX_COMM.BOTTLE; if (!B) return 0;
+    const text = s(r.product) + ' ' + s(r.detail);
+    const price = Number(r.price) || 0;
+    const ex = text.match(/\+\s*ขวดยา\s*฿\s*([\d,]+)/);
+    if (ex) return Math.min(price, Number(ex[1].replace(/,/g, '')) || 0);
+    const grp = typeof g.pgroupOf === 'function' ? g.pgroupOf(r) : '';
+    if (grp !== B.group) return 0;
+    for (const k in B.sizes) if (price === B.sizes[k].sleeve + B.sizes[k].bottle) return B.sizes[k].bottle;
+    if (/\bOS[12]\.\S*\.b(?=$|[\s·,)])/i.test(text) || /\+\s*ขวด/.test(text)) {
+      const z = B.sizes[sizeOf(text)];
+      return z ? Math.min(price, z.bottle) : 0;
+    }
+    return 0;
+  }
+
   // แตกยอดตามขั้น: [{i, from, to, rate, amt, comm}]
   function tierParts(base) {
     const out = []; let from = 0;
@@ -83,10 +108,12 @@
   // คิดค่าคอมของแถวชุดหนึ่ง (ตัวแทนเดียว เดือนเดียว · ส่งเฉพาะแถวที่นับค่าคอมได้)
   function calc(rows, month) {
     const tiered = isTiered(month);
-    let base = 0, exc = 0;
-    const excRows = [];
+    let base = 0, exc = 0, bottle = 0;
+    const excRows = [], bottleRows = [];
     rows.forEach(r => {
-      const p = Number(r.price) || 0;
+      let p = Number(r.price) || 0;
+      const b = tiered ? bottleOf(r) : 0;
+      if (b > 0) { bottle += b; p -= b; bottleRows.push(r); }
       const e = tiered ? exceptionOf(r) : null;
       if (e) { exc += p; excRows.push(r); } else base += p;
     });
@@ -97,9 +124,9 @@
     const ti = tiered ? tierIndex(base) : 0;
     const next = tiered && ti < FX_COMM.TIERS.length - 1 ? FX_COMM.TIERS[ti] : null;
     return {
-      month, tiered, base: r2(base), exc: r2(exc), parts, commBase: r2(commBase), commExc: r2(commExc),
+      month, tiered, base: r2(base), exc: r2(exc), bottle: r2(bottle), sales: r2(base + exc + bottle), parts, commBase: r2(commBase), commExc: r2(commExc),
       total: Math.round(commBase + commExc), tier: ti, rate: tiered ? FX_COMM.TIERS[ti].rate : FX_COMM.OLD_RATE,
-      toNext: next ? r2(next.upTo - base) : 0, nextRate: next ? FX_COMM.TIERS[ti + 1].rate : null, excRows
+      toNext: next ? r2(next.upTo - base) : 0, nextRate: next ? FX_COMM.TIERS[ti + 1].rate : null, excRows, bottleRows
     };
   }
 
@@ -125,5 +152,5 @@
 
   const fmtRate = r => (Math.round(r * 1000) / 10) + '%';
   g.FX_COMM = FX_COMM;
-  g.FxComm = { monthOf, monthLabel, isTiered, countable, exceptionOf, tierParts, tierIndex, calc, groupBySaleMonth, due, fmtRate };
+  g.FxComm = { monthOf, monthLabel, isTiered, countable, exceptionOf, bottleOf, tierParts, tierIndex, calc, groupBySaleMonth, due, fmtRate };
 })(typeof window !== 'undefined' ? window : globalThis);

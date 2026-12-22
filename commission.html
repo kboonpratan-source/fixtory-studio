@@ -49,7 +49,7 @@ tfoot td{font-weight:800;border-bottom:none}
   <div id="app"><section class="card"><p class="empty">กำลังโหลด…</p></section></div>
 </div>
 <script src="pgroup.js?v=1"></script>
-<script src="commission.js?v=1"></script>
+<script src="commission.js?v=2"></script>
 <script>
 const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
 const $=s=>document.querySelector(s);
@@ -93,7 +93,8 @@ function payables(){
 function partsTxt(c){
   if(!c.tiered)return `<div class="rw"><span>${pct(K.OLD_RATE)} ของยอด ${baht(c.base)}</span><span>${baht(c.commBase)}</span></div>`;
   return c.parts.filter(p=>p.amt).map(p=>`<div class="rw"><span>ขั้น ${p.i+1} · ${pct(p.rate)} × ${baht(p.amt)}</span><span>${baht(p.comm)}</span></div>`).join('')+
-    (c.exc?`<div class="rw"><span>ราคาพิเศษ ${pct(K.EXCEPT_RATE)} × ${baht(c.exc)}</span><span>${baht(c.commExc)}</span></div>`:'');
+    (c.exc?`<div class="rw"><span>ราคาพิเศษ ${pct(K.EXCEPT_RATE)} × ${baht(c.exc)}</span><span>${baht(c.commExc)}</span></div>`:'')+
+    (c.bottle?`<div class="rw"><span>ค่าขวดยา ${baht(c.bottle)} · ไม่นับยอด</span><span>${baht(0)}</span></div>`:'');
 }
 
 function render(){
@@ -116,10 +117,10 @@ function render(){
   h+=`<section class="card"><h2>ยอดรายเดือนต่อตัวแทน</h2><p class="hint">${VIEW===NOW?'เดือนนี้ยังไม่ปิด — เป็นค่าคอมประมาณการ':'เดือนที่ปิดแล้ว'} · ${tiered?`คิดแบบขั้น ${K.TIERS.map(t=>pct(t.rate)).join('/')} (เส้น ${K.TIERS.slice(0,-1).map(t=>baht(t.upTo)).join(' · ')})`:`คิด ${pct(K.OLD_RATE)} เดิม`}</p>
     <div class="mnav"><button type="button" id="prev"${VIEW<=first?' disabled':''} aria-label="เดือนก่อน">‹</button><b>${esc(C.monthLabel(VIEW,true))}</b><button type="button" id="next"${VIEW>=NOW?' disabled':''} aria-label="เดือนถัดไป">›</button></div>`+
     (list.length?`<div class="tbl"><table><thead><tr><th>ตัวแทน</th><th class="num">ยอดนับค่าคอม</th><th>ขั้น</th><th class="num">ค่าคอม</th></tr></thead><tbody>`+
-      list.map(({g,c,live})=>`<tr><td>${esc(g.sale)}${live?`<small>รอจ่าย/รอส่ง ${baht(live)}</small>`:''}</td><td class="num">${baht(c.base+c.exc)}${c.exc?`<small>ราคาพิเศษ ${baht(c.exc)}</small>`:''}</td><td>${tiered?`<span class="chip">${c.tier+1} · ${pct(c.rate)}</span>${c.toNext>0?`<small>ขาด ${baht(c.toNext)}</small>`:''}`:pct(K.OLD_RATE)}</td><td class="num"><b>${baht(c.total)}</b></td></tr>`).join('')+
+      list.map(({g,c,live})=>`<tr><td>${esc(g.sale)}${live?`<small>รอจ่าย/รอส่ง ${baht(live)}</small>`:''}</td><td class="num">${baht(c.base+c.exc)}${c.bottle?`<small>+ ขวดยา ${baht(c.bottle)} ไม่นับยอด</small>`:''}${c.exc?`<small>ราคาพิเศษ ${baht(c.exc)}</small>`:''}</td><td>${tiered?`<span class="chip">${c.tier+1} · ${pct(c.rate)}</span>${c.toNext>0?`<small>ขาด ${baht(c.toNext)}</small>`:''}`:pct(K.OLD_RATE)}</td><td class="num"><b>${baht(c.total)}</b></td></tr>`).join('')+
       `</tbody><tfoot><tr><td>รวม</td><td class="num">${baht(list.reduce((a,x)=>a+x.c.base+x.c.exc,0))}</td><td></td><td class="num">${baht(list.reduce((a,x)=>a+x.c.total,0))}</td></tr></tfoot></table></div>`
     :'<p class="empty">ไม่มียอดตัวแทนในเดือนนี้</p>')+`</section>`;
-  h+=`<p class="hint">เปลี่ยนเส้น/เรต/รายการราคาพิเศษ: ไฟล์ commission.js (ที่เดียว) · <a href="${esc(GAS_URL+'?report=commission&key='+encodeURIComponent(KEY))}" target="_blank" rel="noopener" style="color:var(--accent)">หน้าสรุปแบบเดิม (10%)</a></p>`;
+  h+=`<p class="hint">ทุกสินค้าคิดตามขั้น ยกเว้นค่าขวดยาไม่นับยอด · เปลี่ยนเส้น/เรต/ค่าขวด: ไฟล์ commission.js (ที่เดียว) · <a href="${esc(GAS_URL+'?report=commission&key='+encodeURIComponent(KEY))}" target="_blank" rel="noopener" style="color:var(--accent)">หน้าสรุปแบบเดิม (10%)</a></p>`;
   $('#app').innerHTML=h;
   $('#prev').onclick=()=>{VIEW=shift(VIEW,-1);render()};$('#next').onclick=()=>{VIEW=shift(VIEW,1);render()};
   document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{ASK=+b.dataset.ask;render()});

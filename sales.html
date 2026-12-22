@@ -65,7 +65,7 @@ a.btn{display:block;text-align:center;font-weight:700;font-size:14.5px;text-deco
   <div id="app"><section class="card"><p class="empty">กำลังโหลด…</p></section></div>
 </div>
 <script src="pgroup.js?v=1"></script>
-<script src="commission.js?v=1"></script>
+<script src="commission.js?v=2"></script>
 <script>
 const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
 const $=s=>document.querySelector(s);
@@ -112,7 +112,7 @@ function render(){
     <div class="lbl">ยอดที่นับค่าคอม (จ่ายเงิน + จัดส่งแล้ว)</div>
     <div class="big">${baht(c.base+c.exc)}</div>`;
   if(c.tiered){
-    h+=`<div style="margin-top:6px"><span class="chip">ขั้น ${c.tier+1} · ${pct(c.rate)}</span>${c.exc?` <span class="lbl">นับขึ้นขั้น ${baht(c.base)} · ราคาพิเศษ ${baht(c.exc)}</span>`:''}</div>
+    h+=`<div style="margin-top:6px"><span class="chip">ขั้น ${c.tier+1} · ${pct(c.rate)}</span>${c.exc?` <span class="lbl">นับขึ้นขั้น ${baht(c.base)} · ราคาพิเศษ ${baht(c.exc)}</span>`:''}${c.bottle?` <span class="lbl">+ ค่าขวดยา ${baht(c.bottle)} ไม่นับยอด</span>`:''}</div>
       ${tierBar(c)}
       <p class="next">${c.toNext>0?`ขาดอีก <b>${baht(c.toNext)}</b> ถึงขั้น ${c.tier+2} (ส่วนที่เกินได้ ${pct(c.nextRate)})`:`อยู่ขั้นสูงสุดแล้ว — ยอดที่เกิน ${baht(K.TIERS[K.TIERS.length-2].upTo)} ได้ ${pct(c.rate)} 🎉`}</p>`;
   }else{
@@ -123,6 +123,7 @@ function render(){
     c.parts.forEach(p=>{const rng=p.to===Infinity?`ส่วนเกิน ${baht(p.from)}`:p.from?`${baht(p.from)}–${baht(p.to)}`:`${baht(p.from)}–${baht(p.to)} แรก`;
       h+=`<div class="rw${p.amt?'':' dim'}"><span>ขั้น ${p.i+1} · ${pct(p.rate)}<br><small>${rng}</small></span><span>${baht(p.amt)} → <b>${baht(p.comm)}</b></span></div>`});
     if(c.exc)h+=`<div class="rw"><span>ราคาพิเศษ · ${pct(K.EXCEPT_RATE)}<br><small>คงที่ ไม่นับขึ้นขั้น</small></span><span>${baht(c.exc)} → <b>${baht(c.commExc)}</b></span></div>`;
+    if(c.bottle)h+=`<div class="rw"><span>ค่าขวดยา<br><small>ไม่นับยอด · ไม่มีค่าคอม</small></span><span>${baht(c.bottle)} → <b>${baht(0)}</b></span></div>`;
   }else h+=`<div class="rw"><span>${pct(K.OLD_RATE)} ของยอด</span><span>${baht(c.base)} → <b>${baht(c.total)}</b></span></div>`;
   h+=`</div>`;
   const paidRows=ok.filter(x=>x.round);
@@ -131,12 +132,12 @@ function render(){
   h+=`</section>`;
 
   // ออเดอร์ของเดือน
-  const byNo={};all.forEach(x=>{const o=byNo[x.no]=byNo[x.no]||{no:x.no,d:new Date(x.d),name:x.name,status:x.status,pay:x.pay,sum:0,items:[],exc:false};o.sum+=x.price;o.items.push(pnameOf(x));if(c.tiered&&C.countable(x)&&C.exceptionOf(x))o.exc=true});
+  const byNo={};all.forEach(x=>{const o=byNo[x.no]=byNo[x.no]||{no:x.no,d:new Date(x.d),name:x.name,status:x.status,pay:x.pay,sum:0,items:[],exc:false,bottle:0};o.sum+=x.price;o.items.push(pnameOf(x));if(c.tiered&&C.countable(x)&&C.exceptionOf(x))o.exc=true;if(c.tiered)o.bottle+=C.bottleOf(x)});
   const ords=Object.values(byNo).sort((a,b)=>b.d-a.d);
   h+=`<section class="card"><h2>ออเดอร์เดือนนี้ (${ords.length})</h2>`+(ords.length?ords.map(o=>{
     const cnt=o.pay==='จ่ายแล้ว'&&o.status==='จัดส่งแล้ว',cancel=o.status==='ยกเลิก'||o.pay==='ยกเลิก';
     const items=[...new Set(o.items)].join(', ');
-    return `<div class="od"><span><b>${esc(o.no)}</b> <span class="tag${cnt?' ok':''}">${cancel?'ยกเลิก':cnt?'นับค่าคอม':esc(o.pay)+' · '+esc(o.status)}</span>${o.exc?'<span class="tag x">ราคาพิเศษ</span>':''}</span><span class="p">${baht(o.sum)}</span>
+    return `<div class="od"><span><b>${esc(o.no)}</b> <span class="tag${cnt?' ok':''}">${cancel?'ยกเลิก':cnt?'นับค่าคอม':esc(o.pay)+' · '+esc(o.status)}</span>${o.exc?'<span class="tag x">ราคาพิเศษ</span>':''}${o.bottle?`<span class="tag x">ขวดยา ${baht(o.bottle)} ไม่นับยอด</span>`:''}</span><span class="p">${baht(o.sum)}</span>
       <span class="m">${o.d.toLocaleDateString('th-TH',{day:'numeric',month:'short',timeZone:'Asia/Bangkok'})} · ${esc(o.name)} · ${esc(items)}</span></div>`}).join(''):'<p class="empty">ยังไม่มีออเดอร์ในเดือนนี้</p>')+`<div style="margin-top:12px">${oldLink()}</div></section>`;
 
   // กติกา
@@ -144,6 +145,7 @@ function render(){
   h+=`<section class="card"><h2>ค่าคอมแบบขั้น (ยอดตั้งแต่ ${esc(C.monthLabel(K.START,true))})</h2><div class="tiers">`+T.map((t,i)=>{const from=i?T[i-1].upTo:0;
     return `<div class="tr"><i style="background:${TC[i]}"></i><span>${t.upTo===Infinity?`ส่วนที่เกิน ${baht(from)}`:i?`ส่วนที่เกิน ${baht(from)} ถึง ${baht(t.upTo)}`:`${baht(0)}–${baht(t.upTo)} แรก`}</span><b>${pct(t.rate)}</b></div>`}).join('')+
     `</div><p class="note">คิดต่อเดือน เฉพาะออเดอร์ที่จ่ายเงินและจัดส่งแล้ว ไม่รวมค่าส่ง · คิดเฉพาะส่วนที่เกิน เช่น ยอด ${baht(8000)} = ${baht(500)} + ${baht(360)} = <b>${baht(C.calc([{price:8000}],K.START).total)}</b></p>`+
+    `<p class="note"><b>ทุกสินค้าคิดตามขั้น ยกเว้นค่าขวดยาไม่นับยอด</b> (ขวดยาที่ลูกค้าซื้อเพิ่มกับปลอกขวดยาดมเป็นราคาทุน จึงไม่นับยอดและไม่มีค่าคอม · ตัวปลอกนับตามปกติ)</p>`+
     (K.EXCEPTIONS.length?`<p class="note" style="margin-bottom:0">ราคาพิเศษ/ราคาส่ง ได้ ${pct(K.EXCEPT_RATE)} คงที่ และไม่นับขึ้นขั้น:</p><ul class="ex">${K.EXCEPTIONS.map(e=>`<li>${esc(e.label)}</li>`).join('')}</ul>`:'')+`</section>`;
   $('#app').innerHTML=h;
   $('#prev').onclick=()=>{VIEW=shift(VIEW,-1);render()};$('#next').onclick=()=>{VIEW=shift(VIEW,1);render()};
