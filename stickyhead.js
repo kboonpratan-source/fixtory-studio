@@ -11,6 +11,9 @@
  *   - หัว + ภาพตัวอย่าง (.viz) ค้างจอทั้งคู่ · ย่อภาพให้หัว+ภาพรวมกันราว 55% ของความสูงจอ
  * ท้ายหน้าสั้น (เช่น switchframe.html มีแค่ footer ต่อจากตัวเลือก): ใส่ <body data-fx-end="fit"> ให้คอลัมน์ที่ติดจอ
  *   ไม่ไหลขึ้นไปอยู่ใต้หัวตอนเลื่อนถึงท้ายหน้า (คิดระยะท้ายหน้าเข้าไปในความสูงที่ใช้ได้ ถ้ายังไม่พอ ให้คอลัมน์ล้นลงที่ว่างท้ายหน้า)
+ *   หน้าแบบ "viz panel / sum panel" ที่ไม่ได้ใส่ค่านี้เอง: เปิดให้อัตโนมัติ (autoEnd) + ย้ายกล่อง .info ใต้ .app เข้าแถวสุดท้ายของ .app
+ *   (ของที่ติดจอค้างได้แค่ในกรอบ .app) ภาพจึงค้างจนสุดหน้า · จอคอมกล่อง .info อยู่คอลัมน์ขวา มือถืออยู่ท้ายสุดเหมือนเดิม
+ * จอเตี้ยมาก (fx-compact): ถ้า fx-tight ยังไม่พอ กล่องภาพใช้ระยะขอบ/ปุ่มขนาดเดียวกับมือถือ (ข้อความอยู่ครบ)
  * หน้าที่ย่อภาพเอง (snack.html) ใส่ <body data-fx-fit="own"> แล้วอ่านค่า FxStickyHead.hdr() · ความสูงหัวเปลี่ยน → event 'fx:hdr'
  * ไม่เปลี่ยนข้อความ ราคา รูป สี ฟอนต์
  */
@@ -38,9 +41,20 @@
     '  .fx-side.fx-tight > .viz { flex: none; }' +
     '  .fx-side.fx-tight > .summary { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }' +
     '  .fx-side.fx-tight .order-btn { position: sticky; bottom: 0; z-index: 1; box-shadow: 0 0 0 10px var(--surface); }' +
+    // cart.js ห่อปุ่มสั่งซื้อไว้ใน .fxc-row (ใส่ตะกร้า + ซื้อเลย) → ทั้งแถวติดขอบล่างกล่องแทนปุ่มเดี่ยว
+    '  .fx-side.fx-tight .fxc-row { position: sticky; bottom: 0; z-index: 1; background: var(--surface); box-shadow: 0 10px 0 10px var(--surface); }' +
+    '  .fx-side.fx-tight .fxc-row > .order-btn { position: static; box-shadow: none; }' +
+    '  .fx-side.fx-compact { gap: 12px; }' +
+    '  .fx-side.fx-compact .pvbox { padding: 8px; gap: 6px; }' +
+    '  .fx-side.fx-compact .pvtools .btn { min-height: 32px; padding: 4px 10px; font-size: 13px; }' +
+    '  .fx-side.fx-compact .viewsw button { min-height: 28px; padding: 3px 12px; font-size: 12.5px; }' +
+    '  .app.fx-has-info { grid-template-areas: "side panel" "side info" !important; grid-template-rows: auto 1fr !important; }' +
+    '  .app.fx-has-info > .info { grid-template-columns: minmax(0, 1fr); }' +
     '  .fx-side.fx-tight .order-btn[aria-disabled="true"] { opacity: 1; background: color-mix(in srgb, var(--accent) 45%, var(--surface)); color: color-mix(in srgb, var(--accent-ink) 45%, var(--surface)); }' +
     '}' +
+    '.app.fx-has-info > .info { grid-area: info; min-width: 0; }' +
     '@media (max-width: 860px) {' +
+    '  .app.fx-has-info { grid-template-areas: "viz" "panel" "sum" "info" !important; }' +
     '  .fx-side { display: contents; }' +
     '  .app > .viz, .app > .side > .viz, .app > .fx-side > .viz { position: sticky; top: var(--fx-hdr, 0px) !important; z-index: 5; background: var(--bg); }' +
     '}';
@@ -55,6 +69,7 @@
   var sum = app && app.querySelector(':scope > .summary');
   var panel = app && app.querySelector(':scope > .panel');
   var cols = []; // องค์ประกอบที่ค้างจอบนคอม
+  var made = false; // คอลัมน์ซ้ายที่ไฟล์นี้สร้างเอง
   if (side) {
     cols.push(side);
   } else if (app && viz && sum && panel) {
@@ -64,6 +79,7 @@
     side.appendChild(viz);
     side.appendChild(sum);
     app.classList.add('fx-has-side');
+    made = true;
     cols.push(side);
   } else if (app && viz && sum) {
     // รูปจริงเป็นคอลัมน์ที่สูงกว่าอยู่แล้ว (ติดไม่ได้ในช่องกริดตัวเอง) → ให้กล่องสั่งซื้อติดจอใต้หัว
@@ -72,6 +88,12 @@
 
   var ownFit = document.body && document.body.getAttribute('data-fx-fit') === 'own';
   var endFit = document.body && document.body.getAttribute('data-fx-end') === 'fit';
+  var autoEnd = made && !ownFit && !endFit;
+  if (autoEnd) {
+    endFit = true;
+    var info = app.nextElementSibling;
+    if (info && info.classList.contains('info')) { app.appendChild(info); app.classList.add('fx-has-info'); }
+  }
   // ภาพ 3 มิติที่คำนวณขนาดกล้องตามกรอบเอง (ResizeObserver): <body data-fx-stage="fill"> ย่อด้วยความสูงแทนความกว้าง
   var fillStage = document.body && document.body.getAttribute('data-fx-stage') === 'fill';
   var foot = endFit ? document.querySelector('.wrap > footer') : null;
@@ -115,7 +137,8 @@
     var m = mainMedia();
     if (!m) return box.offsetHeight <= budget;
     // เวที 3 มิติ มีปุ่ม/คำแนะนำซ้อนในกรอบ ย่อได้ไม่ต่ำกว่า 300px ไม่ให้ปุ่มทับข้อความ
-    if (m.matches('.stage, .stage3d') && !window.matchMedia(MOBILE).matches) minH = Math.max(minH, 300);
+    // (fx-compact ใช้เฉพาะหน้าที่ปุ่มอยู่นอกกรอบภาพ จึงย่อต่อได้)
+    if (m.matches('.stage, .stage3d') && !window.matchMedia(MOBILE).matches && !(side && side.classList.contains('fx-compact'))) minH = Math.max(minH, 300);
     for (var k = 0; k < 3; k++) {
       var over = box.offsetHeight - budget;
       if (over <= 1) return true;
@@ -160,7 +183,7 @@
             // ระยะจากท้าย .app ถึงท้ายหน้า: ตอนเลื่อนสุด คอลัมน์ติดจอจะถูกดันขึ้นด้วยระยะนี้
             var tail = Math.max(0, root.scrollHeight - (app.getBoundingClientRect().bottom + window.scrollY));
             var room = vh - hdr - GAP - tail;       // ความสูงที่คอลัมน์ใช้ได้โดยไม่มุดใต้หัวตอนเลื่อนสุด
-            if (room < budget && fitCol(c, room)) return;
+            if (!autoEnd && room < budget && fitCol(c, room)) return;
             if (fitCol(c, budget)) {
               var over = c.offsetHeight - room;     // ยังเกิน → ให้ล้นลงที่ว่างท้ายหน้า (ไม่เกินระยะท้ายหน้า)
               if (over > 0) {
@@ -177,19 +200,35 @@
     } finally { busy = false; }
   }
 
+  var SUM_MIN = 142; // กล่องสรุปเตี้ยสุดที่ยังเห็นราคา + แถวปุ่มสั่งซื้อครบ
+  function tight(c, budget) {
+    c.classList.add('fx-tight');
+    c.style.maxHeight = budget + 'px'; // = ค่าใน CSS (fx-tight) ยกเว้นตอนคิดระยะท้ายหน้า (data-fx-end)
+    var ob = sum.querySelector('.order-btn');
+    var ok = c.offsetHeight <= budget + 1 && sum.clientHeight >= Math.min(sum.scrollHeight, 130) && (!ob || ob.getBoundingClientRect().bottom <= c.getBoundingClientRect().bottom + 1);
+    if (!ok) { c.classList.remove('fx-tight'); c.style.maxHeight = ''; }
+    return ok;
+  }
+
   function fitCol(c, budget) {
-    c.classList.remove('fx-tight');
+    var keep = sum ? sum.scrollTop : 0; // กล่องสรุปที่เลื่อนค้างไว้ (fx-tight) ไม่เด้งกลับบนสุดตอนคิดขนาดใหม่
+    c.classList.remove('fx-tight', 'fx-compact');
     c.style.maxHeight = '';
     resetShrink();
     var isSide = c === side, ok = c.offsetHeight <= budget;
     // ภาพตัวอย่างย่อได้ แต่ไม่เล็กกว่าราว 30% ของพื้นที่
     if (!ok && (isSide || c === viz)) ok = shrinkTo(c, budget, Math.max(120, Math.round(budget * 0.3)));
     if (!ok && isSide && sum) {
-      c.classList.add('fx-tight');
-      c.style.maxHeight = budget + 'px'; // = ค่าใน CSS (fx-tight) ยกเว้นตอนคิดระยะท้ายหน้า (data-fx-end)
-      var ob = sum.querySelector('.order-btn');
-      ok = c.offsetHeight <= budget + 1 && sum.clientHeight >= Math.min(sum.scrollHeight, 130) && (!ob || ob.getBoundingClientRect().bottom <= c.getBoundingClientRect().bottom + 1);
-      if (!ok) { c.classList.remove('fx-tight'); c.style.maxHeight = ''; }
+      ok = tight(c, budget);
+      if (!ok && autoEnd) {
+        // ยังไม่พอ: กล่องภาพใช้ระยะแบบมือถือ แล้วย่อภาพให้เหลือที่พอโชว์ราคา + แถวปุ่ม
+        resetShrink();
+        c.classList.add('fx-compact');
+        shrinkTo(viz, budget - 12 - SUM_MIN, 100);
+        ok = tight(c, budget);
+        if (!ok) c.classList.remove('fx-compact');
+      }
+      if (ok && keep) sum.scrollTop = keep;
     }
     c.classList.toggle('fx-stick', ok);
     if (!ok && (isSide || c === viz)) resetShrink();
