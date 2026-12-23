@@ -151,7 +151,6 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
 .order-btn { width: 100%; font-size: 16px; padding-block: 12px; }
 .order-btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 .lever-tg { position: absolute; right: 12px; bottom: 10px; }
-.stage .state { position: absolute; left: 14px; top: 10px; font-size: 13px; font-weight: 600; background: var(--surface); border-radius: 999px; padding: 3px 12px; box-shadow: var(--shadow); }
 /* มือถือ: ภาพ 3 มิติค้างจอและเตี้ยลง → ย้ายคำแนะนำไปมุมขวาบน ไม่ให้ชนปุ่มคันโยกมุมขวาล่าง */
 @media (max-width: 860px) { .stage .tip { left: auto; right: 14px; top: 13px; bottom: auto; } }
 /* จอเตี้ย (fx-tight): cart.js ห่อปุ่มสั่งซื้อไว้ใน .fxc-row → ให้ทั้งแถว (ใส่ตะกร้า + ซื้อเลย) ติดขอบล่างกล่องแทนปุ่มเดี่ยว ไม่งั้นภาพ/กล่องเลิกค้างจอ */
@@ -162,16 +161,15 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
   <header>
     <span class="brand"><svg viewBox="0 0 40 58" aria-hidden="true"><rect x="15.5" y="0" width="9" height="4.5" rx="1.6" fill="#C4714A"/><rect x="18" y="4" width="4" height="3.5" fill="#A85E3B"/><path d="M20 7.5L36 16.5L20 25.5L4 16.5Z" fill="#C97A53"/><path d="M4 16.5L20 25.5V28.5L4 19.5Z" fill="#A85E3B"/><path d="M36 16.5L20 25.5V28.5L36 19.5Z" fill="#B66A43"/><path d="M4 24.0L20 33.0L36 24.0V28.2L20 37.2L4 28.2Z" fill="#B4663F"/><path d="M4 29.2L20 38.2L36 29.2V33.4L20 42.4L4 33.4Z" fill="#9A5737"/><path d="M4 34.4L20 43.4L36 34.4V38.6L20 47.6L4 38.6Z" fill="#7C4830"/><path d="M4 39.6L20 48.6L36 39.6V43.8L20 52.8L4 43.8Z" fill="#5E3A2A"/><path d="M4 44.8L20 53.8L36 44.8V49.0L20 58.0L4 49.0Z" fill="#432D24"/></svg>FIXTORY<em>.STUDIO</em></span>
     <h1>กรอบสวิตช์ไฟแบบคันโยก</h1>
-    <p class="lede">Lever Switch Cover · ครอบสวิตช์ปุ่มกระดกเดิม ดันคันโยกขึ้น = เปิด ดันลง = ปิด เลือกสีได้ 3 ส่วน: กรอบ · ก้าน · หัวกลม <b style="color:var(--ink)">฿199</b></p>
+    <p class="lede">Lever Switch Cover · ครอบสวิตช์ปุ่มกระดกเดิม ดันขึ้นหรือลงเพื่อเปิดปิดไฟ ทิศทางขึ้นกับสวิตช์เดิมของบ้าน · เลือกสีได้ 3 ส่วน: กรอบ · ก้าน · หัวกลม <b style="color:var(--ink)">฿199</b></p>
   </header>
 
   <div class="app">
     <section class="viz" aria-label="ภาพตัวอย่าง">
       <div class="stage" id="stage">
         <div class="loading" id="loading">กำลังโหลดภาพตัวอย่าง…</div>
-        <span class="state" id="stateTag">เปิด (ON)</span>
         <button type="button" class="btn line lever-tg" id="flip">ดันคันโยกลง</button>
-        <div class="tip">ลากเพื่อหมุน · แตะคันโยกเพื่อดันขึ้น/ลง</div>
+        <div class="tip">ลากเพื่อหมุน · แตะคันโยกเพื่อลองดันขึ้น/ลง</div>
       </div>
       <div class="facts"><span>กรอบ <b>90 × 90 มม.</b></span><span>หนา <b>17 มม.</b></span><span>ช่องด้านใน <b>88 × 88 มม.</b></span><span>วัสดุ <b>PETG</b></span><span>ติดตั้ง <b>เทป 2 หน้า (แถมในชุด)</b></span></div>
     </section>
@@ -336,7 +334,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 
     (function loop() { requestAnimationFrame(loop); lever.cur += (lever.goal - lever.cur) * 0.2; leverGroup.rotation.x = lever.cur * 0.32; controls.update(); renderer.render(scene, camera); })();
   }
   function resize() { var el = $('stage'), w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-  function setOn(on) { st.on = on; lever.goal = on ? -1 : 1; $('stateTag').textContent = on ? 'เปิด (ON)' : 'ปิด (OFF)'; $('flip').textContent = on ? 'ดันคันโยกลง' : 'ดันคันโยกขึ้น'; }
+  function setOn(on) { st.on = on; lever.goal = on ? -1 : 1; $('flip').textContent = on ? 'ดันคันโยกลง' : 'ดันคันโยกขึ้น'; }
   function applyColors() {
     if (!frameMat) return;
     frameMat.color.set(sw(st.frame)).convertSRGBToLinear(); stemMat.color.set(sw(st.stem)).convertSRGBToLinear(); ballMat.color.set(sw(st.ball)).convertSRGBToLinear();
