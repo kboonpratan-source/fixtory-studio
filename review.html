@@ -60,6 +60,15 @@ textarea{min-height:96px;resize:vertical}
 .pics figure button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(44,36,32,.72);color:#fff;cursor:pointer;font-size:15px;line-height:1}
 .add{width:84px;height:84px;border:2px dashed var(--soft);border-radius:12px;display:grid;place-items:center;font-size:12.5px;color:var(--accent-text);cursor:pointer;background:var(--surface);text-align:center;line-height:1.3}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.vid video{display:block;width:100%;max-width:260px;max-height:340px;border-radius:12px;background:#000}
+.vid .vrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13.5px}
+.vid .has{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--sunk);border-radius:12px;padding:10px 12px;font-size:14px}
+.lnk{border:0;background:none;padding:6px 2px;font:inherit;font-weight:600;font-size:13.5px;color:var(--danger);cursor:pointer}
+.add.wide{width:auto;height:auto;min-height:48px;padding:10px 18px;display:inline-grid;font-size:14px}
+.add:focus-within{outline:2.5px solid var(--accent);outline-offset:2px}
+.vis{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.vup{background:var(--sunk);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px}
+.vup progress{display:block;width:100%;height:10px;margin-top:8px;accent-color:var(--accent)}
 .err{color:var(--danger);font-size:13.5px}
 .done{background:var(--ok-bg);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px}
 .done b{color:var(--olive)}
@@ -120,14 +129,14 @@ const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const q=new URLSearchParams(location.search),NO=(q.get('o')||'').toUpperCase(),TK=q.get('t')||'';
-let ORDER=null;const ST={};
+let ORDER=null,VID=null;const ST={};   // VID = เพดานวิดีโอจากหลังร้าน · ไม่มี = ยังไม่เปิดใช้ → ซ่อนช่องวิดีโอ และห้ามส่งคำสั่ง rvVideo… เด็ดขาด
 async function api(body){const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});return r.json()}
 function fail(title,msg){$('#app').innerHTML='<div class="card state"><b>'+esc(title)+'</b>'+esc(msg)+'<div class="row" style="justify-content:center"><a class="btn ghost" href="https://fixtory-studio.pages.dev/catalog">ไปที่แคตตาล็อก</a></div></div>'}
 async function load(){
   if(!/^FX\d+$/.test(NO)||!TK)return fail('ลิงก์ไม่ครบ','เปิดลิงก์รีวิวจาก QR ในกล่อง หรือลิงก์ที่ร้านส่งให้ในแชทอีกครั้ง');
   let r;try{r=await api({action:'rvOrder',o:NO,t:TK})}catch(e){return fail('เชื่อมต่อไม่ได้','ตรวจอินเทอร์เน็ตแล้วลองเปิดหน้านี้ใหม่อีกครั้ง')}
   if(!r||r.result!=='success')return fail(r&&r.code==='cancel'?'ออเดอร์ถูกยกเลิก':'เปิดรีวิวไม่ได้',(r&&r.message)||'ลองใหม่อีกครั้ง');
-  ORDER=r;render();
+  ORDER=r;VID=r.videoOn&&r.videoOn.mb?r.videoOn:null;render();
 }
 function render(){
   const o=ORDER,items=groupItems(o.items);
@@ -137,25 +146,27 @@ function render(){
     '<div class="card"><label class="l" for="nick" style="margin-top:0">ชื่อที่แสดงในรีวิว</label><input type="text" id="nick" maxlength="30" value="'+esc(prevNick)+'"><div class="hint">ตั้งเป็นชื่อเล่นได้ ร้านจะไม่แสดงชื่อจริง เบอร์โทร หรือที่อยู่</div></div>'+
     items.map(it=>'<div class="card" id="c-'+it.pid+'"></div>').join('')+
     '<p class="note">รีวิวจะขึ้นในแคตตาล็อกหลังร้านตรวจแล้ว · แก้ไขรีวิวได้ทุกเมื่อจากลิงก์เดิม</p>';
-  items.forEach(it=>{const ex=(o.reviews||[]).find(x=>(PID_ALIAS[x.pid]||x.pid)===it.pid||(it.src&&x.pid===it.src&&it.src!=='other'));ST[it.pid]={stars:ex?ex.stars:0,text:ex?ex.text:'',keep:ex&&ex.imgs?ex.imgs.slice():[],add:[],sent:!!ex,editing:!ex,status:ex?ex.status:''};card(it)});
+  items.forEach(it=>{const ex=(o.reviews||[]).find(x=>(PID_ALIAS[x.pid]||x.pid)===it.pid||(it.src&&x.pid===it.src&&it.src!=='other'));ST[it.pid]={stars:ex?ex.stars:0,text:ex?ex.text:'',keep:ex&&ex.imgs?ex.imgs.slice():[],add:[],sent:!!ex,editing:!ex,status:ex?ex.status:'',vid:VID&&ex&&ex.video?ex.video:null,vnew:null,vdel:false,vup:null};card(it)});
 }
 function card(it){
   const s=ST[it.pid],el=document.getElementById('c-'+it.pid);
   const head='<div class="prod">'+(IMG[it.pid]?'<img src="'+IMG[it.pid]+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<i style="width:64px;height:64px;border-radius:14px;background:var(--sunk);flex:none"></i>')+'<div><b>'+esc(NAME[it.pid]||it.name)+'</b><span>'+esc(it.detail)+'</span></div></div>';
   if(!s.editing){
-    el.innerHTML=head+'<div class="done"><b style="color:var(--star)">'+'★'.repeat(s.stars)+'</b> ส่งรีวิวแล้ว'+(s.status==='แสดง'?' · แสดงในแคตตาล็อกแล้ว':' · รอร้านตรวจก่อนขึ้นหน้าร้าน')+(s.text?'<div style="margin-top:4px;white-space:pre-line">'+esc(s.text)+'</div>':'')+'</div><div class="row"><button class="btn ghost" type="button" data-edit>แก้ไขรีวิว</button></div>';
-    el.querySelector('[data-edit]').onclick=()=>{s.editing=true;card(it)};return;
+    el.innerHTML=head+'<div class="done"><b style="color:var(--star)">'+'★'.repeat(s.stars)+'</b> ส่งรีวิวแล้ว'+(s.status==='แสดง'?' · แสดงในแคตตาล็อกแล้ว':' · รอร้านตรวจก่อนขึ้นหน้าร้าน')+(s.text?'<div style="margin-top:4px;white-space:pre-line">'+esc(s.text)+'</div>':'')+'</div>'+(s.vup?'<div class="vup"></div>':s.vid?'<div class="hint">แนบวิดีโอแล้ว 1 คลิป'+(s.vid.state==='แสดง'?'':s.vid.state==='ซ่อน'?' · ไม่ได้แสดงในแคตตาล็อก':' · รอร้านตรวจ')+'</div>':'')+(s.vup&&s.vup.on?'':'<div class="row"><button class="btn ghost" type="button" data-edit>แก้ไขรีวิว</button></div>');
+    if(s.vup)vupDraw(it);
+    const eb=el.querySelector('[data-edit]');if(eb)eb.onclick=()=>{s.editing=true;s.vup=null;card(it)};return;
   }
   el.innerHTML=head+
     '<label class="l">ให้คะแนน</label><div class="stars" role="radiogroup" aria-label="ให้ดาว">'+[1,2,3,4,5].map(n=>'<button type="button" role="radio" aria-checked="'+(s.stars===n)+'" aria-label="'+n+' ดาว" data-n="'+n+'" class="'+(n<=s.stars?'on':'')+'">'+STAR+'</button>').join('')+'</div><div class="slab">'+(LBL[s.stars]||'แตะดาวเพื่อให้คะแนน')+'</div>'+
     '<label class="l" for="t-'+it.pid+'">เล่าให้ฟังหน่อย <span style="font-weight:400;color:var(--muted)">(ไม่บังคับ)</span></label><textarea id="t-'+it.pid+'" maxlength="1000" placeholder="ชอบตรงไหน ใช้แล้วเป็นยังไง ได้รับของตรงกับที่สั่งไหม">'+esc(s.text)+'</textarea>'+
     '<label class="l">รูปสินค้าจริง <span style="font-weight:400;color:var(--muted)">(ไม่บังคับ สูงสุด 3 รูป)</span></label><div class="pics"></div>'+
+    (VID?'<label class="l" id="vl-'+it.pid+'">วิดีโอ <span style="font-weight:400;color:var(--muted)">(ไม่บังคับ ไม่เกิน '+VID.sec+' วินาที)</span></label><div class="vid" role="group" aria-labelledby="vl-'+it.pid+'"></div>':'')+
     '<div class="row"><button class="btn primary" type="button" data-send>'+(s.sent?'บันทึกการแก้ไข':'ส่งรีวิว')+'</button>'+(s.sent?'<button class="btn ghost" type="button" data-cancel>ยกเลิก</button>':'')+'<span class="err" role="alert"></span></div>';
   el.querySelectorAll('.stars button').forEach(b=>b.onclick=()=>{s.stars=+b.dataset.n;el.querySelectorAll('.stars button').forEach(x=>{x.classList.toggle('on',+x.dataset.n<=s.stars);x.setAttribute('aria-checked',String(+x.dataset.n===s.stars))});el.querySelector('.slab').textContent=LBL[s.stars];el.querySelector('.err').textContent=''});
   el.querySelector('textarea').oninput=e=>{s.text=e.target.value};
-  pics(it);
+  pics(it);if(VID)vid(it);
   el.querySelector('[data-send]').onclick=()=>send(it);
-  const c=el.querySelector('[data-cancel]');if(c)c.onclick=()=>{s.editing=false;card(it)};
+  const c=el.querySelector('[data-cancel]');if(c)c.onclick=()=>{s.editing=false;s.vdel=false;vclear(s);card(it)};
 }
 function pics(it){
   const s=ST[it.pid],box=document.querySelector('#c-'+it.pid+' .pics');
@@ -165,13 +176,73 @@ function pics(it){
   const inp=box.querySelector('input');if(inp)inp.onchange=async()=>{for(const f of [...inp.files].slice(0,3-all.length)){try{s.add.push(await shrink(f))}catch(e){}}pics(it)};
 }
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=1400,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',.85);ok({url:d,b64:d.split(',')[1],mime:'image/jpeg'})};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+/* ---------- วิดีโอ 1 คลิปต่อรีวิว (ส่งแยกจากตัวรีวิว: วิดีโอล้ม ข้อความและรูปไม่หาย) ---------- */
+const mb=n=>(n/1048576).toFixed(n<10485760?1:0).replace(/\.0$/,'')+' MB';
+function vclear(s){if(s.vnew){URL.revokeObjectURL(s.vnew.url);s.vnew=null}}
+function vid(it,msg){
+  const s=ST[it.pid],box=document.querySelector('#c-'+it.pid+' .vid');if(!box)return;
+  const pick=t=>'<label class="add wide">'+t+'<input class="vis" type="file" accept="video/*,.mp4,.mov,.webm"></label>';
+  box.innerHTML=(s.vnew?'<video src="'+s.vnew.url+'#t=0.1" controls playsinline preload="metadata"></video><div class="vrow"><span>'+(s.vnew.sec?Math.max(1,Math.round(s.vnew.sec))+' วินาที · ':'')+mb(s.vnew.file.size)+'</span><button class="lnk" type="button" data-vx>ลบวิดีโอ</button></div>'
+    :s.vid&&!s.vdel?'<div class="has"><span>▶ มีวิดีโอที่ส่งไว้แล้ว 1 คลิป</span><button class="lnk" type="button" data-vx>ลบวิดีโอ</button></div>'
+    :pick('+ เพิ่มวิดีโอ'))+(s.vdel&&!s.vnew?'<div class="hint">วิดีโอเดิมจะถูกลบเมื่อกดบันทึก</div>':'')+'<div class="err" role="alert"></div>';
+  box.querySelector('.err').textContent=msg||'';
+  const x=box.querySelector('[data-vx]');if(x)x.onclick=()=>{if(s.vnew)vclear(s);else s.vdel=true;vid(it)};
+  const pv=box.querySelector('video');if(pv)pv.onerror=()=>{const h=document.createElement('div');h.className='hint';h.textContent='เครื่องนี้แสดงตัวอย่างวิดีโอไม่ได้ แต่ยังส่งได้';pv.replaceWith(h)};
+  const inp=box.querySelector('input');if(inp)inp.onchange=async()=>{const f=inp.files[0];if(!f)return;
+    box.querySelector('.add').firstChild.textContent='กำลังตรวจวิดีโอ…';inp.disabled=true;
+    let m='',sec=0;
+    try{
+      if(!await isVideo(f))m='ไฟล์นี้ใช้ไม่ได้ เลือกวิดีโอแบบ MP4, MOV หรือ WebM';
+      else{sec=await videoSec(f);
+        if(sec>VID.sec+.9)m='วิดีโอยาว '+Math.round(sec)+' วินาที ตัดให้เหลือไม่เกิน '+VID.sec+' วินาทีแล้วเลือกใหม่อีกครั้ง';
+        else if(f.size>VID.mb*1048576)m='ไฟล์ใหญ่ '+mb(f.size)+' ส่งได้ไม่เกิน '+VID.mb+' MB ลองตัดให้สั้นลง หรือถ่ายใหม่แบบ HD 720p'}
+    }catch(e){m='เปิดไฟล์นี้ไม่ได้ ลองเลือกใหม่อีกครั้ง'}
+    if(!m)s.vnew={file:f,sec,url:URL.createObjectURL(f)};
+    if(document.contains(box))vid(it,m)};
+}
+async function isVideo(f){const b=new Uint8Array(await f.slice(0,16).arrayBuffer());if(b.length<16)return false;
+  if(b[0]===0x1A&&b[1]===0x45&&b[2]===0xDF&&b[3]===0xA3)return true;
+  const t=String.fromCharCode(...b.slice(4,12));return t.slice(0,4)==='ftyp'&&!/^(hei|hev|mif|msf|avi|m4a|m4b|crx)/i.test(t.slice(4))}
+// ความยาว: อ่านจากหัวไฟล์ MP4/MOV ก่อน (ใช้ได้แม้เครื่องเล่นไฟล์นั้นไม่ได้) แล้วค่อยถามตัวเล่นวิดีโอ · อ่านไม่ได้ = 0
+async function videoSec(f){try{const n=await mvhd(f);if(n>0)return n}catch(e){}
+  return new Promise(ok=>{const u=URL.createObjectURL(f),v=document.createElement('video');let t;const end=n=>{clearTimeout(t);v.onloadedmetadata=v.ondurationchange=v.onerror=null;v.removeAttribute('src');URL.revokeObjectURL(u);ok(isFinite(n)&&n>0?n:0)};
+    t=setTimeout(()=>end(0),8000);v.preload='metadata';v.muted=true;v.onerror=()=>end(0);
+    v.onloadedmetadata=()=>{if(isFinite(v.duration))return end(v.duration);v.ondurationchange=()=>{if(isFinite(v.duration))end(v.duration)};v.currentTime=1e7};v.src=u})}
+async function mvhd(f){const rd=async(a,n)=>new DataView(await f.slice(a,a+n).arrayBuffer());
+  const walk=async(a,z,name)=>{for(let k=0;a+8<=z&&k<200;k++){const d=await rd(a,16);let n=d.getUint32(0),h=8;const t=String.fromCharCode(d.getUint8(4),d.getUint8(5),d.getUint8(6),d.getUint8(7));if(n===1){n=Number(d.getBigUint64(8));h=16}else if(n===0)n=z-a;if(n<h)return null;if(t===name)return[a+h,a+n];a+=n}return null};
+  const m=await walk(0,f.size,'moov'),h=m&&await walk(m[0],m[1],'mvhd');if(!h)return 0;
+  const d=await rd(h[0],32);return d.getUint8(0)===1?Number(d.getBigUint64(24))/d.getUint32(20):d.getUint32(16)/d.getUint32(12)}
+const b64of=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(b)});
+async function vcall(body,tries){for(let i=1;;i++){let r=null;try{r=await api(body)}catch(e){}if(r&&r.result==='success')return r;if((r&&r.code)||i>=tries)throw new Error(r&&r.message||'');await new Promise(k=>setTimeout(k,900*i))}}
+// ส่งทีละก้อน (หลังร้านต่อเอง) → เห็นความคืบหน้า และเน็ตหลุดส่งซ้ำเฉพาะก้อนนั้น
+async function vsend(it){
+  const s=ST[it.pid],f=s.vnew.file;s.vup={on:true,p:0};card(it);
+  try{
+    const a=await vcall({action:'rvVideoStart',o:NO,t:TK,pid:it.pid,product:NAME[it.pid]||it.name,size:f.size,sec:s.vnew.sec},2),n=Math.ceil(f.size/a.chunk);
+    for(let i=0;i<n;i++){s.vup.p=(i+.3)/(n+1);vupDraw(it);await vcall({action:'rvVideoPart',up:a.up,i,b64:await b64of(f.slice(i*a.chunk,(i+1)*a.chunk))},3);s.vup.p=(i+1)/(n+1);vupDraw(it)}
+    const e=await vcall({action:'rvVideoEnd',up:a.up},3);
+    s.vid=e.video||{state:'รอตรวจ'};s.vup=null;vclear(s);
+  }catch(e){s.vup={on:false,msg:e.message}}
+  card(it);
+}
+function vupDraw(it){
+  const s=ST[it.pid],b=document.querySelector('#c-'+it.pid+' .vup');if(!b||!s.vup)return;
+  if(s.vup.on){const p=Math.round(s.vup.p*100);if(!b.querySelector('progress'))b.innerHTML='<span></span><progress max="100" aria-label="ความคืบหน้าการส่งวิดีโอ"></progress>';
+    b.querySelector('span').textContent='กำลังส่งวิดีโอ '+p+'% · อย่าเพิ่งปิดหน้านี้';b.querySelector('progress').value=p;return}
+  b.innerHTML='<b>วิดีโอยังส่งไม่สำเร็จ</b><br>ข้อความ'+(s.keep.length?'และรูป':'')+'ของคุณส่งถึงร้านแล้ว ไม่ต้องส่งใหม่<div class="err" role="alert">'+esc(s.vup.msg)+'</div><div class="row" style="margin-top:10px"><button class="btn primary" type="button" data-vre>ลองส่งวิดีโออีกครั้ง</button><button class="lnk" type="button" data-vno>ไม่ส่งวิดีโอแล้ว</button></div>';
+  b.querySelector('[data-vre]').onclick=()=>vsend(it);b.querySelector('[data-vno]').onclick=()=>{s.vup=null;vclear(s);card(it)};
+}
+addEventListener('beforeunload',e=>{if(Object.values(ST).some(s=>s.vup&&s.vup.on)){e.preventDefault();e.returnValue=''}});
 async function send(it){
   const s=ST[it.pid],el=document.getElementById('c-'+it.pid),err=el.querySelector('.err'),btn=el.querySelector('[data-send]');
   if(!s.stars){err.textContent='แตะดาวเพื่อให้คะแนนก่อนนะ';return}
   btn.disabled=true;btn.textContent='กำลังส่ง…';err.textContent='';
   let r;try{r=await api({action:'rvSubmit',o:NO,t:TK,pid:it.pid,product:NAME[it.pid]||it.name,stars:s.stars,text:s.text.trim(),nick:$('#nick').value.trim(),keepImgs:s.keep,photos:s.add.map(p=>({b64:p.b64,mime:p.mime}))})}catch(e){r=null}
   if(!r||r.result!=='success'){btn.disabled=false;btn.textContent=s.sent?'บันทึกการแก้ไข':'ส่งรีวิว';err.textContent=(r&&r.message)||'ส่งไม่สำเร็จ ลองอีกครั้ง';return}
-  s.sent=true;s.editing=false;s.status='รออนุมัติ';s.keep=s.keep.concat(s.add.map(p=>p.url));s.add=[];card(it);
+  s.sent=true;s.editing=false;s.status='รออนุมัติ';s.keep=s.keep.concat(s.add.map(p=>p.url));s.add=[];
+  if(VID&&s.vnew){s.vdel=false;return vsend(it)}
+  if(VID&&s.vdel&&s.vid){try{await vcall({action:'rvVideoRemove',o:NO,t:TK,pid:it.pid,product:NAME[it.pid]||it.name},2);s.vid=null}catch(e){s.editing=true;card(it);document.querySelector('#c-'+it.pid+' .row .err').textContent='บันทึกรีวิวแล้ว แต่ยังลบวิดีโอไม่ได้ กดบันทึกอีกครั้ง';return}s.vdel=false}
+  card(it);
 }
 load();
 </script>
