@@ -408,8 +408,10 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:400;letter-spacing:0}
 .rvit .ph{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
 .rvit .ph a{width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--sunk);display:block}
 .rvit .ph img{width:100%;height:100%;object-fit:cover}
-.rvit .rvv{justify-self:start;font:inherit;font-size:13.5px;font-weight:600;color:var(--accent-text);background:var(--sunk);border:0;border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:2px}
-.rvit .rvf{display:grid;gap:4px;font-size:12.5px;margin-top:2px}.rvit .rvf iframe{width:100%;max-width:300px;aspect-ratio:3/4;border:0;border-radius:12px;background:var(--sunk)}.rvit .rvf a{color:var(--accent-text)}
+.rvit .rvv{position:relative;width:64px;height:64px;padding:0;border:0;border-radius:10px;overflow:hidden;background:#2C2420;box-shadow:inset 0 0 0 1.5px var(--lav-2);cursor:pointer}
+.rvit .rvv img{position:absolute;inset:0;display:block}
+.rvit .rvv .vl{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);padding:0 6px;border-radius:999px;background:rgba(44,36,32,.82);color:#fff;font-size:10.5px;font-weight:600;line-height:15px;white-space:nowrap}
+.rvit .rvf{display:grid;gap:4px;font-size:12.5px;margin-top:2px}.rvit .rvf iframe{width:100%;aspect-ratio:3/4;max-height:60vh;border:0;border-radius:12px;background:var(--sunk)}.rvit .rvf a{color:var(--accent-text)}
 .rvit .rp{background:var(--sunk);border-radius:10px;padding:6px 10px;font-size:13px;margin-top:2px}
 .rvit .rp b{color:var(--accent-text);font-weight:600}
 .rvmore{justify-self:start}
@@ -533,8 +535,8 @@ function channels(p){return L(p,'channels').split('\n').map(l=>l.trim()).filter(
 /* ---------- reviews (approved only, from the order system) ---------- */
 const RV_URL='https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec';
 let RVS=null,rvCur=null;
-const RVT={th:{rev:'รีวิวจากลูกค้า',n:n=>n+' รีวิว',verified:'ซื้อจริง',reply:'ร้านตอบ: ',more:n=>'ดูรีวิวทั้งหมด ('+n+')',less:'ย่อรีวิว',photo:'รูปจากลูกค้า',vid:'ดูวิดีโอจากลูกค้า',vidNew:'เปิดวิดีโอในแท็บใหม่'},
-  en:{rev:'Customer reviews',n:n=>n+(n===1?' review':' reviews'),verified:'Verified purchase',reply:'Shop reply: ',more:n=>'Show all reviews ('+n+')',less:'Show fewer',photo:'Customer photo',vid:'Watch customer video',vidNew:'Open video in a new tab'}};
+const RVT={th:{rev:'รีวิวจากลูกค้า',n:n=>n+' รีวิว',verified:'ซื้อจริง',reply:'ร้านตอบ: ',more:n=>'ดูรีวิวทั้งหมด ('+n+')',less:'ย่อรีวิว',photo:'รูปจากลูกค้า',vid:'ดูวิดีโอจากลูกค้า',vidTag:'วิดีโอ',vidNew:'เปิดวิดีโอในแท็บใหม่'},
+  en:{rev:'Customer reviews',n:n=>n+(n===1?' review':' reviews'),verified:'Verified purchase',reply:'Shop reply: ',more:n=>'Show all reviews ('+n+')',less:'Show fewer',photo:'Customer photo',vid:'Watch customer video',vidTag:'Video',vidNew:'Open video in a new tab'}};
 const rt=k=>RVT[lang][k];
 /* ---------- sold count: shipped orders only, rounded down to 10+/20+/50+/100+/200+/500+ (sold.json is updated daily; no customer data) ---------- */
 const SOLD_URL='https://fixtory-studio.pages.dev/sold.json';
@@ -550,10 +552,21 @@ function loadReviews(){
 }
 function rvStat(p){const a=RVS&&RVS[p.id];if(!a||!a.length)return null;return{avg:a.reduce((s,x)=>s+x.stars,0)/a.length,n:a.length,list:a}}
 const starTxt=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
-function rvVid(v){   // v.id = ไฟล์ที่ร้านอนุมัติแล้ว (จากหลังร้าน) · แตะแล้วค่อยโหลดตัวเล่น
+function rvVid(v){   // v.id = ไฟล์ที่ร้านอนุมัติแล้ว (จากหลังร้าน) · คืน [ช่องวิดีโอ, ที่วางตัวเล่น] · แตะแล้วค่อยโหลดตัวเล่น แตะซ้ำ = ปิด
   if(!v||!/^[\w-]{20,}$/.test(v.id||''))return null;
-  const u='https://drive.google.com/file/d/'+v.id+'/';
-  return el('button',{class:'rvv',type:'button',onclick:e=>e.currentTarget.replaceWith(el('div',{class:'rvf'},el('iframe',{src:u+'preview',title:rt('vid'),allow:'fullscreen',allowfullscreen:true}),el('a',{href:u+'view',target:'_blank',rel:'noopener'},rt('vidNew'))))},'▶ '+rt('vid'));
+  const u='https://drive.google.com/file/d/'+v.id+'/',box=el('div',{class:'rvf',hidden:true});
+  const im=el('img',{alt:'',loading:'lazy',referrerpolicy:'no-referrer'});
+  im.onerror=()=>im.remove();im.onload=()=>{if(im.naturalWidth<100)im.remove()};   // Drive ยังทำภาพไม่เสร็จ (หรือให้มาแค่ไอคอนเล็ก) → เหลือช่องสีเข้ม + ▶
+  im.src='https://drive.google.com/thumbnail?id='+v.id+'&sz=w400';
+  const b=el('button',{class:'rvv',type:'button','aria-label':rt('vid'),'aria-expanded':'false',onclick:()=>{const open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',String(open));
+    box.replaceChildren(...(open?[el('iframe',{src:u+'preview',title:rt('vid'),allow:'fullscreen',allowfullscreen:true}),el('a',{href:u+'view',target:'_blank',rel:'noopener'},rt('vidNew'))]:[]))}},
+    im,el('span',{class:'vt-play','aria-hidden':'true'}),el('span',{class:'vl','aria-hidden':'true'},rt('vidTag')));
+  return [b,box];
+}
+function rvMedia(x){   // แถวรูปลูกค้า: วิดีโอช่องแรก ตามด้วยรูป · ตัวเล่นเปิดใต้แถว
+  const v=rvVid(x.video),im=x.imgs||[];
+  if(!v&&!im.length)return [];
+  return [el('div',{class:'ph'},v&&v[0],...im.map(u=>el('a',{href:u,target:'_blank',rel:'noopener'},el('img',{src:u+'=w200',alt:rt('photo'),loading:'lazy'})))),v&&v[1]];
 }
 function fillReviews(p){
   const box=document.getElementById('rvsec'),sumEl=document.getElementById('rvsum'),st=rvStat(p);
@@ -568,8 +581,7 @@ function fillReviews(p){
       el('div',{class:'rvlist'},list.map(x=>el('div',{class:'rvit'},
         el('div',{class:'m'},el('b',{'aria-label':x.stars+'/5'},starTxt(x.stars)),el('span',{},x.nick),el('span',{class:'vb'},rt('verified')),x.d?el('span',{},new Date(x.d).toLocaleDateString(lang==='en'?'en-GB':'th-TH',{day:'numeric',month:'short',year:'numeric'})):null),
         x.text?el('p',{},x.text):null,
-        (x.imgs||[]).length?el('div',{class:'ph'},x.imgs.map(u=>el('a',{href:u,target:'_blank',rel:'noopener'},el('img',{src:u+'=w200',alt:rt('photo'),loading:'lazy'})))):null,
-        rvVid(x.video),
+        ...rvMedia(x),
         x.reply?el('div',{class:'rp'},el('b',{},rt('reply')),x.reply):null))),
       st.n>3?el('button',{class:'btn rvmore',type:'button',onclick:()=>{all=!all;draw()}},all?rt('less'):rt('more')(st.n)):null].filter(Boolean));
   };
