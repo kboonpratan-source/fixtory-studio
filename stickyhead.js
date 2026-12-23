@@ -14,6 +14,8 @@
  *   หน้าแบบ "viz panel / sum panel" ที่ไม่ได้ใส่ค่านี้เอง: เปิดให้อัตโนมัติ (autoEnd) + ย้ายกล่อง .info ใต้ .app เข้าแถวสุดท้ายของ .app
  *   (ของที่ติดจอค้างได้แค่ในกรอบ .app) ภาพจึงค้างจนสุดหน้า · จอคอมกล่อง .info อยู่คอลัมน์ขวา มือถืออยู่ท้ายสุดเหมือนเดิม
  * จอเตี้ยมาก (fx-compact): ถ้า fx-tight ยังไม่พอ กล่องภาพใช้ระยะขอบ/ปุ่มขนาดเดียวกับมือถือ (ข้อความอยู่ครบ)
+ * หน้าที่ autoEnd เปิดให้ (จอคอม): ป้ายใต้ชื่อสินค้าอยู่แถวเดียวกัน (.fx-tags) · กล่องราคาตอน fx-tight ไม่เลื่อนทั้งกล่อง
+ *   ราคา + จำนวน + แถวปุ่มอยู่กับที่ เลื่อนเฉพาะข้อความ (.fx-more: ราคาตามจำนวน รายการ แชต รหัสแบบ) · ลำดับที่เห็นตอนไม่ tight และมือถือเท่าเดิม (ใช้ order)
  * หน้าที่ย่อภาพเอง (snack.html) ใส่ <body data-fx-fit="own"> แล้วอ่านค่า FxStickyHead.hdr() · ความสูงหัวเปลี่ยน → event 'fx:hdr'
  * ไม่เปลี่ยนข้อความ ราคา รูป สี ฟอนต์
  */
@@ -31,6 +33,7 @@
   var css = '' +
     '.fx-sticky-head { position: sticky; top: var(--fx-hdr-top, 0px); z-index: 30; background: var(--bg);' +
     '  box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax calc(-1 * var(--fx-band, 0px)) -100vmax); }' +
+    '.fx-tags, .fx-more { display: contents; }' +
     '@media (min-width: 861px) {' +
     '  :root { --fx-band: ' + GAP + 'px; }' +
     '  .app.fx-has-side { grid-template-areas: "side panel" !important; grid-template-rows: auto !important; }' +
@@ -51,7 +54,19 @@
     '  .app.fx-has-info { grid-template-areas: "side panel" "side info" !important; grid-template-rows: auto 1fr !important; }' +
     '  .app.fx-has-info > .info { grid-template-columns: minmax(0, 1fr); }' +
     '  .fx-side.fx-tight .order-btn[aria-disabled="true"] { opacity: 1; background: color-mix(in srgb, var(--accent) 45%, var(--surface)); color: color-mix(in srgb, var(--accent-ink) 45%, var(--surface)); }' +
+    '  .fx-tags { display: flex; flex-wrap: wrap; gap: 4px 8px; }' +
+    '  .fx-tags > .tag { margin-top: 0; }' +
+    // กล่องราคา: เลื่อนเฉพาะข้อความ (.fx-more) · จำนวนวางข้อความกับปุ่มในแถวเดียว
+    '  .fx-side.fx-tight > .fx-sum { overflow: visible; gap: 8px; padding-block: 14px; }' +
+    '  .fx-side.fx-tight > .fx-sum > * { flex: none; }' +
+    '  .fx-side.fx-tight > .fx-sum > .fx-more { display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; order: 1; }' +
+    '  .fx-side.fx-tight > .fx-sum > .fx-more > * { flex: none; }' +
+    '  .fx-side.fx-tight > .fx-sum > .step { flex-direction: row; align-items: center; justify-content: space-between; }' +
+    '  .fx-side.fx-tight > .fx-sum > .fxc-row { position: static; box-shadow: none; }' +
+    '  .fx-side.fx-compact > .fx-sum { padding-block: 10px; gap: 6px; }' +
     '}' +
+    '.fx-sum > .price-row { order: 0; } .fx-sum .tiers { order: 1; } .fx-sum > .step { order: 2; } .fx-sum .lines { order: 3; }' +
+    '.fx-sum > .fxc-row, .fx-sum > .order-btn { order: 4; } .fx-sum > .fx-more > :not(.tiers):not(.lines) { order: 5; }' +
     '.app.fx-has-info > .info { grid-area: info; min-width: 0; }' +
     '@media (max-width: 860px) {' +
     '  .app.fx-has-info { grid-template-areas: "viz" "panel" "sum" "info" !important; }' +
@@ -69,6 +84,7 @@
   var sum = app && app.querySelector(':scope > .summary');
   var panel = app && app.querySelector(':scope > .panel');
   var cols = []; // องค์ประกอบที่ค้างจอบนคอม
+  var more = null;  // ส่วนข้อความที่เลื่อนได้ในกล่องราคา (.fx-more)
   var made = false; // คอลัมน์ซ้ายที่ไฟล์นี้สร้างเอง
   if (side) {
     cols.push(side);
@@ -93,6 +109,25 @@
     endFit = true;
     var info = app.nextElementSibling;
     if (info && info.classList.contains('info')) { app.appendChild(info); app.classList.add('fx-has-info'); }
+    tidy();
+  }
+  // จัดกลุ่มครั้งเดียวตอนเปิดหน้า: ป้ายใต้ชื่อ → .fx-tags · ข้อความในกล่องราคา → .fx-more (ไม่ย้ายปุ่ม/จำนวน โฟกัสจึงไม่หลุด)
+  function tidy() {
+    var tags = header.querySelectorAll(':scope > .tag');
+    if (tags.length > 1) {
+      var tw = document.createElement('div');
+      tw.className = 'fx-tags';
+      header.insertBefore(tw, tags[0]);
+      for (var i = 0; i < tags.length; i++) tw.appendChild(tags[i]);
+    }
+    if (!sum.querySelector(':scope > .step .qty') || !sum.querySelector('.order-btn')) return;
+    more = document.createElement('div');
+    more.className = 'fx-more';
+    Array.prototype.slice.call(sum.children).forEach(function (e) {
+      if (!e.matches('.price-row, .step, .fxc-row, .order-btn')) more.appendChild(e);
+    });
+    sum.appendChild(more);
+    sum.classList.add('fx-sum');
   }
   // ภาพ 3 มิติที่คำนวณขนาดกล้องตามกรอบเอง (ResizeObserver): <body data-fx-stage="fill"> ย่อด้วยความสูงแทนความกว้าง
   var fillStage = document.body && document.body.getAttribute('data-fx-stage') === 'fill';
@@ -184,7 +219,9 @@
             var tail = Math.max(0, root.scrollHeight - (app.getBoundingClientRect().bottom + window.scrollY));
             var room = vh - hdr - GAP - tail;       // ความสูงที่คอลัมน์ใช้ได้โดยไม่มุดใต้หัวตอนเลื่อนสุด
             if (!autoEnd && room < budget && fitCol(c, room)) return;
-            if (fitCol(c, budget)) {
+            // ตอนเปิดหน้า (ยังไม่เลื่อน) แถวโลโก้ดันคอลัมน์ลง → เผื่อไว้ให้ปุ่มซื้อเห็นตั้งแต่แรก ถ้าภาพไม่เล็กกว่า LEAD_IMG
+            var lead = vh - (app.getBoundingClientRect().top + window.scrollY) - 8;
+            if ((autoEnd && lead < budget && fitCol(c, lead, LEAD_IMG)) || fitCol(c, budget)) {
               var over = c.offsetHeight - room;     // ยังเกิน → ให้ล้นลงที่ว่างท้ายหน้า (ไม่เกินระยะท้ายหน้า)
               if (over > 0) {
                 c.style.marginBottom = -Math.min(over, tail) + 'px';
@@ -201,17 +238,28 @@
   }
 
   var SUM_MIN = 142; // กล่องสรุปเตี้ยสุดที่ยังเห็นราคา + แถวปุ่มสั่งซื้อครบ
+  var LEAD_IMG = 130; // ภาพเตี้ยสุดที่ยอมย่อเพื่อให้ปุ่มซื้อเห็นตั้งแต่เปิดหน้า
+  var MORE_MIN = 24; // ส่วนข้อความที่เลื่อนได้ เห็นอย่างน้อย 1 บรรทัด
+  function sumMin() { // ความสูงกล่องที่ ราคา + จำนวน + ปุ่ม อยู่ครบ (วัดตอนใส่ fx-tight fx-compact)
+    if (!more) return SUM_MIN;
+    var cs = getComputedStyle(sum), h = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), n = 0;
+    for (var i = 0; i < sum.children.length; i++) {
+      var e = sum.children[i], eh = e === more ? MORE_MIN : e.offsetHeight;
+      if (eh) { h += eh; n++; }
+    }
+    return Math.ceil(h + (n - 1) * (parseFloat(cs.rowGap) || 0));
+  }
   function tight(c, budget) {
     c.classList.add('fx-tight');
     c.style.maxHeight = budget + 'px'; // = ค่าใน CSS (fx-tight) ยกเว้นตอนคิดระยะท้ายหน้า (data-fx-end)
     var ob = sum.querySelector('.order-btn');
-    var ok = c.offsetHeight <= budget + 1 && sum.clientHeight >= Math.min(sum.scrollHeight, 130) && (!ob || ob.getBoundingClientRect().bottom <= c.getBoundingClientRect().bottom + 1);
+    var ok = c.offsetHeight <= budget + 1 && (more ? more.clientHeight >= Math.min(more.scrollHeight, MORE_MIN) - 1 : sum.clientHeight >= Math.min(sum.scrollHeight, 130)) && (!ob || ob.getBoundingClientRect().bottom <= c.getBoundingClientRect().bottom + 1);
     if (!ok) { c.classList.remove('fx-tight'); c.style.maxHeight = ''; }
     return ok;
   }
 
-  function fitCol(c, budget) {
-    var keep = sum ? sum.scrollTop : 0; // กล่องสรุปที่เลื่อนค้างไว้ (fx-tight) ไม่เด้งกลับบนสุดตอนคิดขนาดใหม่
+  function fitCol(c, budget, minImg) {
+    var box = more || sum, keep = box ? box.scrollTop : 0; // กล่องสรุปที่เลื่อนค้างไว้ (fx-tight) ไม่เด้งกลับบนสุดตอนคิดขนาดใหม่
     c.classList.remove('fx-tight', 'fx-compact');
     c.style.maxHeight = '';
     resetShrink();
@@ -223,12 +271,12 @@
       if (!ok && autoEnd) {
         // ยังไม่พอ: กล่องภาพใช้ระยะแบบมือถือ แล้วย่อภาพให้เหลือที่พอโชว์ราคา + แถวปุ่ม
         resetShrink();
-        c.classList.add('fx-compact');
-        shrinkTo(viz, budget - 12 - SUM_MIN, 100);
+        c.classList.add('fx-tight', 'fx-compact');
+        shrinkTo(viz, budget - 12 - sumMin(), minImg || 72);
         ok = tight(c, budget);
         if (!ok) c.classList.remove('fx-compact');
       }
-      if (ok && keep) sum.scrollTop = keep;
+      if (ok && keep) box.scrollTop = keep;
     }
     c.classList.toggle('fx-stick', ok);
     if (!ok && (isSide || c === viz)) resetShrink();
