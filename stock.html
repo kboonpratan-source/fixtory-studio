@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("fx-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>สต๊อก · Fixtory Studio</title>
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1EB;--surface:#fff;--sunk:#F3ECE4;--ink:#2C2420;--muted:#7A6E66;--faint:#A89D94;--line:#E6DDD3;--accent:#C4704B;--accent-soft:#F5E3D8;--on-accent:#fff;--bad:#b3261e;--ok:#23683d;--warn:#8a5a12;--warn-bg:#fdf0dc;--bad-bg:#fbe4e2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#3d342e;--accent:#e08a62;--accent-soft:#3a2a21;--on-accent:#1d1916;--bad:#ff8a80;--ok:#8fd3a5;--warn:#f0c27a;--warn-bg:#3a2d17;--bad-bg:#3d2020}}
+:root[data-theme="dark"]{--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#3d342e;--accent:#e08a62;--accent-soft:#3a2a21;--on-accent:#1d1916;--bad:#ff8a80;--ok:#8fd3a5;--warn:#f0c27a;--warn-bg:#3a2d17;--bad-bg:#3d2020}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}.top a{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}.top h1{font-size:22px;margin:0;flex:1}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}.iconbtn svg{width:18px;height:18px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.6}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.card h2 a{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
+.hint{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.6}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.tile .k{font-size:12.5px;color:var(--muted)}.tile .v{font-size:24px;font-weight:800;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
+.need{display:grid;gap:12px}.need h3{font-size:13.5px;margin:0 0 6px}.need .neg h3,.need .out h3{color:var(--bad)}.need .low h3{color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.4}.chip small{opacity:.85}
+.neg .chip{background:var(--bad);color:var(--surface)}.out .chip{background:var(--bad-bg);color:var(--bad)}.low .chip{background:var(--warn-bg);color:var(--warn)}
+.allok{color:var(--ok);font-size:14px;margin:0}
+.seg{display:flex;background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:10px}
+.seg button{flex:1;font:inherit;font-weight:600;font-size:14px;border:0;border-radius:11px;padding:8px 6px;background:none;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:center;padding:6px 4px;border-bottom:1px solid var(--line)}thead th{font-size:12.5px;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}tbody th{font-weight:700}
+.straps td{text-align:right}.straps tbody th{font-weight:600}
+tfoot th,tfoot td{font-weight:800;border-bottom:0}
+td i{font-style:normal;display:inline-block;min-width:32px;border-radius:8px;padding:1px 6px}
+td i.neg{background:var(--bad);color:var(--surface);font-weight:700}td i.out{background:var(--bad-bg);color:var(--bad);font-weight:700}td i.low{background:var(--warn-bg);color:var(--warn);font-weight:700}
+.btn{display:inline-block;font:inherit;font-weight:600;font-size:14px;border:0;border-radius:99px;padding:10px 20px;cursor:pointer;background:var(--accent);color:var(--on-accent);text-decoration:none}
+.alert{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;margin-bottom:12px}
+.empty{color:var(--muted);font-size:14px;padding:6px 0;margin:0}
+[hidden]{display:none!important}
+@media (max-width:640px){.tile{padding:10px 12px}.tile .v{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="admin.html">← หลังร้าน</a><h1>สต๊อก</h1>
+    <button class="iconbtn" id="reload" type="button" aria-label="รีเฟรช" title="รีเฟรช"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button></div>
+  <p class="sub"><b style="color:var(--ink)">ABC Clicker</b> · ตัดตามออเดอร์อัตโนมัติ · จำนวนเริ่มต้นอิงการนับจริงของร้าน<span id="asof" style="display:block"></span></p>
+
+  <section id="login" class="card" hidden>
+    <b>รหัสร้าน</b><p class="hint" style="margin-top:4px">ใส่ครั้งเดียว เครื่องนี้จะจำไว้</p>
+    <div style="display:flex;gap:8px"><input id="key" type="password" autocomplete="current-password" aria-label="รหัสร้าน"><button class="btn" id="go" type="button">เข้า</button></div>
+    <p id="loginMsg" style="color:var(--bad);font-size:14px"></p>
+  </section>
+
+  <div id="app"></div>
+</div>
+<script>
+// ── ปรับค่าตรงนี้ที่เดียว: เหลือเท่านี้หรือน้อยกว่า = ใกล้หมด ──
+const LOW=3;
+const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
+const SHEET_URL="https://docs.google.com/spreadsheets/d/16uKGJIaiGbsmQmMO5gJtaC5GXyJ1CNR_v7U55-4geVM/edit";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+const cls=n=>n===null?'':n<0?'neg':n===0?'out':n<=LOW?'low':'';
+const sum=a=>a.reduce((x,n)=>x+(n||0),0);
+const sheetLink=gid=>SHEET_URL+(gid==null?'':'?gid='+gid+'#gid='+gid);
+const sheetBtn=(gid,t)=>`<a class="btn" href="${sheetLink(gid)}" target="_blank" rel="noopener">${t||'เปิดชีตไปแก้จำนวน'} ↗</a>`;
+let KEY='',D=null,TAB=0;
+
+function login(m){D=null;$('#app').innerHTML='';$('#asof').textContent='';$('#login').hidden=false;$('#loginMsg').textContent=m||''}
+function notice(title,text){D=null;$('#asof').textContent='';$('#app').innerHTML=`<section class="card"><h2>${title}</h2><p class="hint">${text}</p>${sheetBtn(null,'เปิดชีตดูสต๊อก')}</section>`}
+
+async function load(){
+  $('#login').hidden=true;if(!D)$('#app').innerHTML='<section class="card"><p class="empty">กำลังโหลด…</p></section>';
+  let t='';
+  try{t=await (await fetch(GAS_URL+'?stock=1&key='+encodeURIComponent(KEY)+'&t='+Date.now())).text()}
+  catch(e){return notice('ดึงข้อมูลไม่ได้','เช็กอินเทอร์เน็ตแล้วกดรีเฟรชอีกครั้ง หรือเปิดดูในชีตได้เลย')}
+  let r=null;try{r=JSON.parse(t)}catch(e){}
+  if(r&&r.result==='error'&&(r.code==='key'||/รหัส/.test(r.message||''))){store.set('fxLabelKey','');return login(r.message)}
+  if(r&&r.result==='error')return notice('ดึงข้อมูลไม่ได้',esc(r.message||''));
+  if(!r||!r.stock)return notice('ยังไม่ได้ติดตั้งไฟล์เสริม StockView.gs','หน้านี้จะแสดงจำนวนคงเหลือได้หลังวางไฟล์ StockView.gs ใน Apps Script แล้ว Deploy เป็น New version · ระหว่างนี้ดูและแก้จำนวนในชีตได้ตามปกติ');
+  store.set('fxLabelKey',KEY);D=r;
+  $('#asof').textContent='อัปเดต '+new Date(r.at).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+  render();
+}
+
+function render(){
+  const items=[];
+  D.sets.forEach(s=>s.rows.forEach(r=>r.n.forEach((n,i)=>{if(cls(n))items.push({c:cls(n),t:r.k+' '+s.colors[i],s:s.name,n})})));
+  const ST=D.straps?D.straps.rows:[];
+  ST.forEach(r=>{if(cls(r.n))items.push({c:cls(r.n),t:'สาย '+r.k,s:'สายคล้อง',n:r.n})});
+  const keys=sum(D.sets.map(s=>sum(s.rows.map(r=>sum(r.n))))),straps=sum(ST.map(r=>r.n));
+  const fmt=n=>n.toLocaleString('th-TH');
+  let h=D.missing&&D.missing.length?`<div class="alert">ไม่พบแท็บในชีต: ${esc(D.missing.join(', '))}</div>`:'';
+  h+=`<div class="tiles"><div class="tile"><div class="k">ตัวอักษร (ชิ้น)</div><div class="v">${fmt(keys)}</div></div><div class="tile"><div class="k">สายคล้อง (เส้น)</div><div class="v">${fmt(straps)}</div></div><div class="tile"><div class="k">ต้องเติม</div><div class="v"${items.length?' style="color:var(--bad)"':''}>${fmt(items.length)}</div></div></div>`;
+  h+=`<section class="card"><h2>ต้องเติม</h2>`+(items.length?'<div class="need">'+[['neg','ติดลบ (ขายเกินจำนวนในชีต)'],['out','หมด'],['low','ใกล้หมด (เหลือไม่เกิน '+LOW+')']].map(([c,t])=>{const L=items.filter(x=>x.c===c).sort((a,b)=>a.n-b.n);
+    return L.length?`<div class="${c}"><h3>${t} · ${L.length}</h3><div class="chips">${L.map(x=>`<span class="chip"><b>${esc(x.t)}</b> ${c==='out'?'':'เหลือ '+x.n+' '}<small>${esc(x.s)}</small></span>`).join('')}</div></div>`:''}).join('')+'</div>':`<p class="allok">ทุกตัวเหลือมากกว่า ${LOW}</p>`)+`</section>`;
+  const s=D.sets[TAB]||D.sets[0];
+  if(s)h+=`<section class="card"><h2>ตัวอักษร × สี <a href="${sheetLink(s.gid)}" target="_blank" rel="noopener">แก้ในชีต ↗</a></h2>
+    <div class="seg" role="group" aria-label="คอลเลกชัน">${D.sets.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${x===s}">${esc(x.name)}</button>`).join('')}</div>
+    <table id="tb"><thead><tr><th>ตัว</th>${s.colors.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r=>`<tr><th scope="row">${esc(r.k)}</th>${r.n.map(n=>`<td><i class="${cls(n)}">${n===null?'–':n}</i></td>`).join('')}</tr>`).join('')}</tbody>
+    <tfoot><tr><th>รวม</th>${s.colors.map((c,i)=>`<td>${fmt(sum(s.rows.map(r=>r.n[i])))}</td>`).join('')}</tr></tfoot></table></section>`;
+  if(D.straps)h+=`<section class="card"><h2>สายคล้อง <a href="${sheetLink(D.straps.gid)}" target="_blank" rel="noopener">แก้ในชีต ↗</a></h2><table class="straps"><tbody>${ST.map(r=>`<tr><th scope="row">${esc(r.k)}</th><td><i class="${cls(r.n)}">${r.n===null?'–':r.n}</i></td></tr>`).join('')}</tbody><tfoot><tr><th>รวม</th><td>${fmt(straps)}</td></tr></tfoot></table></section>`;
+  h+=`<p>${sheetBtn(s&&s.gid)}</p>`;
+  $('#app').innerHTML=h;
+  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{TAB=+b.dataset.i;render()});
+}
+$('#go').onclick=()=>{KEY=$('#key').value.trim();if(KEY)load()};
+$('#key').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+$('#reload').onclick=()=>{if(KEY)load()};
+KEY=store.get('fxLabelKey');if(KEY)load();else login();
+</script>
+<style>.pw{position:relative;flex:1;min-width:0}.pw input{width:100%;font:inherit;padding:11px 46px 11px 12px!important;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box}.pw .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--muted,#7A6E66);display:grid;place-items:center;cursor:pointer;padding:0;border-radius:10px;box-shadow:none}.pw .eye svg{width:20px;height:20px}</style>
+<script>(function(){const O='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',C='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+document.querySelectorAll('input[type=password]').forEach(function(i){var w=document.createElement('span');w.className='pw';i.parentNode.insertBefore(w,i);w.appendChild(i);var b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','แสดงรหัส');b.innerHTML=O;w.appendChild(b);
+b.onclick=function(){var s=i.type==='password';i.type=s?'text':'password';b.innerHTML=s?C:O;b.setAttribute('aria-label',s?'ซ่อนรหัส':'แสดงรหัส');i.focus()}})})();</script>
+<script src="nav.js?v=12"></script>
+</body>
+</html>

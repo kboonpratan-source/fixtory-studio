@@ -53,4 +53,27 @@ eq('เดือนตามเวลาไทย',FxComm.monthOf('2026-12-31T18
 const G=FxComm.groupBySaleMonth([row(6000,{round:'2027-02-01'}),row(2000),row(3000,{status:'กำลังทำ'}),row(500,{pay:'รอโอน'}),row(100,{sale:''})]);
 const g=G['ploy|2027-01'];eq('นับเฉพาะจ่ายแล้ว+จัดส่งแล้ว',g.ok.length,2);
 const d=FxComm.due(g);eq('ค่าคอมทั้งเดือน 8,000',d.all.total,860);eq('จ่ายไปแล้ว (6,000)',d.paid,620);eq('ต้องโอนเพิ่ม',d.due,240);
+// ── รอโอน / โอนแล้ว / สะสม (การ์ดบนหน้ายอดขายตัวแทน) + วันจ่าย ──
+const NOWD=new Date('2026-12-23T05:00:00Z'),nov={d:'2026-11-20T05:00:00Z'},dec={d:'2026-12-16T05:00:00Z'},jan=new Date('2027-01-20T05:00:00Z');
+const P=(name,rows,now,want)=>{const p=FxComm.pendingSummary(rows,now);eq(name,[p.pending,p.paid,p.total,p.months.map(x=>x.month+':'+x.due).join(' ')].join(' | '),want.join(' | '));return p};
+const p1=P('พ.ย. 1,030 + ธ.ค. 119',[row(1030,nov),row(119,dec)],NOWD,[115,0,115,'2026-11:103 2026-12:12']);
+eq('กำกับประมาณการ',p1.estimate,true);eq('วันจ่ายรอบหน้า',p1.date,'2027-01-04');
+P('ธ.ค. 2,183',[row(2183,dec)],NOWD,[218,0,218,'2026-12:218']);
+P('โอนแล้ว 1,480',[row(1480,Object.assign({round:'2026-12-01'},nov))],NOWD,[0,148,148,'']);
+P('โอนแล้ว 1,480 + รอโอน 2,183',[row(1480,Object.assign({round:'2026-12-01'},nov)),row(2183,dec)],NOWD,[218,148,366,'2026-12:218']);
+for(const x of [dec,{d:'2027-01-10T05:00:00Z'}])P('แถวไม่จ่ายค่าคอม '+x.d.slice(0,7),[row(500,Object.assign({round:'ไม่จ่ายค่าคอม (ตกลงกันแล้ว)'},x))],jan,[0,0,0,'']);
+P('เดือนแบบขั้นโอนบางส่วน 6,000 + 2,000',[row(6000,{round:'2027-02-01'}),row(2000)],jan,[240,620,860,'2027-01:240']);
+P('ไม่มีออเดอร์',[],NOWD,[0,0,0,'']);
+P('ยังไม่จ่าย/ยังไม่ส่ง ไม่นับ',[row(900,Object.assign({pay:'รอโอน'},dec)),row(900,Object.assign({status:'กำลังทำ'},dec))],NOWD,[0,0,0,'']);
+// 1–4 ม.ค. ก่อนโอน: รอบหน้า = ยอดที่ปิดแล้วเท่านั้น · ยอด ม.ค. แยกไว้รอบถัดไป
+const mixed=[row(1030,nov),row(119,dec),row(1000,{d:'2027-01-02T05:00:00Z'})];
+const p2=P('2 ม.ค. ก่อนวันจ่าย',mixed,new Date('2027-01-02T06:00:00Z'),[115,0,115,'2026-11:103 2026-12:12']);
+eq('ไม่ใช่ประมาณการ',p2.estimate,false);eq('วันจ่าย',p2.date,'2027-01-04');eq('ยอด ม.ค. รอบถัดไป',p2.later.due+' '+p2.later.date,'100 2027-02-01');
+eq('4 ม.ค. (วันจ่าย) ยังเป็นรอบนี้',FxComm.pendingSummary(mixed,new Date('2027-01-04T16:59:00Z')).date,'2027-01-04');
+eq('5 ม.ค. ยอดค้างไปรอบถัดไป',FxComm.pendingSummary(mixed,new Date('2027-01-04T17:01:00Z')).date,'2027-02-01');
+// ปัดเศษ: ยอดรวมต้องเท่าหน้าค่าคอมหลังร้านเสมอ (งวดเก่ารวมก้อนแล้วปัดครั้งเดียว)
+const rd=[row(1035,nov),row(115,dec)],pr=FxComm.pendingSummary(rd,new Date('2027-01-02T06:00:00Z'));
+eq('ปัดเศษรวม = หน้าหลังร้าน',pr.pending,FxComm.payables(rd,'2026-12').reduce((a,o)=>a+o.due,0));eq('ผลรวมรายเดือน = ยอดเด่น',pr.months.reduce((a,x)=>a+x.due,0),pr.pending);
+for(const [m,w] of [['2026-11','2026-12-01'],['2026-12','2027-01-04'],['2027-01','2027-02-01'],['2027-04','2027-05-05'],['2027-07','2027-08-02']])eq('วันจ่ายของยอด '+m,FxComm.payday(m),w);
+eq('ข้อความวันจ่าย',FxComm.dayLabel('2027-01-04'),'จันทร์ 4 ม.ค. 2570');
 console.log(fail?`\n${fail} ข้อไม่ผ่าน`:'\nผ่านทุกข้อ');process.exit(fail?1:0);

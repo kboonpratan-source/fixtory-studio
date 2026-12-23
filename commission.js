@@ -29,7 +29,15 @@
       group: 'oilsleeve',
       sizes: { l: { sleeve: 129, bottle: 65 }, m: { sleeve: 119, bottle: 42 }, s: { sleeve: 109, bottle: 25 } },
       label: 'ค่าขวดยา (ไม่นับยอด · ไม่มีค่าคอม)'
-    }
+    },
+    // วันจ่าย = วันที่ 1 ของเดือนถัดไป · ตรงเสาร์/อาทิตย์/วันหยุดในรายการนี้ → เลื่อนเป็นวันทำการถัดไป
+    // วันหยุดธนาคาร 2570 ตามประกาศ ธปท. ที่ 37/2569 · ปลายปี 2570 ต้องเติมของปี 2571 (วันจ่ายของยอด ธ.ค. 2570 = ต้น ม.ค. 2571)
+    HOLIDAYS: [
+      '2027-01-01', '2027-02-22', '2027-04-06', '2027-04-13', '2027-04-14', '2027-04-15', '2027-05-03', '2027-05-04', '2027-05-20',
+      '2027-06-03', '2027-07-19', '2027-07-28', '2027-08-12', '2027-10-13', '2027-10-25', '2027-12-06', '2027-12-10', '2027-12-31'
+    ],
+    // ช่องรอบจ่ายที่มีคำนี้ = ออเดอร์ที่ร้านตกลงไม่จ่ายค่าคอม: ไม่ใช่ทั้งโอนแล้วและรอโอน ไม่เข้าสะสม
+    NO_COMM: /ไม่จ่ายค่าคอม/
   };
   // ────────────────────────────────────────────────────────────────────
 
@@ -143,14 +151,85 @@
     return G;
   }
   // ค่าคอมเต็มเดือน − ส่วนที่จ่ายไปแล้ว (แถวที่มีรอบจ่ายค่าคอม) = ที่ยังต้องโอน
+  // แถว "ไม่จ่ายค่าคอม" ตัดออกก่อนคิด
+  const noComm = r => FX_COMM.NO_COMM.test(s(r.round));
+  const isPaid = r => !!s(r.round) && !noComm(r);
   function due(group) {
-    const all = calc(group.ok, group.month);
-    const paidRows = group.ok.filter(r => s(r.round));
+    const ok = group.ok.filter(r => !noComm(r));
+    const all = calc(ok, group.month);
+    const paidRows = ok.filter(isPaid);
     const paid = paidRows.length ? calc(paidRows, group.month).total : 0;
-    return { all, paid, due: Math.max(0, all.total - paid), unpaidRows: group.ok.filter(r => !s(r.round)) };
+    return { all, paid, due: Math.max(0, all.total - paid), unpaidRows: ok.filter(r => !s(r.round)) };
+  }
+
+  function shiftMonth(m, n) {
+    const [y, mo] = m.split('-').map(Number);
+    return new Date(Date.UTC(y, mo - 1 + n, 1)).toISOString().slice(0, 7);
+  }
+  // 'YYYY-MM-DD' ตามเวลาไทย
+  function dayOf(d) {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  }
+  // วันจ่ายค่าคอมของยอดเดือน m → 'YYYY-MM-DD'
+  function payday(m) {
+    const t = new Date(shiftMonth(m, 1) + '-01T00:00:00Z');
+    const iso = () => t.toISOString().slice(0, 10);
+    while ([0, 6].includes(t.getUTCDay()) || FX_COMM.HOLIDAYS.includes(iso())) t.setUTCDate(t.getUTCDate() + 1);
+    return iso();
+  }
+  // 'จันทร์ 4 ม.ค. 2570'
+  function dayLabel(iso) {
+    const t = new Date(iso + 'T00:00:00Z'), f = o => t.toLocaleDateString('th-TH', Object.assign({ timeZone: 'UTC' }, o));
+    return f({ weekday: 'long' }).replace(/^วัน/, '') + ' ' + t.getUTCDate() + ' ' + f({ month: 'short' }) + ' ' + (t.getUTCFullYear() + 543);
+  }
+
+  // ยอดรอโอนต่อคนต่องวด ถึงเดือน through (รวม) — ใช้ร่วมกัน: หน้าค่าคอมหลังร้าน + การ์ดรอโอนในหน้ายอดขาย
+  // ยอดก่อน START รวมเป็นก้อนเดียวต่อคน (10% เดิม ปัดเศษครั้งเดียว) · ตั้งแต่ START คิดแยกเดือน
+  function settle(rows, through) {
+    const G = groupBySaleMonth(rows), out = {};
+    Object.values(G).forEach(x => {
+      if (x.month > through) return;
+      const old = !isTiered(x.month), k = x.sale + '|' + (old ? 'old' : x.month);
+      const o = out[k] = out[k] || { sale: x.sale, month: old ? 'old' : x.month, ok: [] }; o.ok.push(...x.ok);
+    });
+    return Object.values(out).map(o => {
+      if (o.month === 'old') {
+        const flat = l => Math.round(l.reduce((a, r) => a + (Number(r.price) || 0), 0) * FX_COMM.OLD_RATE);
+        const unpaid = o.ok.filter(r => !s(r.round)), rounds = {};
+        o.ok.filter(isPaid).forEach(r => (rounds[s(r.round)] = rounds[s(r.round)] || []).push(r));
+        // โอนแล้ว: ปัดเศษต่อรอบจ่าย เท่ากับยอดที่โอนจริงรอบนั้น
+        return Object.assign(o, { unpaid, c: calc(unpaid, shiftMonth(FX_COMM.START, -1)), due: flat(unpaid), paid: Object.values(rounds).reduce((a, l) => a + flat(l), 0) });
+      }
+      const d = due(o);
+      return Object.assign(o, { unpaid: d.unpaidRows, c: d.all, due: d.due, paid: d.paid });
+    });
+  }
+  const payables = (rows, through) => settle(rows, through).filter(o => o.unpaid.length && o.due > 0)
+    .sort((a, b) => a.month.localeCompare(b.month) || b.due - a.due);
+
+  // สรุปของตัวแทนคนเดียว ณ เวลา now: รอโอนรอบหน้า (แยกเดือน) · โอนแล้ว · สะสม = รอโอน + โอนแล้ว
+  // ช่วงวันที่ 1 ถึงวันจ่าย ถ้ายังมียอดเดือนที่ปิดแล้วค้างอยู่ รอบหน้า = เฉพาะเดือนที่ปิดแล้ว · เดือนปัจจุบันแยกไว้ใน later
+  function pendingSummary(rows, now) {
+    const cur = monthOf(now), prev = shiftMonth(cur, -1), sum = l => l.reduce((a, o) => a + o.due, 0);
+    const closed = payables(rows, prev), upToNow = payables(rows, cur);
+    const wait = dayOf(now) <= payday(prev) && sum(closed) > 0;
+    const list = wait ? closed : upToNow, months = [];
+    list.forEach(o => {
+      if (o.month !== 'old') { months.push({ month: o.month, due: o.due }); return; }
+      // แยกก้อนเดิมเป็นรายเดือนแบบปัดเศษสะสม ให้ผลรวมเท่ายอดก้อนเสมอ
+      const by = {}; o.unpaid.forEach(r => { const m = monthOf(r.d); by[m] = (by[m] || 0) + (Number(r.price) || 0); });
+      let acc = 0, done = 0;
+      Object.keys(by).sort().forEach(m => { acc += by[m]; const v = Math.round(acc * FX_COMM.OLD_RATE); if (v !== done) months.push({ month: m, due: v - done }); done = v; });
+    });
+    const pending = sum(list), paid = settle(rows, cur).reduce((a, o) => a + o.paid, 0);
+    return {
+      pending, paid, total: pending + paid, months, date: payday(wait ? prev : cur),
+      estimate: months.some(x => x.month === cur),
+      later: wait && sum(upToNow) > pending ? { month: cur, due: sum(upToNow) - pending, date: payday(cur) } : null
+    };
   }
 
   const fmtRate = r => (Math.round(r * 1000) / 10) + '%';
   g.FX_COMM = FX_COMM;
-  g.FxComm = { monthOf, monthLabel, isTiered, countable, exceptionOf, bottleOf, tierParts, tierIndex, calc, groupBySaleMonth, due, fmtRate };
+  g.FxComm = { monthOf, monthLabel, isTiered, countable, exceptionOf, bottleOf, tierParts, tierIndex, calc, groupBySaleMonth, due, fmtRate, noComm, isPaid, shiftMonth, payday, dayLabel, payables, pendingSummary };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -6,6 +6,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /agents
+Disallow: /commission
 Disallow: /dashboard
 Disallow: /insights
 Disallow: /labels
@@ -15,6 +16,7 @@ Disallow: /reviews
 Disallow: /review
 Disallow: /track
 Disallow: /shop-order-next
+Disallow: /stock
 Disallow: /api/
 Disallow: /tools/
 Disallow: /sipbuddy
@@ -39,6 +41,7 @@ User-agent: Applebot-Extended
 Allow: /
 Disallow: /admin
 Disallow: /agents
+Disallow: /commission
 Disallow: /dashboard
 Disallow: /insights
 Disallow: /labels
@@ -48,6 +51,7 @@ Disallow: /reviews
 Disallow: /review
 Disallow: /track
 Disallow: /shop-order-next
+Disallow: /stock
 Disallow: /api/
 Disallow: /tools/
 Disallow: /sipbuddy

@@ -51,6 +51,10 @@ h2{font-size:15px;margin:0 0 10px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.ok{background:#1f3527;color:#8fd3a5}:root:not([data-theme="light"]) .tag.x{background:#3a2f17;color:#f0c674}}
 :root[data-theme="dark"] .tag.ok{background:#1f3527;color:#8fd3a5}:root[data-theme="dark"] .tag.x{background:#3a2f17;color:#f0c674}
 a.btn{display:block;text-align:center;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--accent);border:1.5px solid var(--accent);border-radius:99px;padding:10px 14px}
+.pay .big{color:var(--ok)}.pay .when{font-size:15px;font-weight:700;margin-top:4px}
+.pay .split{font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6;font-variant-numeric:tabular-nums}.pay .split span{white-space:nowrap}
+.pay .none{font-size:18px;font-weight:700}
+.pay .sum{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .empty{color:var(--muted);font-size:14px;padding:6px 0}
 .alert{background:#fdf0d5;color:#6b4700;border-radius:12px;padding:12px;font-size:14px;line-height:1.6}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .alert{background:#3a2f17;color:#f0c674}}
@@ -65,7 +69,7 @@ a.btn{display:block;text-align:center;font-weight:700;font-size:14.5px;text-deco
   <div id="app"><section class="card"><p class="empty">กำลังโหลด…</p></section></div>
 </div>
 <script src="pgroup.js?v=2"></script>
-<script src="commission.js?v=2"></script>
+<script src="commission.js?v=3"></script>
 <script>
 const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
 const $=s=>document.querySelector(s);
@@ -75,7 +79,7 @@ const C=FxComm,K=FX_COMM,pct=C.fmtRate;
 const SALE=(new URLSearchParams(location.search).get('sale')||'').trim().toLowerCase();
 const OLD_URL=GAS_URL+'?sale='+encodeURIComponent(SALE);
 const NOW=C.monthOf(new Date());
-let ROWS=[],VIEW=NOW,FIRST=NOW;
+let HAS_ROUND=false,ROWS=[],VIEW=NOW,FIRST=NOW;
 const TC=['var(--t1)','var(--t2)','var(--t3)'];
 
 function shift(m,n){const[y,mo]=m.split('-').map(Number);const d=new Date(Date.UTC(y,mo-1+n,1));return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')}
@@ -87,7 +91,7 @@ async function load(){
   let r=null;try{r=await (await fetch(GAS_URL+'?tier=1&sale='+encodeURIComponent(SALE)+'&t='+Date.now())).json()}catch(e){}
   if(!r||r.result!=='success'){
     $('#app').innerHTML=`<section class="card"><div class="alert">ยังดึงยอดแบบขั้นไม่ได้ตอนนี้ — ดูยอดและอัปเดตออเดอร์ได้ที่หน้าเดิมก่อน</div><div style="margin-top:12px">${oldLink()}</div></section>`;return}
-  ROWS=r.rows.map(x=>Object.assign({},x,{col:x.kc?'1':''}));
+  HAS_ROUND=!!r.hasRound;ROWS=r.rows.map(x=>Object.assign({},x,{col:x.kc?'1':''}));
   const ms=ROWS.map(x=>C.monthOf(x.d)).filter(Boolean).sort();FIRST=ms[0]&&ms[0]<NOW?ms[0]:NOW;
   render();
 }
@@ -102,15 +106,38 @@ function tierBar(c){
     <div class="ticks"><span style="left:0">฿0</span>${ticks.slice(1).join('')}</div>`;
 }
 
+// การ์ดบนสุด: รอโอนรอบหน้า · โอนแล้ว · สะสม (ถ้าข้อมูลไม่มีช่องรอบจ่าย จะไม่รู้ว่าโอนอะไรไปแล้ว → ไม่แสดง)
+function payCard(){
+  if(!HAS_ROUND)return '';
+  const p=C.pendingSummary(ROWS,new Date()),mo=m=>esc(C.monthLabel(m).replace(/\s*\d+$/,''));
+  return `<section class="card pay" id="pay">`+(p.pending>0?`<div class="lbl">รอโอนรอบหน้า</div><div class="big">${baht(p.pending)}</div>
+    <div class="when">โอนวัน${esc(C.dayLabel(p.date))}</div>
+    <div class="split">${p.months.map(x=>`<span>${mo(x.month)} ${baht(x.due)}</span>`).join(' · ')}</div>
+    ${p.estimate?'<div class="split">ประมาณการ เปลี่ยนได้จนสิ้นเดือน</div>':''}`:'<div class="none">ไม่มีค่าคอมรอโอน</div>')+
+    (p.later?`<div class="split">ยอดเดือน ${mo(p.later.month)} ${baht(p.later.due)} (ประมาณการ) โอนวัน${esc(C.dayLabel(p.later.date))} · ยังไม่รวมในยอดนี้</div>`:'')+
+    `<div class="sum">โอนแล้ว ${baht(p.paid)} · ค่าคอมสะสม ${baht(p.total)}</div></section>`;
+}
+// บรรทัดสถานะการโอนใต้ยอดรายเดือน
+function payNote(ok,m){
+  const act=ok.filter(x=>!C.noComm(x)),paid=act.filter(C.isPaid);
+  if(!act.length)return ok.length?'ไม่มีค่าคอมรอโอนในเดือนนี้':'';
+  if(paid.length===act.length)return `โอนค่าคอมเดือนนี้แล้ว (รอบ ${esc(paid[0].round)})`;
+  if(m===NOW)return `ร้านโอนค่าคอมเดือนนี้วัน${esc(C.dayLabel(C.payday(m)))} · ตัวเลขเปลี่ยนได้จนสิ้นเดือน`;
+  const d=C.pendingSummary(ROWS,new Date()).date;
+  return paid.length?`โอนไปแล้วบางส่วน · ส่วนที่เหลือโอนวัน${esc(C.dayLabel(d))}`:`รอโอนวัน${esc(C.dayLabel(d))}`;
+}
+
 function render(){
   const m=VIEW,all=ROWS.filter(x=>C.monthOf(x.d)===m),ok=all.filter(C.countable);
   const live=all.filter(x=>!C.countable(x)&&x.status!=='ยกเลิก'&&x.pay!=='ยกเลิก');
-  const c=C.calc(ok,m),isNow=m===NOW,ML=C.monthLabel(m,true);
+  // แถว "ไม่จ่ายค่าคอม": ยอดขายยังแสดง แต่ค่าคอม = 0 และไม่ดันขั้น (ตรงกับการ์ดรอโอนด้านบน)
+  const c=C.calc(ok.filter(x=>!C.noComm(x)),m),isNow=m===NOW,ML=C.monthLabel(m,true);
+  const noc=ok.filter(C.noComm).reduce((a,x)=>a+x.price,0);
   const liveSum=live.reduce((a,x)=>a+x.price,0),liveOrders=new Set(live.map(x=>x.no)).size;
-  let h=`<section class="card">
+  let h=payCard()+`<section class="card">
     <div class="mnav"><button type="button" id="prev" aria-label="เดือนก่อน"${m<=FIRST?' disabled':''}>‹</button><b>${isNow?'เดือนนี้ · ':''}${esc(ML)}</b><button type="button" id="next" aria-label="เดือนถัดไป"${m>=NOW?' disabled':''}>›</button></div>
-    <div class="lbl">ยอดที่นับค่าคอม (จ่ายเงิน + จัดส่งแล้ว)</div>
-    <div class="big">${baht(c.base+c.exc)}</div>`;
+    <div class="lbl">${noc?'ยอดขาย':'ยอดที่นับค่าคอม'} (จ่ายเงิน + จัดส่งแล้ว)</div>
+    <div class="big">${baht(c.base+c.exc+noc)}</div>`;
   if(c.tiered){
     h+=`<div style="margin-top:6px"><span class="chip">ขั้น ${c.tier+1} · ${pct(c.rate)}</span>${c.exc?` <span class="lbl">นับขึ้นขั้น ${baht(c.base)} · ราคาพิเศษ ${baht(c.exc)}</span>`:''}${c.bottle?` <span class="lbl">+ ค่าขวดยา ${baht(c.bottle)} ไม่นับยอด</span>`:''}</div>
       ${tierBar(c)}
@@ -124,20 +151,20 @@ function render(){
       h+=`<div class="rw${p.amt?'':' dim'}"><span>ขั้น ${p.i+1} · ${pct(p.rate)}<br><small>${rng}</small></span><span>${baht(p.amt)} → <b>${baht(p.comm)}</b></span></div>`});
     if(c.exc)h+=`<div class="rw"><span>ราคาพิเศษ · ${pct(K.EXCEPT_RATE)}<br><small>คงที่ ไม่นับขึ้นขั้น</small></span><span>${baht(c.exc)} → <b>${baht(c.commExc)}</b></span></div>`;
     if(c.bottle)h+=`<div class="rw"><span>ค่าขวดยา<br><small>ไม่นับยอด · ไม่มีค่าคอม</small></span><span>${baht(c.bottle)} → <b>${baht(0)}</b></span></div>`;
-  }else h+=`<div class="rw"><span>${pct(K.OLD_RATE)} ของยอด</span><span>${baht(c.base)} → <b>${baht(c.total)}</b></span></div>`;
+  }else if(c.base||!noc)h+=`<div class="rw"><span>${pct(K.OLD_RATE)} ของยอด</span><span>${baht(c.base)} → <b>${baht(c.total)}</b></span></div>`;
+  if(noc)h+=`<div class="rw"><span>ออเดอร์ <span class="tag">ไม่มีค่าคอม</span></span><span>${baht(noc)} → <b>${baht(0)}</b></span></div>`;
   h+=`</div>`;
-  const paidRows=ok.filter(x=>x.round);
-  if(ok.length)h+=`<p class="note">${paidRows.length===ok.length?`โอนค่าคอมเดือนนี้แล้ว (รอบ ${esc(paidRows[0].round)})`:isNow?'ร้านโอนค่าคอมวันที่ 1 ของเดือนถัดไป · ตัวเลขเปลี่ยนได้จนสิ้นเดือน':paidRows.length?'โอนไปแล้วบางส่วน · ส่วนที่เหลือโอนรอบถัดไป':'รอโอนวันที่ 1 รอบถัดไป'}</p>`;
+  const nt=payNote(ok,m);if(nt)h+=`<p class="note">${nt}</p>`;
   if(liveSum)h+=`<div class="pend">⏳ ยังไม่นับ: <b>${baht(liveSum)}</b> จาก ${liveOrders} ออเดอร์ที่ยังรอจ่ายเงินหรือรอจัดส่ง — จะนับเข้ายอดเดือนนี้เมื่อจ่ายเงินและจัดส่งแล้ว${c.tiered&&c.toNext>0&&liveSum>=c.toNext?` <b>(ถ้าครบ จะขึ้นขั้น ${c.tier+2})</b>`:''}</div>`;
   h+=`</section>`;
 
   // ออเดอร์ของเดือน
-  const byNo={};all.forEach(x=>{const o=byNo[x.no]=byNo[x.no]||{no:x.no,d:new Date(x.d),name:x.name,status:x.status,pay:x.pay,sum:0,items:[],exc:false,bottle:0};o.sum+=x.price;o.items.push(pnameOf(x));if(c.tiered&&C.countable(x)&&C.exceptionOf(x))o.exc=true;if(c.tiered)o.bottle+=C.bottleOf(x)});
+  const byNo={};all.forEach(x=>{const o=byNo[x.no]=byNo[x.no]||{no:x.no,d:new Date(x.d),name:x.name,status:x.status,pay:x.pay,sum:0,items:[],exc:false,nc:false,bottle:0};o.sum+=x.price;o.items.push(pnameOf(x));if(C.noComm(x))o.nc=true;if(c.tiered&&C.countable(x)&&C.exceptionOf(x))o.exc=true;if(c.tiered)o.bottle+=C.bottleOf(x)});
   const ords=Object.values(byNo).sort((a,b)=>b.d-a.d);
   h+=`<section class="card"><h2>ออเดอร์เดือนนี้ (${ords.length})</h2>`+(ords.length?ords.map(o=>{
     const cnt=o.pay==='จ่ายแล้ว'&&o.status==='จัดส่งแล้ว',cancel=o.status==='ยกเลิก'||o.pay==='ยกเลิก';
     const items=[...new Set(o.items)].join(', ');
-    return `<div class="od"><span><b>${esc(o.no)}</b> <span class="tag${cnt?' ok':''}">${cancel?'ยกเลิก':cnt?'นับค่าคอม':esc(o.pay)+' · '+esc(o.status)}</span>${o.exc?'<span class="tag x">ราคาพิเศษ</span>':''}${o.bottle?`<span class="tag x">ขวดยา ${baht(o.bottle)} ไม่นับยอด</span>`:''}</span><span class="p">${baht(o.sum)}</span>
+    return `<div class="od"><span><b>${esc(o.no)}</b> <span class="tag${cnt&&!o.nc?' ok':''}">${cancel?'ยกเลิก':cnt?(o.nc?'ไม่มีค่าคอม':'นับค่าคอม'):esc(o.pay)+' · '+esc(o.status)}</span>${o.exc?'<span class="tag x">ราคาพิเศษ</span>':''}${o.bottle?`<span class="tag x">ขวดยา ${baht(o.bottle)} ไม่นับยอด</span>`:''}</span><span class="p">${baht(o.sum)}</span>
       <span class="m">${o.d.toLocaleDateString('th-TH',{day:'numeric',month:'short',timeZone:'Asia/Bangkok'})} · ${esc(o.name)} · ${esc(items)}</span></div>`}).join(''):'<p class="empty">ยังไม่มีออเดอร์ในเดือนนี้</p>')+`<div style="margin-top:12px">${oldLink()}</div></section>`;
 
   // กติกา
