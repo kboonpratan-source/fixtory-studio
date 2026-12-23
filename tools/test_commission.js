@@ -53,6 +53,17 @@ eq('เดือนตามเวลาไทย',FxComm.monthOf('2026-12-31T18
 const G=FxComm.groupBySaleMonth([row(6000,{round:'2027-02-01'}),row(2000),row(3000,{status:'กำลังทำ'}),row(500,{pay:'รอโอน'}),row(100,{sale:''})]);
 const g=G['ploy|2027-01'];eq('นับเฉพาะจ่ายแล้ว+จัดส่งแล้ว',g.ok.length,2);
 const d=FxComm.due(g);eq('ค่าคอมทั้งเดือน 8,000',d.all.total,860);eq('จ่ายไปแล้ว (6,000)',d.paid,620);eq('ต้องโอนเพิ่ม',d.due,240);
+// ตารางหลังร้าน "ยอดรายเดือนต่อตัวแทน": ออเดอร์ไม่จ่ายค่าคอม (เช่น FX011) ค่าคอม 0 · ยอดขายยังโชว์ · ไม่ดันขั้น · ตรงกับ due/settle
+const NC={round:'ไม่จ่ายค่าคอม (ตกลงกันแล้ว)'};
+for(const m of ['2026-12','2027-01']){
+  const day={d:m+'-10T05:00:00Z'},grp=l=>FxComm.groupBySaleMonth(l)['ploy|'+m],only=FxComm.monthRow(grp([row(500,Object.assign({no:'FX011'},NC,day))]));
+  eq('ตาราง '+m+': มีแต่ออเดอร์ไม่จ่ายค่าคอม → ค่าคอม',only.c.total,0);eq('ตาราง '+m+': ยอดขายยังแสดง',only.noComm,500);
+  const g2=grp([row(4900,day),row(3000,Object.assign({},NC,day)),row(700,Object.assign({status:'กำลังทำ'},NC,day))]),r=FxComm.monthRow(g2);
+  eq('ตาราง '+m+': ปนกัน ค่าคอมเฉพาะ 4,900',r.c.total,490);eq('ตาราง '+m+': ไม่ดันขั้น',r.c.tier,0);eq('ตาราง '+m+': ยอดไม่จ่ายค่าคอม (เฉพาะจ่ายแล้ว+ส่งแล้ว)',r.noComm,3000);
+  eq('ตาราง '+m+': ตรงกับต้องโอนรอบนี้',r.c.total,FxComm.payables(g2.rows,m).reduce((a,o)=>a+o.due,0));
+  eq('ตาราง '+m+': ตรงกับการ์ดหน้ายอดขายตัวแทน',r.c.total,FxComm.pendingSummary(g2.rows,new Date(m+'-20T05:00:00Z')).pending);
+}
+const plain=FxComm.monthRow(g);eq('ตาราง: ไม่มีออเดอร์แบบนี้ ค่าเท่าเดิม',plain.c.total+' '+plain.noComm,'860 0');
 // ── รอโอน / โอนแล้ว / สะสม (การ์ดบนหน้ายอดขายตัวแทน) + วันจ่าย ──
 const NOWD=new Date('2026-12-23T05:00:00Z'),nov={d:'2026-11-20T05:00:00Z'},dec={d:'2026-12-16T05:00:00Z'},jan=new Date('2027-01-20T05:00:00Z');
 const P=(name,rows,now,want)=>{const p=FxComm.pendingSummary(rows,now);eq(name,[p.pending,p.paid,p.total,p.months.map(x=>x.month+':'+x.due).join(' ')].join(' | '),want.join(' | '));return p};

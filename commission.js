@@ -162,6 +162,14 @@
     return { all, paid, due: Math.max(0, all.total - paid), unpaidRows: ok.filter(r => !s(r.round)) };
   }
 
+  // แถวของตาราง "ยอดรายเดือนต่อตัวแทน": แถวไม่จ่ายค่าคอมไม่เข้าค่าคอมและไม่ดันขั้น แต่ยังคืนยอดขายไว้โชว์ (noComm)
+  function monthRow(group) {
+    return {
+      c: calc(group.ok.filter(r => !noComm(r)), group.month),
+      noComm: r2(group.ok.filter(noComm).reduce((a, r) => a + (Number(r.price) || 0), 0))
+    };
+  }
+
   function shiftMonth(m, n) {
     const [y, mo] = m.split('-').map(Number);
     return new Date(Date.UTC(y, mo - 1 + n, 1)).toISOString().slice(0, 7);
@@ -231,5 +239,5 @@
 
   const fmtRate = r => (Math.round(r * 1000) / 10) + '%';
   g.FX_COMM = FX_COMM;
-  g.FxComm = { monthOf, monthLabel, isTiered, countable, exceptionOf, bottleOf, tierParts, tierIndex, calc, groupBySaleMonth, due, fmtRate, noComm, isPaid, shiftMonth, payday, dayLabel, payables, pendingSummary };
+  g.FxComm = { monthOf, monthLabel, isTiered, countable, exceptionOf, bottleOf, tierParts, tierIndex, calc, groupBySaleMonth, due, monthRow, fmtRate, noComm, isPaid, shiftMonth, payday, dayLabel, payables, pendingSummary };
 })(typeof window !== 'undefined' ? window : globalThis);
