@@ -406,10 +406,15 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:400;letter-spacing:0}
 .rvit .m .vb{background:color-mix(in srgb,var(--olive) 15%,var(--surface));color:var(--olive);border-radius:999px;padding:0 8px;font-weight:600;font-size:11.5px}
 .rvit p{margin:0;white-space:pre-line}
 .rvit .ph{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
-.rvit .ph a{width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--sunk);display:block}
+.rvit .rvp{width:64px;height:64px;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--sunk);display:block;cursor:pointer}
 .rvit .ph img{width:100%;height:100%;object-fit:cover}
-.rvit .rvv{justify-self:start;font:inherit;font-size:13.5px;font-weight:600;color:var(--accent-text);background:var(--sunk);border:0;border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:2px}
-.rvit .rvf{display:grid;gap:4px;font-size:12.5px;margin-top:2px}.rvit .rvf iframe{width:100%;max-width:300px;aspect-ratio:3/4;border:0;border-radius:12px;background:var(--sunk)}.rvit .rvf a{color:var(--accent-text)}
+.rvit .rvv{position:relative;width:64px;height:64px;padding:0;border:0;border-radius:10px;overflow:hidden;background:#2C2420;box-shadow:inset 0 0 0 1.5px var(--lav-2);cursor:pointer}
+.rvit .rvv img{position:absolute;inset:0;display:block}
+.rvit .rvv .vl{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);padding:0 6px;border-radius:999px;background:rgba(44,36,32,.82);color:#fff;font-size:10.5px;font-weight:600;line-height:15px;white-space:nowrap}
+.rvit .ph button[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--accent)}
+.rvit .rvf{position:relative;width:100%;aspect-ratio:3/4;max-height:60vh;margin-top:4px;border-radius:12px;overflow:hidden;background:var(--sunk)}
+.rvit .rvf>*,.rvit .rvz img{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rvit .rvz{padding:0;background:none;cursor:zoom-in}.rvit .rvz img{object-fit:contain}.rvit .rvz:focus-visible{outline-offset:-4px}
 .rvit .rp{background:var(--sunk);border-radius:10px;padding:6px 10px;font-size:13px;margin-top:2px}
 .rvit .rp b{color:var(--accent-text);font-weight:600}
 .rvmore{justify-self:start}
@@ -533,8 +538,8 @@ function channels(p){return L(p,'channels').split('\n').map(l=>l.trim()).filter(
 /* ---------- reviews (approved only, from the order system) ---------- */
 const RV_URL='https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec';
 let RVS=null,rvCur=null;
-const RVT={th:{rev:'รีวิวจากลูกค้า',n:n=>n+' รีวิว',verified:'ซื้อจริง',reply:'ร้านตอบ: ',more:n=>'ดูรีวิวทั้งหมด ('+n+')',less:'ย่อรีวิว',photo:'รูปจากลูกค้า',vid:'ดูวิดีโอจากลูกค้า',vidNew:'เปิดวิดีโอในแท็บใหม่'},
-  en:{rev:'Customer reviews',n:n=>n+(n===1?' review':' reviews'),verified:'Verified purchase',reply:'Shop reply: ',more:n=>'Show all reviews ('+n+')',less:'Show fewer',photo:'Customer photo',vid:'Watch customer video',vidNew:'Open video in a new tab'}};
+const RVT={th:{rev:'รีวิวจากลูกค้า',n:n=>n+' รีวิว',verified:'ซื้อจริง',reply:'ร้านตอบ: ',more:n=>'ดูรีวิวทั้งหมด ('+n+')',less:'ย่อรีวิว',photo:'รูปจากลูกค้า',vid:'ดูวิดีโอจากลูกค้า',vidTag:'วิดีโอ'},
+  en:{rev:'Customer reviews',n:n=>n+(n===1?' review':' reviews'),verified:'Verified purchase',reply:'Shop reply: ',more:n=>'Show all reviews ('+n+')',less:'Show fewer',photo:'Customer photo',vid:'Watch customer video',vidTag:'Video'}};
 const rt=k=>RVT[lang][k];
 /* ---------- sold count: shipped orders only, rounded down to 10+/20+/50+/100+/200+/500+ (sold.json is updated daily; no customer data) ---------- */
 const SOLD_URL='https://fixtory-studio.pages.dev/sold.json';
@@ -550,10 +555,26 @@ function loadReviews(){
 }
 function rvStat(p){const a=RVS&&RVS[p.id];if(!a||!a.length)return null;return{avg:a.reduce((s,x)=>s+x.stars,0)/a.length,n:a.length,list:a}}
 const starTxt=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
-function rvVid(v){   // v.id = ไฟล์ที่ร้านอนุมัติแล้ว (จากหลังร้าน) · แตะแล้วค่อยโหลดตัวเล่น
+function rvVid(v){   // v.id = ไฟล์ที่ร้านอนุมัติแล้ว (จากหลังร้าน) · คืน [ช่องวิดีโอ, ตัวสร้างตัวเล่น] · แตะแล้วค่อยโหลดตัวเล่น
   if(!v||!/^[\w-]{20,}$/.test(v.id||''))return null;
-  const u='https://drive.google.com/file/d/'+v.id+'/';
-  return el('button',{class:'rvv',type:'button',onclick:e=>e.currentTarget.replaceWith(el('div',{class:'rvf'},el('iframe',{src:u+'preview',title:rt('vid'),allow:'fullscreen',allowfullscreen:true}),el('a',{href:u+'view',target:'_blank',rel:'noopener'},rt('vidNew'))))},'▶ '+rt('vid'));
+  const im=el('img',{alt:'',loading:'lazy',referrerpolicy:'no-referrer'});
+  im.onerror=()=>im.remove();im.onload=()=>{if(im.naturalWidth<100)im.remove()};   // Drive ยังทำภาพไม่เสร็จ (หรือให้มาแค่ไอคอนเล็ก) → เหลือช่องสีเข้ม + ▶
+  im.src='https://drive.google.com/thumbnail?id='+v.id+'&sz=w400';
+  return [el('button',{class:'rvv',type:'button','aria-label':rt('vid'),'aria-pressed':'false'},im,el('span',{class:'vt-play','aria-hidden':'true'}),el('span',{class:'vl','aria-hidden':'true'},rt('vidTag'))),
+    ()=>el('iframe',{src:'https://drive.google.com/file/d/'+v.id+'/preview',title:rt('vid'),allow:'fullscreen',allowfullscreen:true})];
+}
+function rvBig(p,im,i){   // รูปใหญ่ในกรอบ: =w200 รองพื้นจน =w1600 มา · แตะ = ตัวดูรูปเต็มจอ เฉพาะรูปของรีวิวนี้
+  const lo=el('img',{src:im[i]+'=w200',alt:''}),hi=el('img',{alt:'',decoding:'async'});
+  hi.onload=()=>lo.remove();hi.onerror=()=>hi.remove();hi.src=im[i]+'=w1600';
+  return el('button',{class:'rvz',type:'button','aria-label':rt('photo')+' — '+(lang==='en'?'View full screen':'ขยายรูปเต็มจอ'),onclick:e=>openViewer(p,im.map(z=>z+'=w1600'),i,e.currentTarget,rt('photo'))},lo,hi);
+}
+function rvMedia(p,x){   // แถวรูปลูกค้า: วิดีโอช่องแรก ตามด้วยรูป · กรอบใหญ่ใต้แถวกรอบเดียวต่อรีวิว: แตะช่องอื่น = สลับ (ตัวเล่นถูกเอาออก เสียงหยุด) แตะช่องเดิม = ปิด
+  const v=rvVid(x.video),im=x.imgs||[];
+  if(!v&&!im.length)return [];
+  const box=el('div',{class:'rvf',hidden:true});let on=null;
+  const pick=(b,mk)=>{if(on)on.setAttribute('aria-pressed','false');on=on===b?null:b;if(on)on.setAttribute('aria-pressed','true');box.replaceChildren(...(on?[mk()]:[]));box.hidden=!on};
+  if(v)v[0].addEventListener('click',()=>pick(v[0],v[1]));
+  return [el('div',{class:'ph'},v&&v[0],...im.map((u,i)=>el('button',{class:'rvp',type:'button','aria-pressed':'false',onclick:e=>pick(e.currentTarget,()=>rvBig(p,im,i))},el('img',{src:u+'=w200',alt:rt('photo'),loading:'lazy'})))),box];
 }
 function fillReviews(p){
   const box=document.getElementById('rvsec'),sumEl=document.getElementById('rvsum'),st=rvStat(p);
@@ -568,8 +589,7 @@ function fillReviews(p){
       el('div',{class:'rvlist'},list.map(x=>el('div',{class:'rvit'},
         el('div',{class:'m'},el('b',{'aria-label':x.stars+'/5'},starTxt(x.stars)),el('span',{},x.nick),el('span',{class:'vb'},rt('verified')),x.d?el('span',{},new Date(x.d).toLocaleDateString(lang==='en'?'en-GB':'th-TH',{day:'numeric',month:'short',year:'numeric'})):null),
         x.text?el('p',{},x.text):null,
-        (x.imgs||[]).length?el('div',{class:'ph'},x.imgs.map(u=>el('a',{href:u,target:'_blank',rel:'noopener'},el('img',{src:u+'=w200',alt:rt('photo'),loading:'lazy'})))):null,
-        rvVid(x.video),
+        ...rvMedia(p,x),
         x.reply?el('div',{class:'rp'},el('b',{},rt('reply')),x.reply):null))),
       st.n>3?el('button',{class:'btn rvmore',type:'button',onclick:()=>{all=!all;draw()}},all?rt('less'):rt('more')(st.n)):null].filter(Boolean));
   };
@@ -699,7 +719,7 @@ let lastView='catalog';
 /* ---------- full-screen image viewer ---------- */
 let lbCur=null;
 addEventListener('popstate',()=>{if(lbCur)lbCur.close(true)});
-function openViewer(p,urls,start,opener){
+function openViewer(p,urls,start,opener,alt){
   if(lbCur)lbCur.close(true);
   if(!urls.length)return;
   const en=lang==='en',N=urls.length,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -710,7 +730,7 @@ function openViewer(p,urls,start,opener){
     'aria-label':en?'Close':'ปิด',html:ico('M6 6l12 12M18 6 6 18')});
   const prev=el('button',{type:'button',class:'lb-btn lb-nav prev','aria-label':en?'Previous image':'รูปก่อนหน้า',html:ico('M15 5l-7 7 7 7')});
   const next=el('button',{type:'button',class:'lb-btn lb-nav next','aria-label':en?'Next image':'รูปถัดไป',html:ico('M9 5l7 7-7 7')});
-  const imgs=urls.map((u,i)=>el('img',{src:u,alt:imgAlt(p,u)+' — '+(en?'image ':'รูปที่ ')+(i+1)+' / '+N,draggable:'false',decoding:'async'}));
+  const imgs=urls.map((u,i)=>el('img',{src:u,alt:(alt||imgAlt(p,u))+' — '+(en?'image ':'รูปที่ ')+(i+1)+' / '+N,draggable:'false',decoding:'async'}));
   const track=el('div',{class:'lb-track'},imgs.map(im=>el('div',{class:'lb-slide'},im)));
   const box=el('div',{class:'lb',role:'dialog','aria-modal':'true','aria-label':en?'Image viewer':'ดูรูปขนาดใหญ่',tabindex:'-1'},
     track,el('div',{class:'lb-bar'},count,xBtn),N>1?prev:null,N>1?next:null);
@@ -726,7 +746,7 @@ function openViewer(p,urls,start,opener){
     // r is the transformed box; its centre minus the pan = the untransformed centre
     s2=Math.max(1,Math.min(5,s2));const px=(qx-cx-tx)/s,py=(qy-cy-ty)/s;tx=qx-cx-s2*px;ty=qy-cy-s2*py;s=s2;if(s<=1.01){s=1;tx=0;ty=0}clamp();apply(anim)}
   function reset(){s=1;tx=0;ty=0;imgs.forEach(im=>{im.style.transition='none';im.style.transform=''});box.classList.remove('zoomed')}
-  function upd(){count.textContent=(idx+1)+' / '+N;prev.disabled=idx===0;next.disabled=idx===N-1}
+  function upd(){count.textContent=(idx+1)+' / '+N;const f=document.activeElement;prev.disabled=idx===0;next.disabled=idx===N-1;if(f&&f.disabled)xBtn.focus({preventScroll:true})}
   function go(i){if(i<0||i>=N){setTrack(0,0,true);return}if(i!==idx){reset();idx=i}upd();setTrack(0,0,true)}
   function close(fromPop){
     if(!lbCur)return;lbCur=null;
