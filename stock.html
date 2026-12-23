@@ -22,29 +22,35 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,system-u
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 .card h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.card h2 a{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap}
 .hint{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.6}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
-.tile .k{font-size:12.5px;color:var(--muted)}.tile .v{font-size:24px;font-weight:800;line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
-.need{display:grid;gap:12px}.need h3{font-size:13.5px;margin:0 0 6px}.need .neg h3,.need .out h3{color:var(--bad)}.need .low h3{color:var(--warn)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.4}.chip small{opacity:.85}
-.neg .chip{background:var(--bad);color:var(--surface)}.out .chip{background:var(--bad-bg);color:var(--bad)}.low .chip{background:var(--warn-bg);color:var(--warn)}
-.allok{color:var(--ok);font-size:14px;margin:0}
+.allok{font-size:15px;margin:0;line-height:1.6}.allok b{color:var(--ok)}
+.need{list-style:none;margin:0;padding:0;font-size:14.5px}.need li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}.need li:first-child{border-top:0}.need small{font-size:13px;color:var(--muted)}
+.red{color:var(--bad);font-weight:800;white-space:nowrap}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;padding:8px 0}
 .seg{display:flex;background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:10px}
 .seg button{flex:1;font:inherit;font-weight:600;font-size:14px;border:0;border-radius:11px;padding:8px 6px;background:none;color:var(--muted);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{text-align:center;padding:6px 4px;border-bottom:1px solid var(--line)}thead th{font-size:12.5px;color:var(--muted);font-weight:600}
-th:first-child,td:first-child{text-align:left}tbody th{font-weight:700}
-.straps td{text-align:right}.straps tbody th{font-weight:600}
-tfoot th,tfoot td{font-weight:800;border-bottom:0}
-td i{font-style:normal;display:inline-block;min-width:32px;border-radius:8px;padding:1px 6px}
-td i.neg{background:var(--bad);color:var(--surface);font-weight:700}td i.out{background:var(--bad-bg);color:var(--bad);font-weight:700}td i.low{background:var(--warn-bg);color:var(--warn);font-weight:700}
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 5px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{position:sticky;top:0;z-index:2;background:var(--surface);font-size:13px;font-weight:700;padding-top:calc(8px + env(safe-area-inset-top))}
+th:first-child{width:34px;padding-left:0}tbody th{font-weight:800;font-size:15px}
+tbody th.grp{font-size:13.5px;padding-top:16px}td.note{color:var(--muted);font-size:13.5px;padding:9px 0}
+.straps th:first-child{width:112px;font-weight:600;font-size:14px}
+/* แท่งเต็ม = FULL · --c สีจริงของตัวอักษร · เส้นขอบผสมกับสีตัวหนังสือ ให้เห็นทั้งพื้นสว่างและมืด */
+.cell{display:flex;align-items:center;gap:8px}.cell>span:last-child{flex:none;min-width:40px}
+.track{flex:1;min-width:0;height:14px;border-radius:5px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.bar{display:block;height:100%;border-radius:5px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(128,110,100,.8);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 45%,var(--c))}
+.none{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.name{width:100%;font:inherit;font-size:18px;font-weight:700;letter-spacing:.06em;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}.name::placeholder{font-weight:400;letter-spacing:0;color:var(--muted)}
+.can{list-style:none;margin:0;padding:0;font-size:14.5px}.can li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}.can li:first-child{border-top:0}.can .dot+span{flex:0 0 72px}
+.dot{flex:none;align-self:center;width:12px;height:12px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(128,110,100,.8);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 45%,var(--c))}
+button:focus-visible,a:focus-visible,summary:focus-visible,.name:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
 .btn{display:inline-block;font:inherit;font-weight:600;font-size:14px;border:0;border-radius:99px;padding:10px 20px;cursor:pointer;background:var(--accent);color:var(--on-accent);text-decoration:none}
 .alert{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;margin-bottom:12px}
 .empty{color:var(--muted);font-size:14px;padding:6px 0;margin:0}
 [hidden]{display:none!important}
-@media (max-width:640px){.tile{padding:10px 12px}.tile .v{font-size:21px}}
+@media (max-width:640px){.card{padding:14px 12px}.allok{font-size:14px}th,td{padding:5px 4px}th:first-child{width:24px}
+.grid .cell{display:block}.grid .track{height:11px;margin-bottom:2px}.grid td,.grid thead th{font-size:12.5px}.grid td.note{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -64,16 +70,30 @@ td i.neg{background:var(--bad);color:var(--surface);font-weight:700}td i.out{bac
 <script>
 // ── ปรับค่าตรงนี้ที่เดียว: เหลือเท่านี้หรือน้อยกว่า = ใกล้หมด ──
 const LOW=3;
+// ── แท่งเต็ม = กี่ตัว (เกินนี้แท่งเต็ม เขียนแค่จำนวน) ──
+const FULL=10;
+const NAME_MAX=8;
+// สีและหน้ายิ้มชุดเดียวกับ keycap.html
+const HEX={"ฟ้า":"#7FC4E0","ชมพู":"#EFA9C6","ม่วง":"#B7A3E0","เหลือง":"#F2D34D","ขาว":"#F5F5F2","ดำ":"#2B2B2B","ส้ม":"#F0954A","แดง":"#E0435A","เขียว":"#7FC97F","มิ้นท์":"#8FDDC6","น้ำเงิน":"#3F63C7","น้ำตาล":"#9A6B44"};
+const FACES={'🙂':'หน้ายิ้ม','😉':'ขยิบตา','😍':'ตาหัวใจ','😎':'แว่นดำ','😛':'แลบลิ้น','🤩':'ตาดาว','😊':'ยิ้มตาปิด'};
+const AZ=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],HEART='♥';
 const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
 const SHEET_URL="https://docs.google.com/spreadsheets/d/16uKGJIaiGbsmQmMO5gJtaC5GXyJ1CNR_v7U55-4geVM/edit";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
-const cls=n=>n===null?'':n<0?'neg':n===0?'out':n<=LOW?'low':'';
+const low=n=>n!==null&&n<=LOW;
+const fmt=n=>n.toLocaleString('th-TH');
+const hex=c=>HEX[String(c).trim()]||'#B8ADA3';
+// ชื่อแถวในชีต → ตัวที่ใช้ในหน้านี้: หัวใจ/❤/♥ = ♥ · หน้ายิ้มใส่เป็นรูปหรือชื่อไทยก็ได้ · a = A
+const norm=k=>{const t=String(k).replace(/[\uFE0E\uFE0F]/g,'').trim();
+  return t==='หัวใจ'||t==='❤'||t===HEART?HEART:Object.keys(FACES).find(f=>t===f||t===FACES[f])||(/^[a-z]$/.test(t)?t.toUpperCase():t)};
+const rowOf=(s,k)=>s.rows.find(r=>norm(r.k)===k);
+const show=k=>k===HEART?HEART+'\uFE0E':k;
 const sum=a=>a.reduce((x,n)=>x+(n||0),0);
 const sheetLink=gid=>SHEET_URL+(gid==null?'':'?gid='+gid+'#gid='+gid);
 const sheetBtn=(gid,t)=>`<a class="btn" href="${sheetLink(gid)}" target="_blank" rel="noopener">${t||'เปิดชีตไปแก้จำนวน'} ↗</a>`;
-let KEY='',D=null,TAB=0;
+let KEY='',D=null,TAB=0,NTAB=0,NAME='';
 
 function login(m){D=null;$('#app').innerHTML='';$('#asof').textContent='';$('#login').hidden=false;$('#loginMsg').textContent=m||''}
 function notice(title,text){D=null;$('#asof').textContent='';$('#app').innerHTML=`<section class="card"><h2>${title}</h2><p class="hint">${text}</p>${sheetBtn(null,'เปิดชีตดูสต๊อก')}</section>`}
@@ -92,26 +112,87 @@ async function load(){
   render();
 }
 
+// ช่องหนึ่งช่อง: แท่ง + จำนวน
+function cell(n,bg){
+  if(n===null)return '<span class="none" aria-label="ยังไม่ได้ใส่จำนวน">–</span>';
+  const w=Math.max(0,Math.min(100,n/FULL*100));
+  const t=n<0||n>FULL?fmt(n):n+'/'+FULL;
+  return `<div class="cell"><div class="track" aria-hidden="true">${w?`<span class="bar" style="width:${w}%;${bg}"></span>`:''}</div><span${low(n)?' class="red"':''}>${t}${low(n)?'<span class="sr"> ต้องเติม</span>':''}</span></div>`;
+}
+const seg=(id,label,on)=>`<div class="seg" id="${id}" role="group" aria-label="${label}">${D.sets.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===on}">${esc(x.name)}</button>`).join('')}</div>`;
+
+function summary(){
+  const items=[],all=[];
+  D.sets.forEach(s=>s.rows.forEach(r=>r.n.forEach((n,i)=>{all.push(n);if(low(n))items.push({n,t:show(norm(r.k)),s:'สี'+s.colors[i]+' · '+s.name})})));
+  const keys=sum(all),ST=D.straps?D.straps.rows:[];
+  ST.forEach(r=>{all.push(r.n);if(low(r.n))items.push({n:r.n,t:'สาย '+r.k,s:'สายคล้อง'})});
+  const blank=all.filter(n=>n===null).length;
+  const more=blank?` <span class="none">· ยังไม่ได้ใส่จำนวน ${fmt(blank)} ช่อง</span>`:'';
+  if(blank===all.length)return '<p class="empty">ยังไม่มีจำนวนในชีต</p>';
+  if(!items.length)return `<p class="allok"><b>${D.missing&&D.missing.length?'เท่าที่อ่านได้ ':''}พอขายทุกตัว</b> · ตัวอักษร ${fmt(keys)} ชิ้น · สายคล้อง ${fmt(sum(ST.map(r=>r.n)))} เส้น${more}</p>`;
+  items.sort((a,b)=>a.n-b.n);
+  const li=x=>`<li><span><b>${esc(x.t)}</b> · ${esc(x.s)}</span><span class="red">${x.n<0?'ติดลบ '+fmt(-x.n):x.n===0?'หมด':'เหลือ '+x.n}</span></li>`,CAP=12;
+  return `<h2>ต้องเติม ${fmt(items.length)} รายการ</h2><ul class="need">${items.slice(0,CAP).map(li).join('')}</ul>`+
+    (items.length>CAP?`<details><summary>ดูอีก ${fmt(items.length-CAP)} รายการ</summary><ul class="need">${items.slice(CAP).map(li).join('')}</ul></details>`:'')+(more?`<p class="hint" style="margin:8px 0 0">${more.replace('· ','')}</p>`:'');
+}
+
+// ทำชื่อนี้ได้ไหม: ค่าน้อยสุดของ (คงเหลือ ÷ จำนวนครั้งที่ตัวนั้นซ้ำในชื่อ) ปัดลง
+function nameResult(){
+  const ch=Array.from(NAME.replace(/[\uFE0E\uFE0F\s]/g,'')).map(norm),s=D.sets[NTAB];
+  if(!ch.length||!s)return '';
+  const bad=[...new Set(ch.filter(c=>!AZ.includes(c)&&c!==HEART&&!FACES[c]&&!rowOf(s,c)))];
+  if(bad.length)return `<p class="empty">ใช้ได้เฉพาะ A–Z และ ${show(HEART)} · ไม่มีตัว ${esc(bad.join(' '))}</p>`;
+  if(ch.length>NAME_MAX)return `<p class="empty">ใส่ได้ไม่เกิน ${NAME_MAX} ตัว (ตอนนี้ ${ch.length} ตัว)</p>`;
+  const cnt=new Map();ch.forEach(c=>cnt.set(c,(cnt.get(c)||0)+1));
+  const res=s.colors.map((c,i)=>{const short=[],unk=[];let can=Infinity;
+    cnt.forEach((q,k)=>{const r=rowOf(s,k),n=r?r.n[i]:null;
+      if(n===null||n===undefined)return unk.push(show(k));
+      if(n<q)short.push(`${show(k)} (ใช้ ${q} เหลือ ${n})`);
+      can=Math.min(can,Math.floor(n/q))});
+    return {c,short,unk,can}});
+  const u0=res[0]?res[0].unk.join(' '):'';
+  if(u0&&res.every(r=>!r.short.length&&r.unk.join(' ')===u0))return `<p class="empty">ยังไม่ได้นับสต๊อก ${esc(u0)} จึงยังบอกจำนวนไม่ได้</p>`;
+  return `<ul class="can">${res.map(r=>`<li><span class="dot" style="--c:${hex(r.c)}" aria-hidden="true"></span><span>สี${esc(r.c)}</span><span>${
+    r.short.length?`<b class="red">ตัวอักษรไม่พอ</b> · ขาด ${esc(r.short.join(', '))}`+(r.unk.length?` · ยังไม่ได้นับสต๊อก ${esc(r.unk.join(' '))}`:'')
+    :r.unk.length?`ยังไม่ได้นับสต๊อก ${esc(r.unk.join(' '))}`:`ทำได้ <b>${fmt(r.can)}</b> พวง`}</span></li>`).join('')}</ul>`;
+}
+
+function chart(){
+  const s=D.sets[TAB],span=s.colors.length+1;
+  const tr=(k,r)=>`<tr><th scope="row"${FACES[k]?` aria-label="${FACES[k]}"`:k===HEART?' aria-label="หัวใจ"':''}>${esc(show(k))}</th>${s.colors.map((c,i)=>`<td>${cell(r&&r.n[i]!==undefined?r.n[i]:null,'--c:'+hex(c))}</td>`).join('')}</tr>`;
+  // ตัวพิเศษ: หัวใจก่อน แล้วทุกแถวในชีตที่ไม่ใช่ A–Z ตามลำดับในชีต · หน้ายิ้มที่ยังไม่มีแถวรวมเป็นบรรทัดเดียว
+  const extra=s.rows.map(r=>({k:norm(r.k),r})).filter(x=>!AZ.includes(x.k)&&x.k!==HEART);
+  const left=Object.keys(FACES).filter(f=>!extra.some(x=>x.k===f)).length,total=Object.keys(FACES).length;
+  return `<table class="grid"><thead><tr><th scope="col"><span class="sr">ตัว</span></th>${s.colors.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
+    <tbody>${AZ.map(k=>tr(k,rowOf(s,k))).join('')}</tbody>
+    <tbody><tr><th class="grp" colspan="${span}" scope="rowgroup">ตัวพิเศษ</th></tr>${tr(HEART,rowOf(s,HEART))}${extra.map(x=>tr(x.k,x.r)).join('')}${left?`<tr><td class="note" colspan="${span}">หน้ายิ้ม${left<total?'อีก':''} ${left} แบบ · ยังไม่ได้พิมพ์</td></tr>`:''}</tbody></table>`;
+}
+
+function straps(){
+  return `<table class="straps"><tbody>${D.straps.rows.map(r=>{const c=String(r.k).split('/').map(hex),a=c[0],b=c[1]||a;
+    return `<tr><th scope="row">${esc(r.k)}</th><td>${cell(r.n,`--c:${a};background:linear-gradient(${a} 50%,${b} 50%)`)}</td></tr>`}).join('')}</tbody></table>`;
+}
+
 function render(){
-  const items=[];
-  D.sets.forEach(s=>s.rows.forEach(r=>r.n.forEach((n,i)=>{if(cls(n))items.push({c:cls(n),t:r.k+' '+s.colors[i],s:s.name,n})})));
-  const ST=D.straps?D.straps.rows:[];
-  ST.forEach(r=>{if(cls(r.n))items.push({c:cls(r.n),t:'สาย '+r.k,s:'สายคล้อง',n:r.n})});
-  const keys=sum(D.sets.map(s=>sum(s.rows.map(r=>sum(r.n))))),straps=sum(ST.map(r=>r.n));
-  const fmt=n=>n.toLocaleString('th-TH');
+  if(!D.sets[TAB])TAB=0;if(!D.sets[NTAB])NTAB=0;
   let h=D.missing&&D.missing.length?`<div class="alert">ไม่พบแท็บในชีต: ${esc(D.missing.join(', '))}</div>`:'';
-  h+=`<div class="tiles"><div class="tile"><div class="k">ตัวอักษร (ชิ้น)</div><div class="v">${fmt(keys)}</div></div><div class="tile"><div class="k">สายคล้อง (เส้น)</div><div class="v">${fmt(straps)}</div></div><div class="tile"><div class="k">ต้องเติม</div><div class="v"${items.length?' style="color:var(--bad)"':''}>${fmt(items.length)}</div></div></div>`;
-  h+=`<section class="card"><h2>ต้องเติม</h2>`+(items.length?'<div class="need">'+[['neg','ติดลบ (ขายเกินจำนวนในชีต)'],['out','หมด'],['low','ใกล้หมด (เหลือไม่เกิน '+LOW+')']].map(([c,t])=>{const L=items.filter(x=>x.c===c).sort((a,b)=>a.n-b.n);
-    return L.length?`<div class="${c}"><h3>${t} · ${L.length}</h3><div class="chips">${L.map(x=>`<span class="chip"><b>${esc(x.t)}</b> ${c==='out'?'':'เหลือ '+x.n+' '}<small>${esc(x.s)}</small></span>`).join('')}</div></div>`:''}).join('')+'</div>':`<p class="allok">ทุกตัวเหลือมากกว่า ${LOW}</p>`)+`</section>`;
-  const s=D.sets[TAB]||D.sets[0];
-  if(s)h+=`<section class="card"><h2>ตัวอักษร × สี <a href="${sheetLink(s.gid)}" target="_blank" rel="noopener">แก้ในชีต ↗</a></h2>
-    <div class="seg" role="group" aria-label="คอลเลกชัน">${D.sets.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${x===s}">${esc(x.name)}</button>`).join('')}</div>
-    <table id="tb"><thead><tr><th>ตัว</th>${s.colors.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r=>`<tr><th scope="row">${esc(r.k)}</th>${r.n.map(n=>`<td><i class="${cls(n)}">${n===null?'–':n}</i></td>`).join('')}</tr>`).join('')}</tbody>
-    <tfoot><tr><th>รวม</th>${s.colors.map((c,i)=>`<td>${fmt(sum(s.rows.map(r=>r.n[i])))}</td>`).join('')}</tr></tfoot></table></section>`;
-  if(D.straps)h+=`<section class="card"><h2>สายคล้อง <a href="${sheetLink(D.straps.gid)}" target="_blank" rel="noopener">แก้ในชีต ↗</a></h2><table class="straps"><tbody>${ST.map(r=>`<tr><th scope="row">${esc(r.k)}</th><td><i class="${cls(r.n)}">${r.n===null?'–':r.n}</i></td></tr>`).join('')}</tbody><tfoot><tr><th>รวม</th><td>${fmt(straps)}</td></tr></tfoot></table></section>`;
-  h+=`<p>${sheetBtn(s&&s.gid)}</p>`;
+  h+=`<section class="card" id="sum">${summary()}</section>`;
+  if(D.sets.length)h+=`<section class="card"><h2><label for="nm">ทำชื่อนี้ได้ไหม</label></h2>
+    <input class="name" id="nm" type="text" placeholder="พิมพ์ชื่อ A–Z หรือ ${show(HEART)}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="nmHint">
+    ${seg('nseg','ชุดของชื่อที่จะทำ',NTAB)}<div id="nres" aria-live="polite"></div>
+    <p class="hint" id="nmHint" style="margin:8px 0 0">ไม่เกิน ${NAME_MAX} ตัว · คิดแบบสีเดียวทั้งชื่อ ไม่รวมสายคล้องและเคส</p></section>
+    <section class="card"><h2>ตัวอักษรแยกสี</h2>${seg('cseg','ชุดตัวอักษร',TAB)}<div id="chart"></div></section>`;
+  if(D.straps)h+=`<section class="card"><h2>สายคล้อง <a href="${sheetLink(D.straps.gid)}" target="_blank" rel="noopener">แก้ในชีต ↗</a></h2>${straps()}</section>`;
+  h+='<p id="edit"></p>';
   $('#app').innerHTML=h;
-  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{TAB=+b.dataset.i;render()});
+  const btn=()=>{$('#edit').innerHTML=sheetBtn(D.sets[TAB]&&D.sets[TAB].gid)};btn();
+  if(!D.sets.length)return;
+  const press=(id,i)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+  const draw=()=>{$('#chart').innerHTML=chart()},calc=()=>{$('#nres').innerHTML=nameResult()};
+  $('#nm').value=NAME;$('#nm').oninput=e=>{NAME=e.target.value;calc()};
+  $('#nseg').onclick=e=>{const b=e.target.closest('button');if(b){NTAB=+b.dataset.i;press('nseg',NTAB);calc()}};
+  $('#cseg').onclick=e=>{const b=e.target.closest('button');if(b){TAB=+b.dataset.i;press('cseg',TAB);draw();btn()}};
+  draw();calc();
 }
 $('#go').onclick=()=>{KEY=$('#key').value.trim();if(KEY)load()};
 $('#key').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
