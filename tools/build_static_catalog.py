@@ -36,37 +36,46 @@ WEB_ONLY = [
     ("el('div',{class:'row'},el('span',{class:'price'+(p.price==null||p.price===''?' ask':'')},(p.priceFrom||tiers(p).length>1&&!p.perPiece)&&p.price!=null&&p.price!==''?el('small',{},t('from')):null,priceText(p),p.perPiece?el('small',{style:'margin:0 0 0 4px'},'/ '+(lang==='en'?(p.unitEn||'pc'):(p.unit||'ชิ้น'))):null),",
      "el('div',{class:'row'},el('span',{class:'price'+(p.price==null||p.price===''?' ask':'')},priceText(p),(p.perPiece||((p.priceFrom||tiers(p).length>1)&&p.price!=null&&p.price!==''))?el('small',{style:'margin:0 0 0 4px'},'/ '+(lang==='en'?(p.unitEn||'pc'):(p.unit||'ชิ้น'))):null),"),
     # วิดีโอในรีวิว (ลูกค้าแนบ · ร้านอนุมัติแล้ว) — ช่องแรกในแถวรูปลูกค้า ภาพนิ่ง + ▶ (AU 23 ธ.ค.) · โหลดตัวเล่นเมื่อแตะเท่านั้น ไม่มีเสียงเอง
+    # กรอบใหญ่ใต้แถวกรอบเดียวต่อรีวิว: วิดีโอ/รูปสลับกันในกรอบเดิม แตะรูปใหญ่ = เต็มจอ (AU 23 ธ.ค. รอบ 3)
     (".rvit .rp{background:",
      ".rvit .rvv{position:relative;width:64px;height:64px;padding:0;border:0;border-radius:10px;overflow:hidden;background:#2C2420;box-shadow:inset 0 0 0 1.5px var(--lav-2);cursor:pointer}\n"
      ".rvit .rvv img{position:absolute;inset:0;display:block}\n"
      ".rvit .rvv .vl{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);padding:0 6px;border-radius:999px;background:rgba(44,36,32,.82);color:#fff;font-size:10.5px;font-weight:600;line-height:15px;white-space:nowrap}\n"
-     ".rvit .rvf{display:grid;margin-top:2px}.rvit .rvf iframe{width:100%;aspect-ratio:3/4;max-height:60vh;border:0;border-radius:12px;background:var(--sunk)}\n"
+     ".rvit .ph button[aria-pressed=\"true\"]{box-shadow:0 0 0 2.5px var(--accent)}\n"
+     ".rvit .rvf{position:relative;width:100%;aspect-ratio:3/4;max-height:60vh;margin-top:4px;border-radius:12px;overflow:hidden;background:var(--sunk)}\n"
+     ".rvit .rvf>*,.rvit .rvz img{position:absolute;inset:0;width:100%;height:100%;border:0}\n"
+     ".rvit .rvz{padding:0;background:none;cursor:zoom-in}.rvit .rvz img{object-fit:contain}.rvit .rvz:focus-visible{outline-offset:-4px}\n"
      ".rvit .rp{background:"),
     ("photo:'รูปจากลูกค้า'}", "photo:'รูปจากลูกค้า',vid:'ดูวิดีโอจากลูกค้า',vidTag:'วิดีโอ'}"),
     ("photo:'Customer photo'}", "photo:'Customer photo',vid:'Watch customer video',vidTag:'Video'}"),
     ("function fillReviews(p){\n",
-     "function rvVid(v){   // v.id = ไฟล์ที่ร้านอนุมัติแล้ว (จากหลังร้าน) · คืน [ช่องวิดีโอ, ที่วางตัวเล่น] · แตะแล้วค่อยโหลดตัวเล่น แตะซ้ำ = ปิด\n"
+     "function rvVid(v){   // v.id = ไฟล์ที่ร้านอนุมัติแล้ว (จากหลังร้าน) · คืน [ช่องวิดีโอ, ตัวสร้างตัวเล่น] · แตะแล้วค่อยโหลดตัวเล่น\n"
      "  if(!v||!/^[\\w-]{20,}$/.test(v.id||''))return null;\n"
-     "  const u='https://drive.google.com/file/d/'+v.id+'/',box=el('div',{class:'rvf',hidden:true});\n"
      "  const im=el('img',{alt:'',loading:'lazy',referrerpolicy:'no-referrer'});\n"
      "  im.onerror=()=>im.remove();im.onload=()=>{if(im.naturalWidth<100)im.remove()};   // Drive ยังทำภาพไม่เสร็จ (หรือให้มาแค่ไอคอนเล็ก) → เหลือช่องสีเข้ม + ▶\n"
      "  im.src='https://drive.google.com/thumbnail?id='+v.id+'&sz=w400';\n"
-     "  const b=el('button',{class:'rvv',type:'button','aria-label':rt('vid'),'aria-expanded':'false',onclick:()=>{const open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',String(open));\n"
-     "    box.replaceChildren(...(open?[el('iframe',{src:u+'preview',title:rt('vid'),allow:'fullscreen',allowfullscreen:true})]:[]))}},\n"
-     "    im,el('span',{class:'vt-play','aria-hidden':'true'}),el('span',{class:'vl','aria-hidden':'true'},rt('vidTag')));\n"
-     "  return [b,box];\n"
+     "  return [el('button',{class:'rvv',type:'button','aria-label':rt('vid'),'aria-pressed':'false'},im,el('span',{class:'vt-play','aria-hidden':'true'}),el('span',{class:'vl','aria-hidden':'true'},rt('vidTag'))),\n"
+     "    ()=>el('iframe',{src:'https://drive.google.com/file/d/'+v.id+'/preview',title:rt('vid'),allow:'fullscreen',allowfullscreen:true})];\n"
      "}\n"
-     "function rvMedia(p,x){   // แถวรูปลูกค้า: วิดีโอช่องแรก ตามด้วยรูป · ตัวเล่นเปิดใต้แถว · แตะรูป = ตัวดูรูปเต็มจอ เฉพาะรูปของรีวิวนี้\n"
+     "function rvBig(p,im,i){   // รูปใหญ่ในกรอบ: =w200 รองพื้นจน =w1600 มา · แตะ = ตัวดูรูปเต็มจอ เฉพาะรูปของรีวิวนี้\n"
+     "  const lo=el('img',{src:im[i]+'=w200',alt:''}),hi=el('img',{alt:'',decoding:'async'});\n"
+     "  hi.onload=()=>lo.remove();hi.onerror=()=>hi.remove();hi.src=im[i]+'=w1600';\n"
+     "  return el('button',{class:'rvz',type:'button','aria-label':rt('photo')+' — '+(lang==='en'?'View full screen':'ขยายรูปเต็มจอ'),onclick:e=>openViewer(p,im.map(z=>z+'=w1600'),i,e.currentTarget,rt('photo'))},lo,hi);\n"
+     "}\n"
+     "function rvMedia(p,x){   // แถวรูปลูกค้า: วิดีโอช่องแรก ตามด้วยรูป · กรอบใหญ่ใต้แถวกรอบเดียวต่อรีวิว: แตะช่องอื่น = สลับ (ตัวเล่นถูกเอาออก เสียงหยุด) แตะช่องเดิม = ปิด\n"
      "  const v=rvVid(x.video),im=x.imgs||[];\n"
      "  if(!v&&!im.length)return [];\n"
-     "  return [el('div',{class:'ph'},v&&v[0],...im.map((u,i)=>el('button',{class:'rvp',type:'button',onclick:e=>openViewer(p,im.map(z=>z+'=w1600'),i,e.currentTarget,rt('photo'))},el('img',{src:u+'=w200',alt:rt('photo'),loading:'lazy'})))),v&&v[1]];\n"
+     "  const box=el('div',{class:'rvf',hidden:true});let on=null;\n"
+     "  const pick=(b,mk)=>{if(on)on.setAttribute('aria-pressed','false');on=on===b?null:b;if(on)on.setAttribute('aria-pressed','true');box.replaceChildren(...(on?[mk()]:[]));box.hidden=!on};\n"
+     "  if(v)v[0].addEventListener('click',()=>pick(v[0],v[1]));\n"
+     "  return [el('div',{class:'ph'},v&&v[0],...im.map((u,i)=>el('button',{class:'rvp',type:'button','aria-pressed':'false',onclick:e=>pick(e.currentTarget,()=>rvBig(p,im,i))},el('img',{src:u+'=w200',alt:rt('photo'),loading:'lazy'})))),box];\n"
      "}\n"
      "function fillReviews(p){\n"),
     ("(x.imgs||[]).length?el('div',{class:'ph'},x.imgs.map(u=>el('a',{href:u,target:'_blank',rel:'noopener'},el('img',{src:u+'=w200',alt:rt('photo'),loading:'lazy'})))):null,\n",
      "...rvMedia(p,x),\n"),
-    # รูปลูกค้าในรีวิวเปิดในตัวดูรูปเต็มจอเดียวกับแกลเลอรี ไม่เด้งแท็บใหม่ (AU 23 ธ.ค.)
+    # รูปลูกค้าในรีวิวเปิดในหน้าเดิม ไม่เด้งแท็บใหม่ · เต็มจอใช้ตัวดูรูปเดียวกับแกลเลอรี (AU 23 ธ.ค.)
     (".rvit .ph a{width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--sunk);display:block}",
-     ".rvit .rvp{width:64px;height:64px;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--sunk);display:block;cursor:zoom-in}"),
+     ".rvit .rvp{width:64px;height:64px;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--sunk);display:block;cursor:pointer}"),
     ("function openViewer(p,urls,start,opener){",
      "function openViewer(p,urls,start,opener,alt){"),
     ("alt:imgAlt(p,u)+' — '+(en?",
