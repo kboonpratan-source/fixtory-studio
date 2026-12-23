@@ -49,7 +49,7 @@ tfoot td{font-weight:800;border-bottom:none}
   <div id="app"><section class="card"><p class="empty">กำลังโหลด…</p></section></div>
 </div>
 <script src="pgroup.js?v=2"></script>
-<script src="commission.js?v=2"></script>
+<script src="commission.js?v=3"></script>
 <script>
 const GAS_URL="https://script.google.com/macros/s/AKfycbwfy2uHH4QJOM851_HBz3eoUCbwBvnZo1fGzf8DNChs5hS03Ml-335eATS3XTbifVYo9Q/exec";
 const $=s=>document.querySelector(s);
@@ -75,20 +75,8 @@ async function load(){
   render();
 }
 
-// งวดที่ถึงรอบจ่าย: เดือนก่อนเดือนนี้ · ยอดก่อน START รวมเป็นก้อนเดียวต่อคน (10% เดิม ปัดเศษครั้งเดียวเหมือนหน้าเดิม)
-function payables(){
-  const G=C.groupBySaleMonth(ROWS),out={};
-  Object.values(G).forEach(g=>{
-    if(g.month>=NOW)return;
-    const old=!C.isTiered(g.month),k=g.sale+'|'+(old?'old':g.month);
-    const o=out[k]=out[k]||{sale:g.sale,month:old?'old':g.month,ok:[]};o.ok.push(...g.ok);
-  });
-  return Object.values(out).map(o=>{
-    const unpaid=o.ok.filter(x=>!x.round);
-    if(o.month==='old'){const s=unpaid.reduce((a,x)=>a+x.price,0);return Object.assign(o,{unpaid,c:C.calc(unpaid,shift(K.START,-1)),due:Math.round(s*K.OLD_RATE),paid:0})}
-    const d=C.due({sale:o.sale,month:o.month,ok:o.ok});return Object.assign(o,{unpaid,c:d.all,due:d.due,paid:d.paid});
-  }).filter(o=>o.unpaid.length&&o.due>0).sort((a,b)=>a.month.localeCompare(b.month)||b.due-a.due);
-}
+// งวดที่ถึงรอบจ่าย: เดือนก่อนเดือนนี้ · วิธีคิดอยู่ใน commission.js (ใช้ร่วมกับหน้ายอดขายตัวแทน)
+const payables=()=>C.payables(ROWS,shift(NOW,-1));
 
 function partsTxt(c){
   if(!c.tiered)return `<div class="rw"><span>${pct(K.OLD_RATE)} ของยอด ${baht(c.base)}</span><span>${baht(c.commBase)}</span></div>`;
