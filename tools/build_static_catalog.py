@@ -32,6 +32,21 @@ WEB_ONLY = [
      "cur:' บาท',from:''}"),
     ("el('div',{class:'row'},el('span',{class:'price'+(p.price==null||p.price===''?' ask':'')},(p.priceFrom||tiers(p).length>1&&!p.perPiece)&&p.price!=null&&p.price!==''?el('small',{},t('from')):null,priceText(p),p.perPiece?el('small',{style:'margin:0 0 0 4px'},'/ '+(lang==='en'?(p.unitEn||'pc'):(p.unit||'ชิ้น'))):null),",
      "el('div',{class:'row'},el('span',{class:'price'+(p.price==null||p.price===''?' ask':'')},priceText(p),(p.perPiece||((p.priceFrom||tiers(p).length>1)&&p.price!=null&&p.price!==''))?el('small',{style:'margin:0 0 0 4px'},'/ '+(lang==='en'?(p.unitEn||'pc'):(p.unit||'ชิ้น'))):null),"),
+    # วิดีโอในรีวิว (ลูกค้าแนบ · ร้านอนุมัติแล้ว) — โหลดตัวเล่นเมื่อแตะเท่านั้น ไม่มีเสียงเอง
+    (".rvit .rp{background:",
+     ".rvit .rvv{justify-self:start;font:inherit;font-size:13.5px;font-weight:600;color:var(--accent-text);background:var(--sunk);border:0;border-radius:999px;padding:9px 16px;cursor:pointer;margin-top:2px}\n"
+     ".rvit .rvf{display:grid;gap:4px;font-size:12.5px;margin-top:2px}.rvit .rvf iframe{width:100%;max-width:300px;aspect-ratio:3/4;border:0;border-radius:12px;background:var(--sunk)}.rvit .rvf a{color:var(--accent-text)}\n"
+     ".rvit .rp{background:"),
+    ("photo:'รูปจากลูกค้า'}", "photo:'รูปจากลูกค้า',vid:'ดูวิดีโอจากลูกค้า',vidNew:'เปิดวิดีโอในแท็บใหม่'}"),
+    ("photo:'Customer photo'}", "photo:'Customer photo',vid:'Watch customer video',vidNew:'Open video in a new tab'}"),
+    ("function fillReviews(p){\n",
+     "function rvVid(v){   // v.id = ไฟล์ที่ร้านอนุมัติแล้ว (จากหลังร้าน) · แตะแล้วค่อยโหลดตัวเล่น\n"
+     "  if(!v||!/^[\\w-]{20,}$/.test(v.id||''))return null;\n"
+     "  const u='https://drive.google.com/file/d/'+v.id+'/';\n"
+     "  return el('button',{class:'rvv',type:'button',onclick:e=>e.currentTarget.replaceWith(el('div',{class:'rvf'},el('iframe',{src:u+'preview',title:rt('vid'),allow:'fullscreen',allowfullscreen:true}),el('a',{href:u+'view',target:'_blank',rel:'noopener'},rt('vidNew'))))},'▶ '+rt('vid'));\n"
+     "}\n"
+     "function fillReviews(p){\n"),
+    ("alt:rt('photo'),loading:'lazy'})))):null,\n", "alt:rt('photo'),loading:'lazy'})))):null,\n        rvVid(x.video),\n"),
 ]
 
 

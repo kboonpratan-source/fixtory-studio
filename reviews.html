@@ -78,6 +78,10 @@ button.pri{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10p
 .rv .tx{white-space:pre-line;font-size:14.5px}
 .rv .tx.none{color:var(--faint);font-style:italic}
 .ph{display:flex;gap:6px;flex-wrap:wrap}.ph a{display:block;width:76px;height:76px;border-radius:10px;overflow:hidden;background:var(--sunk)}.ph img{width:100%;height:100%;object-fit:cover}
+.vb{background:var(--sunk);border-radius:12px;padding:10px 12px;display:grid;gap:8px;font-size:13.5px}
+.vb video{display:block;width:100%;max-width:300px;max-height:420px;border-radius:10px;background:#000}
+.vb a{color:var(--accent);font-weight:600;text-decoration:none}.vb .hd2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vb progress{width:100%;max-width:300px;height:8px;accent-color:var(--accent)}
 .rp{background:var(--sunk);border-radius:12px;padding:8px 12px;font-size:13.5px}.rp b{color:var(--accent)}
 .rv textarea{width:100%;font:inherit;font-size:14px;padding:9px 11px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-height:64px;resize:vertical}
 .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -121,6 +125,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const PN={phapchoo:'น้องพับชู่',sipbuddy:'Sip Buddy',keycap:'ABC Clicker',clips:'คลิปหนีบเอกสาร',bloombox:'Bloom Box',petmedbox:'กล่องจัดเก็บยาสัตว์',
   oilsleeve:'ปลอกขวดยาดม ใส่ชื่อได้','oilsleeve-m':'ปลอกขวดยาดม ใส่ชื่อได้','oilsleeve-short':'ปลอกขวดยาดม ใส่ชื่อได้',letter:'Fixtory Letter',switchframe:'กรอบสวิตช์ไฟแบบคันโยก',namepop:'NAME POP',xmasorn:"พวงกุญแจ X'mas",snowtree:'ต้นคริสต์มาสเกล็ดหิมะ'};
 const FILTERS=[['รออนุมัติ','รออนุมัติ'],['แสดง','แสดงอยู่'],['ซ่อน','ซ่อน'],['all','ทั้งหมด']];
+let VID=null;const VS={};   // VID = เปิดใช้วิดีโอแล้ว (มี ReviewVideo.gs) · VS[id] = {url,p,msg,up} คลิปที่โหลดมาดู/กำลังแนบ
+const vwait=x=>!!(x.video&&x.video.state==='รอตรวจ'),need=x=>x.status==='รออนุมัติ'||(x.status==='แสดง'&&vwait(x)),inF=(x,k)=>k==='all'||(k==='รออนุมัติ'?need(x):x.status===k);
 let KEY='',RV=[],F='รออนุมัติ',P='',BUSY=null,ASK=null,REPLY=null;
 const stars=n=>'<span class="st" aria-label="'+n+' ดาว">'+'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i></span>';
 async function api(body){return (await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({key:KEY},body))})).json()}
@@ -133,21 +139,21 @@ async function load(){
   if(r.result!=='success'){
     if(/รหัส/.test(r.message||'')){store.set('fxLabelKey','');show('login');$('#loginMsg').textContent=r.message;return}
     show('main');$('#list').innerHTML='<div class="card how"><b style="color:var(--ink)">ยังไม่ได้ติดตั้งระบบรีวิว</b><br>วาง Reviews.gs และ Agents.gs ชุดใหม่ใน Apps Script รัน setupReviews แล้ว Deploy เป็น New version<br><span style="color:var(--faint)">('+esc(r.message||'')+')</span></div>';return}
-  store.set('fxLabelKey',KEY);RV=r.reviews;show('main');render();
+  store.set('fxLabelKey',KEY);RV=r.reviews;VID=r.videoOn&&r.videoOn.mb?r.videoOn:null;show('main');render();
 }
 function render(){
   const PV=P?RV.filter(x=>x.pid===P):RV;
-  const cnt=k=>k==='all'?PV.length:PV.filter(x=>x.status===k).length;
+  const cnt=k=>PV.filter(x=>inF(x,k)).length;
   $('#seg').innerHTML=FILTERS.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${F===k}">${l}<i>${cnt(k)}</i></button>`).join('');
   $('#seg').querySelectorAll('button').forEach(b=>b.onclick=()=>{F=b.dataset.f;ASK=null;REPLY=null;render()});
   const by={},pids=[];RV.forEach(x=>{if(!pids.includes(x.pid))pids.push(x.pid);if(x.status==='แสดง')(by[x.pid]=by[x.pid]||[]).push(x.stars)});
-  $('#sum').innerHTML=pids.map(p=>{const a=by[p]||[],avg=a.length?a.reduce((s,n)=>s+n,0)/a.length:0,pend=RV.filter(x=>x.pid===p&&x.status==='รออนุมัติ').length;
+  $('#sum').innerHTML=pids.map(p=>{const a=by[p]||[],avg=a.length?a.reduce((s,n)=>s+n,0)/a.length:0,pend=RV.filter(x=>x.pid===p&&need(x)).length;
     return`<button type="button" data-p="${esc(p)}" aria-pressed="${P===p}"><b>${esc(PN[p]||p)}</b>${a.length?`★ ${avg.toFixed(1)} · ${a.length} รีวิว`:'ยังไม่มีรีวิวที่แสดง'}${pend?` · รอ ${pend}`:''}</button>`}).join('');
   $('#sum').querySelectorAll('button').forEach(b=>b.onclick=()=>{P=P===b.dataset.p?'':b.dataset.p;if(P)F='all';ASK=null;REPLY=null;render()});
   $('#pf').hidden=!P;
   if(P)$('#pf').innerHTML=`<span>เฉพาะ <b style="color:var(--ink)">${esc(PN[P]||P)}</b></span><a href="catalog#p-${encodeURIComponent(P)}" target="_blank" rel="noopener">ดูหน้าสินค้าในแคตตาล็อก ↗</a><button type="button" id="pfx">แสดงทุกสินค้า</button>`;
   if(P)$('#pfx').onclick=()=>{P='';render()};
-  const L=PV.filter(x=>F==='all'||x.status===F);
+  const L=PV.filter(x=>inF(x,F));
   $('#list').innerHTML=L.length?L.map(card).join(''):`<p class="empty">${F==='รออนุมัติ'?'ไม่มีรีวิวรออนุมัติ 🎉<br><span style="font-size:13.5px">ส่งลิงก์รีวิวให้ลูกค้าได้จากหน้าออเดอร์ หรือใส่ QR บนใบปะหน้า</span>':'ไม่มีรีวิวในกลุ่มนี้'}</p>`;
   bind();
 }
@@ -157,14 +163,62 @@ function card(x){
     <div class="h"><div class="who"><b>${esc(PN[x.pid]||x.product)}</b><small>${esc(x.nick)} · <a href="orders.html#${esc(x.no)}">${esc(x.no)}</a> · ${isNaN(d)?'':d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})}</small></div>${stars(x.stars)}</div>
     ${x.text?`<div class="tx">${esc(x.text)}</div>`:'<div class="tx none">ให้ดาวอย่างเดียว ไม่มีข้อความ</div>'}
     ${x.imgs.length?`<div class="ph">${x.imgs.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}=w300" alt="รูปจากลูกค้า" loading="lazy"></a>`).join('')}</div>`:''}
+    ${vbox(x)}
     ${REPLY===x.id?`<textarea id="rp" maxlength="500" placeholder="ตอบกลับลูกค้า (แสดงใต้รีวิวในแคตตาล็อก)">${esc(x.reply)}</textarea><div class="acts"><button class="go" data-savereply="${esc(x.id)}" type="button">บันทึกคำตอบ</button><button data-noreply type="button">ยกเลิก</button></div>`
       :x.reply?`<div class="rp"><b>ร้านตอบ:</b> ${esc(x.reply)}</div>`:''}
     ${ASK===x.id?`<div class="confirm">ลบรีวิวนี้ถาวร? (ถ้าแค่ไม่อยากให้ขึ้นหน้าร้าน ใช้ "ซ่อน" แทน)<div class="row"><button class="yes" data-del="${esc(x.id)}" type="button">ลบ</button><button class="no" data-nodel type="button">ไม่ลบ</button></div></div>`:''}
-    <div class="acts">${x.status!=='แสดง'?`<button class="go" data-st="แสดง" data-id="${esc(x.id)}" type="button"${busy?' disabled':''}>✓ แสดงในแคตตาล็อก</button>`:''}${x.status!=='ซ่อน'?`<button data-st="ซ่อน" data-id="${esc(x.id)}" type="button"${busy?' disabled':''}>ซ่อน</button>`:''}${REPLY!==x.id?`<button data-reply="${esc(x.id)}" type="button">${x.reply?'แก้คำตอบ':'ตอบกลับ'}</button>`:''}<button class="del" data-askdel="${esc(x.id)}" type="button">ลบ</button></div>
+    <div class="acts">${x.status!=='แสดง'?(vwait(x)?`<button class="go" data-both="${esc(x.id)}" type="button"${busy?' disabled':''}>✓ แสดงรีวิวและคลิป</button><button data-st="แสดง" data-id="${esc(x.id)}" type="button"${busy?' disabled':''}>แสดงเฉพาะรีวิว</button>`:`<button class="go" data-st="แสดง" data-id="${esc(x.id)}" type="button"${busy?' disabled':''}>✓ แสดงในแคตตาล็อก</button>`):''}${x.status!=='ซ่อน'?`<button data-st="ซ่อน" data-id="${esc(x.id)}" type="button"${busy?' disabled':''}>ซ่อน</button>`:''}${REPLY!==x.id?`<button data-reply="${esc(x.id)}" type="button">${x.reply?'แก้คำตอบ':'ตอบกลับ'}</button>`:''}<button class="del" data-askdel="${esc(x.id)}" type="button">ลบ</button></div>
     <div class="saved" id="sv-${esc(x.id)}"></div>
   </article>`;
 }
+// คลิปของรีวิว: ดูก่อนอนุมัติ · ซ่อน/แสดงเฉพาะคลิป · แนบ/เปลี่ยน/ลบคลิปแทนลูกค้า
+function vbox(x){
+  if(!VID)return'';const id=esc(x.id),v=x.video,s=VS[x.id]||{},dis=BUSY===x.id||s.up?' disabled':'';
+  const att=`<label class="chip" style="cursor:pointer">${v?'เปลี่ยนคลิป':'+ แนบคลิป'}<input type="file" accept="video/*,.mp4,.mov,.webm" data-vf="${id}" hidden${dis}></label>`;
+  const line=s.p!=null?`<span>${s.up?'กำลังแนบคลิป':'กำลังโหลดคลิป'} ${Math.round(s.p*100)}%</span><progress max="1" value="${s.p}"></progress>`:'';
+  const msg=s.msg?`<span style="color:var(--bad)">${esc(s.msg)}</span>`:'';
+  if(!v)return line||msg?`<div class="vb">${line}${msg}${s.up?'':`<div>${att}</div>`}</div>`:`<div>${att}</div>`;
+  const pill={'แสดง':x.status==='แสดง'?['p-done','แสดงอยู่']:['p-gray','จะแสดงเมื่อรีวิวแสดง'],'ซ่อน':['p-gray','ซ่อนคลิป']}[v.state]||['p-wait','คลิปรอตรวจ'];
+  return `<div class="vb"><div class="hd2"><b>วิดีโอจากลูกค้า</b><span class="pill ${pill[0]}">${pill[1]}</span></div>
+    ${s.url?`<video src="${s.url}" controls playsinline preload="metadata" data-vplay="${id}"></video>`:''}${line}${msg}
+    <div class="acts">${s.url||s.p!=null?'':`<button data-vget="${id}" type="button"${dis}>▶ ดูคลิป</button>`}${v.state!=='แสดง'&&(x.status==='แสดง'||v.state==='ซ่อน')?`<button${vwait(x)?' class="go"':''} data-vs="แสดง" data-id="${id}" type="button"${dis}>แสดงคลิป</button>`:''}${v.state!=='ซ่อน'?`<button data-vs="ซ่อน" data-id="${id}" type="button"${dis}>ซ่อนเฉพาะคลิป</button>`:''}${att}<button class="del" data-vdel="${id}" type="button"${dis}>${s.ask?'กดอีกครั้งเพื่อลบคลิป':'ลบคลิป'}</button></div>
+    <a href="${esc(v.url)}" target="_blank" rel="noopener">เปิดใน Google Drive ↗</a></div>`;
+}
+const sleep=n=>new Promise(k=>setTimeout(k,n));
+async function vcall(body,tries){for(let i=1;;i++){let r=null;try{r=await api(body)}catch(e){}if(r&&r.result==='success')return r;if((r&&r.code)||i>=tries)throw new Error(r&&r.message||'เชื่อมต่อไม่ได้ ลองอีกครั้ง');await sleep(900*i)}}
+async function vget(id){
+  const s=VS[id]={p:0};render();
+  try{const parts=[];let tk='',n=1,mime='video/mp4';
+    for(let i=0;i<n;i++){const r=await vcall(tk?{action:'rvVideoGet',id,ticket:tk,i}:{action:'rvVideoGet',id,i},2);tk=r.ticket;n=r.n;mime=r.mime||mime;parts.push(Uint8Array.from(atob(r.b64),c=>c.charCodeAt(0)));s.p=(i+1)/n;if(VS[id]===s)render()}
+    if(VS[id]!==s)return;s.url=URL.createObjectURL(new Blob(parts,{type:mime==='video/quicktime'?'video/mp4':mime}));
+  }catch(e){s.msg=e.message}
+  s.p=null;render();
+}
+async function vattach(id,f){
+  const x=RV.find(y=>y.id===id);if(!x||!f)return;vforget(id);const s=VS[id]={};let sec=0;
+  if(f.size>VID.mb*1048576)s.msg='ไฟล์ใหญ่ '+(f.size/1048576).toFixed(0)+' MB แนบได้ไม่เกิน '+VID.mb+' MB';
+  else{sec=await new Promise(ok=>{const v=document.createElement('video'),u=URL.createObjectURL(f),end=n=>{clearTimeout(t);v.onloadedmetadata=v.onerror=null;URL.revokeObjectURL(u);ok(isFinite(n)?n:0)},t=setTimeout(()=>end(0),8000);v.preload='metadata';v.onloadedmetadata=()=>end(v.duration);v.onerror=()=>end(0);v.src=u});
+    if(sec>VID.sec+.9)s.msg='คลิปยาว '+Math.round(sec)+' วินาที แนบได้ไม่เกิน '+VID.sec+' วินาที'}
+  if(s.msg)return render();
+  s.up=true;s.p=0;render();
+  try{const a=await vcall({action:'rvVideoStart',id,size:f.size,sec},2),n=Math.ceil(f.size/a.chunk);
+    for(let i=0;i<n;i++){const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f.slice(i*a.chunk,(i+1)*a.chunk))});
+      await vcall({action:'rvVideoPart',up:a.up,i,b64},3);s.p=(i+1)/(n+1);render()}
+    await vcall({action:'rvVideoEnd',up:a.up},3);delete VS[id];await load();return;
+  }catch(e){s.msg=e.message;s.up=false;s.p=null}
+  render();
+}
+function vforget(id){const s=VS[id];if(s&&s.url)URL.revokeObjectURL(s.url);delete VS[id]}
+function vbind(){
+  document.querySelectorAll('[data-vget]').forEach(b=>b.onclick=()=>vget(b.dataset.vget));
+  document.querySelectorAll('[data-vplay]').forEach(v=>v.onerror=()=>{const s=VS[v.dataset.vplay];if(s){vforget(v.dataset.vplay);VS[v.dataset.vplay]={msg:'เครื่องนี้เล่นไฟล์นี้ไม่ได้ กด "เปิดใน Google Drive" แทน'};render()}});
+  document.querySelectorAll('[data-vs]').forEach(b=>b.onclick=()=>act(b.dataset.id,{action:'rvVideoSet',state:b.dataset.vs},x=>{x.video.state=b.dataset.vs}));
+  document.querySelectorAll('[data-vf]').forEach(i=>i.onchange=()=>vattach(i.dataset.vf,i.files[0]));
+  document.querySelectorAll('[data-vdel]').forEach(b=>b.onclick=()=>{const id=b.dataset.vdel,s=VS[id]=VS[id]||{};if(!s.ask){s.ask=true;return render()}act(id,{action:'rvVideoRemove'},x=>{delete x.video;vforget(id)})});
+  document.querySelectorAll('[data-both]').forEach(b=>b.onclick=async()=>{const id=b.dataset.both;if(await act(id,{action:'rvSet',status:'แสดง'},x=>{x.status='แสดง'}))await act(id,{action:'rvVideoSet',state:'แสดง'},x=>{x.video.state='แสดง'})});
+}
 function bind(){
+  vbind();
   document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>act(b.dataset.id,{action:'rvSet',status:b.dataset.st},x=>{x.status=b.dataset.st}));
   document.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>{REPLY=b.dataset.reply;ASK=null;render();const t=$('#rp');if(t)t.focus()});
   document.querySelectorAll('[data-noreply]').forEach(b=>b.onclick=()=>{REPLY=null;render()});
@@ -174,11 +228,12 @@ function bind(){
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>act(b.dataset.del,{action:'rvDelete'},x=>{RV=RV.filter(y=>y!==x);ASK=null}));
 }
 async function act(id,body,apply){
-  const x=RV.find(y=>y.id===id);if(!x)return;BUSY=id;render();
+  const x=RV.find(y=>y.id===id);if(!x)return false;BUSY=id;render();
   let r=null;try{r=await api(Object.assign({id},body))}catch(e){}
   BUSY=null;
   if(r&&r.result==='success'){apply(x);render();if(body.reply!==undefined){const s=document.getElementById('sv-'+id);if(s){s.className='saved';s.textContent=r.notified?'บันทึกแล้ว ✓ · เด้งแจ้งลูกค้าแล้ว':'บันทึกแล้ว ✓ · ลูกค้าไม่ได้เปิดแจ้งเตือนไว้ ส่งข้อความในแชตแทนได้'}}}
   else{render();const s=document.getElementById('sv-'+id);if(s){s.className='saved err';s.textContent='บันทึกไม่สำเร็จ'+(r&&r.message?': '+r.message:'')}}
+  return !!(r&&r.result==='success');
 }
 $('#reload').onclick=load;
 $('#go').onclick=()=>{KEY=$('#key').value.trim();if(KEY){$('#loginMsg').textContent='';load()}};
