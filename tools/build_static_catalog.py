@@ -86,6 +86,8 @@ WEB_ONLY = [
     # คลิปแนวตั้งที่มีคำกำกับ: ย่อให้พอดีกรอบ ไม่สูงเกินจนโดนตัดบนมือถือ (AU 24 ธ.ค.)
     (".vid-cap{position:relative;width:100%;height:100%;min-height:0;display:grid;place-items:center;",
      ".vid-cap{position:relative;width:100%;height:100%;min-height:0;display:grid;place-items:center;grid-template-rows:minmax(0,1fr);"),
+    # ช่องขนาดหน้า EN ใช้ sizeEn (ไม่มี = size เดิม) (AU 24 ธ.ค.)
+    ("[t('size'),p.size]", "[t('size'),L(p,'size')]"),
 ]
 
 
@@ -100,10 +102,23 @@ HOWTO_STEPS = [   # (ช่อง, ต่อจากบรรทัดที่
      ' 1) Wipe the switch clean and dry, then stick the stem on with double-sided tape  2) Fit the frame over the switch plate so the stem comes through the slot  3) Press the round knob onto the stem until it locks, then try it up and down'),
 ]
 
+# ขนาดภาษาอังกฤษ (AU 24 ธ.ค.) — artifact ยังไม่มี sizeEn · ถ้า artifact ใส่แล้วใช้ของ artifact
+SIZE_EN = {
+    'switchframe': 'Frame 90 × 90 mm, 17 mm deep · inside 88.09 × 88.09 mm · round knob Ø 24 mm',
+    'oilsleeve': '8 / 5 / 3 cc',
+    'letter': '~6.5 cm tall · 5 mm thick',
+    'namepop': 'Ø40 / 50 / 60 mm · Griptok Ø40 mm',
+    'snowtree': 'About 21 cm tall',
+}
+
 
 def web_data(d):
     """ข้อมูลสินค้าที่มีเฉพาะบนเว็บ (เรียกหลังแปลง blob → cat/ แล้ว) · รันซ้ำได้"""
-    p = products_by_id(d)['switchframe']
+    by = products_by_id(d)
+    for pid, en in SIZE_EN.items():
+        if pid in by and not by[pid].get('sizeEn'):
+            by[pid]['sizeEn'] = en
+    p = by['switchframe']
     vids = p.setdefault('videos', [])
     if not any('switchframe-howto.mp4' in v.get('url', '') for v in vids):
         i = next((k for k, v in enumerate(vids) if 'switchframe-customer.mp4' in v.get('url', '')), None)
