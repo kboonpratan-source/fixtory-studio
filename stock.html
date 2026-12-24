@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6F1EB;--surface:#fff;--sunk:#F3ECE4;--ink:#2C2420;--muted:#7A6E66;--faint:#A89D94;--line:#E6DDD3;--accent:#C4704B;--accent-soft:#F5E3D8;--on-accent:#fff;--bad:#b3261e;--ok:#23683d;--warn:#8a5a12;--warn-bg:#fdf0dc;--bad-bg:#fbe4e2}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#3d342e;--accent:#e08a62;--accent-soft:#3a2a21;--on-accent:#1d1916;--bad:#ff8a80;--ok:#8fd3a5;--warn:#f0c27a;--warn-bg:#3a2d17;--bad-bg:#3d2020}}
-:root[data-theme="dark"]{--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#3d342e;--accent:#e08a62;--accent-soft:#3a2a21;--on-accent:#1d1916;--bad:#ff8a80;--ok:#8fd3a5;--warn:#f0c27a;--warn-bg:#3a2d17;--bad-bg:#3d2020}
+:root{--bg:#F6F1EB;--surface:#fff;--sunk:#F3ECE4;--ink:#2C2420;--muted:#7A6E66;--faint:#A89D94;--line:#E6DDD3;--accent:#C4704B;--accent-soft:#F5E3D8;--on-accent:#fff;--bad:#b3261e;--ok:#23683d;--warn:#8a5a12;--warn-bg:#fdf0dc;--bad-bg:#fbe4e2;--ok-bg:#e3f3e8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#3d342e;--accent:#e08a62;--accent-soft:#3a2a21;--on-accent:#1d1916;--bad:#ff8a80;--ok:#8fd3a5;--warn:#f0c27a;--warn-bg:#3a2d17;--bad-bg:#3d2020;--ok-bg:#1f3527}}
+:root[data-theme="dark"]{--bg:#1d1916;--surface:#2a2420;--sunk:#231e1b;--ink:#f3ebe3;--muted:#b5a89c;--faint:#8a7e74;--line:#3d342e;--accent:#e08a62;--accent-soft:#3a2a21;--on-accent:#1d1916;--bad:#ff8a80;--ok:#8fd3a5;--warn:#f0c27a;--warn-bg:#3a2d17;--bad-bg:#3d2020;--ok-bg:#1f3527}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,system-ui,sans-serif;font-size:15px;-webkit-text-size-adjust:100%}
 .wrap{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
@@ -24,8 +24,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,system-u
 .hint{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.6}
 .allok{font-size:15px;margin:0;line-height:1.6}.allok b{color:var(--ok)}
 .need{list-style:none;margin:0;padding:0;font-size:14.5px}.need li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}.need li:first-child{border-top:0}.need small{font-size:13px;color:var(--muted)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lv button{font:inherit;text-align:left;min-width:0;border:2px solid transparent;border-radius:14px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;background:var(--b);color:var(--c)}
+.lv .t{font-size:14px;font-weight:700;white-space:nowrap}.lv i{font-style:normal}.lv b{font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.lv small{font-size:12.5px}
+.lv button[aria-expanded="true"]{border-color:var(--c)}.lv button:disabled{cursor:default;background:var(--sunk);color:var(--muted)}
+.lv-out{--c:var(--bad);--b:var(--bad-bg)}.lv-low{--c:var(--warn);--b:var(--warn-bg)}.lv-ok{--c:var(--ok);--b:var(--ok-bg)}
+#lvList{margin-top:14px}#lvList h2{justify-content:flex-start;margin-bottom:4px}
+.n-out,.n-low,.n-ok{font-weight:800;white-space:nowrap}.n-out{color:var(--bad)}.n-low{color:var(--warn)}.n-ok{color:var(--ok)}
+.more{font:inherit;font-weight:600;font-size:14px;width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--accent);cursor:pointer}
+.lv~.allok{margin-top:12px}.hint.foot{margin:10px 0 0}
 .red{color:var(--bad);font-weight:800;white-space:nowrap}
-details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;padding:8px 0}
 .seg{display:flex;background:var(--sunk);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:10px}
 .seg button{flex:1;font:inherit;font-weight:600;font-size:14px;border:0;border-radius:11px;padding:8px 6px;background:none;color:var(--muted);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
@@ -49,7 +57,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,.name:focus-visible{o
 .alert{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;margin-bottom:12px}
 .empty{color:var(--muted);font-size:14px;padding:6px 0;margin:0}
 [hidden]{display:none!important}
-@media (max-width:640px){.card{padding:14px 12px}.allok{font-size:14px}th,td{padding:5px 4px}th:first-child{width:24px}
+@media (max-width:640px){.lv{gap:8px}.lv button{padding:10px}.lv .t{font-size:13px}.lv b{font-size:26px}.lv .s{display:none}
+.card{padding:14px 12px}.allok{font-size:14px}th,td{padding:5px 4px}th:first-child{width:24px}
 .grid .cell{display:block}.grid .track{height:11px;margin-bottom:2px}.grid td,.grid thead th{font-size:12.5px}.grid td.note{font-size:13.5px}}
 </style>
 </head>
@@ -67,9 +76,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible,.name:focus-visible{o
 
   <div id="app"></div>
 </div>
+<script src="stock-rule.js?v=1"></script>
 <script>
-// ── ปรับค่าตรงนี้ที่เดียว: เหลือเท่านี้หรือน้อยกว่า = ใกล้หมด ──
-const LOW=3;
+// เกณฑ์ใกล้หมด (LOW) และกฎนับการ์ด อยู่ที่ stock-rule.js ที่เดียว
 // ── แท่งเต็ม = กี่ตัว (เกินนี้แท่งเต็ม เขียนแค่จำนวน) ──
 const FULL=10;
 const NAME_MAX=8;
@@ -121,19 +130,33 @@ function cell(n,bg){
 }
 const seg=(id,label,on)=>`<div class="seg" id="${id}" role="group" aria-label="${label}">${D.sets.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===on}">${esc(x.name)}</button>`).join('')}</div>`;
 
-function summary(){
-  const items=[],all=[];
-  D.sets.forEach(s=>s.rows.forEach(r=>r.n.forEach((n,i)=>{all.push(n);if(low(n))items.push({n,t:show(norm(r.k)),s:'สี'+s.colors[i]+' · '+s.name})})));
-  const keys=sum(all),ST=D.straps?D.straps.rows:[];
-  ST.forEach(r=>{all.push(r.n);if(low(r.n))items.push({n:r.n,t:'สาย '+r.k,s:'สายคล้อง'})});
-  const blank=all.filter(n=>n===null).length;
-  const more=blank?` <span class="none">· ยังไม่ได้ใส่จำนวน ${fmt(blank)} ช่อง</span>`:'';
-  if(blank===all.length)return '<p class="empty">ยังไม่มีจำนวนในชีต</p>';
-  if(!items.length)return `<p class="allok"><b>${D.missing&&D.missing.length?'เท่าที่อ่านได้ ':''}พอขายทุกตัว</b> · ตัวอักษร ${fmt(keys)} ชิ้น · สายคล้อง ${fmt(sum(ST.map(r=>r.n)))} เส้น${more}</p>`;
-  items.sort((a,b)=>a.n-b.n);
-  const li=x=>`<li><span><b>${esc(x.t)}</b> · ${esc(x.s)}</span><span class="red">${x.n<0?'ติดลบ '+fmt(-x.n):x.n===0?'หมด':'เหลือ '+x.n}</span></li>`,CAP=12;
-  return `<h2>ต้องเติม ${fmt(items.length)} รายการ</h2><ul class="need">${items.slice(0,CAP).map(li).join('')}</ul>`+
-    (items.length>CAP?`<details><summary>ดูอีก ${fmt(items.length-CAP)} รายการ</summary><ul class="need">${items.slice(CAP).map(li).join('')}</ul></details>`:'')+(more?`<p class="hint" style="margin:8px 0 0">${more.replace('· ','')}</p>`:'');
+// การ์ดเตือน 3 ใบ: กดดูรายการใต้การ์ด กดซ้ำ = ปิด · เปิดหน้าครั้งแรกเปิดใบที่ด่วนสุดที่มีรายการ
+const CARDS=[['out','📭','หมด','ต้องเติม'],['low','⚠️','ใกล้หมด','เหลือ 1–'+LOW],['ok','✅','พอขาย','เหลือมากกว่า '+LOW]];
+const FIRST=12,MORE=30;
+let G=null,OPEN;   // OPEN: undefined = ยังไม่เคยเลือก · '' = ปิดทั้งหมด
+function cards(){
+  G=stockGroups(D);
+  const total=G.out.length+G.low.length+G.ok.length,blank=G.blank.length,part=D.missing&&D.missing.length;
+  const foot=blank?`<p class="hint foot">ยังไม่ได้ใส่จำนวน ${fmt(blank)} ช่อง${total?' · ไม่นับในการ์ด':''}</p>`:'';
+  if(!total)return `<p class="empty">ยังไม่มีจำนวนในชีต</p>${foot}`;
+  if(OPEN===undefined||(OPEN&&!G[OPEN].length))OPEN=G.out.length?'out':G.low.length?'low':'';
+  const keys=[...G.out,...G.low,...G.ok].filter(x=>!x.strap),st=G.ok.filter(x=>x.strap);
+  const allok=G.out.length||G.low.length?'':`<p class="allok"><b>${part||blank?'เท่าที่นับแล้ว พอขายทุกรายการ':'พอขายทุกรายการ'}</b> · ตัวอักษร ${fmt(sum(keys.map(x=>x.n)))} ชิ้น · สายคล้อง ${fmt(sum(st.map(x=>x.n)))} เส้น</p>`;
+  return `<div class="lv" id="lv" role="group" aria-label="สถานะสต๊อก">${CARDS.map(([k,ic,t,s])=>`<button type="button" class="lv-${k}" data-k="${k}" aria-expanded="false" aria-controls="lvList"${G[k].length?'':' disabled'}><span class="t"><i aria-hidden="true">${ic}</i> ${t}</span><b>${fmt(G[k].length)}</b><small>รายการ<span class="s"> · ${s}</span></small></button>`).join('')}</div>
+    <div id="lvList" hidden></div>${allok}${foot}`;
+}
+const itemRow=k=>x=>`<li><span><b>${esc(x.strap?'สาย '+x.k:show(norm(x.k)))}</b> · ${x.strap?'สายคล้อง':'สี'+esc(x.color)+' · '+esc(x.set)}</span><span class="n-${k}">${x.n<0?'ติดลบ '+fmt(-x.n):'เหลือ '+fmt(x.n)}</span></li>`;
+function openCard(k){
+  OPEN=k;
+  document.querySelectorAll('#lv button').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.k===k)));
+  const box=$('#lvList');if(!box)return;
+  box.hidden=!k;box.innerHTML='';if(!k)return;
+  const c=CARDS.find(x=>x[0]===k),a=G[k];let shown=Math.min(FIRST,a.length);
+  box.innerHTML=`<h2>${c[1]} ${c[2]} ${fmt(a.length)} รายการ</h2><ul class="need">${a.slice(0,shown).map(itemRow(k)).join('')}</ul><button type="button" class="more" id="lvMore"></button>`;
+  const m=$('#lvMore'),left=()=>{const n=a.length-shown;m.hidden=!n;m.textContent=`ดูเพิ่ม (อีก ${fmt(n)} รายการ)`};
+  m.onclick=()=>{const ul=box.querySelector('ul'),at=shown;shown=Math.min(shown+MORE,a.length);ul.insertAdjacentHTML('beforeend',a.slice(at,shown).map(itemRow(k)).join(''));left();
+    if(m.hidden){const li=ul.children[at];li.tabIndex=-1;li.focus({preventScroll:true})}};
+  left();
 }
 
 // ทำชื่อนี้ได้ไหม: ค่าน้อยสุดของ (คงเหลือ ÷ จำนวนครั้งที่ตัวนั้นซ้ำในชื่อ) ปัดลง
@@ -175,8 +198,8 @@ function straps(){
 
 function render(){
   if(!D.sets[TAB])TAB=0;if(!D.sets[NTAB])NTAB=0;
-  let h=D.missing&&D.missing.length?`<div class="alert">ไม่พบแท็บในชีต: ${esc(D.missing.join(', '))}</div>`:'';
-  h+=`<section class="card" id="sum">${summary()}</section>`;
+  let h=D.missing&&D.missing.length?`<div class="alert">ไม่พบแท็บในชีต: ${esc(D.missing.join(', '))} · จำนวนด้านล่างไม่รวมแท็บนี้</div>`:'';
+  h+=`<section class="card" id="sum">${cards()}</section>`;
   if(D.sets.length)h+=`<section class="card"><h2><label for="nm">ทำชื่อนี้ได้ไหม</label></h2>
     <input class="name" id="nm" type="text" placeholder="พิมพ์ชื่อ A–Z หรือ ${show(HEART)}" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="nmHint">
     ${seg('nseg','ชุดของชื่อที่จะทำ',NTAB)}<div id="nres" aria-live="polite"></div>
@@ -185,6 +208,7 @@ function render(){
   if(D.straps)h+=`<section class="card"><h2>สายคล้อง <a href="${sheetLink(D.straps.gid)}" target="_blank" rel="noopener">แก้ในชีต ↗</a></h2>${straps()}</section>`;
   h+='<p id="edit"></p>';
   $('#app').innerHTML=h;
+  if($('#lv')){openCard(OPEN);$('#lv').onclick=e=>{const b=e.target.closest('button');if(b)openCard(OPEN===b.dataset.k?'':b.dataset.k)}}
   const btn=()=>{$('#edit').innerHTML=sheetBtn(D.sets[TAB]&&D.sets[TAB].gid)};btn();
   if(!D.sets.length)return;
   const press=(id,i)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
