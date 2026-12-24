@@ -83,7 +83,43 @@ WEB_ONLY = [
     # กดลูกศรจนสุดแล้วปุ่มถูกปิด โฟกัสหลุด ทำให้ Esc ไม่ทำงาน → ย้ายโฟกัสไปปุ่มปิด
     ("prev.disabled=idx===0;next.disabled=idx===N-1}",
      "const f=document.activeElement;prev.disabled=idx===0;next.disabled=idx===N-1;if(f&&f.disabled)xBtn.focus({preventScroll:true})}"),
+    # คลิปแนวตั้งที่มีคำกำกับ: ย่อให้พอดีกรอบ ไม่สูงเกินจนโดนตัดบนมือถือ (AU 24 ธ.ค.)
+    (".vid-cap{position:relative;width:100%;height:100%;min-height:0;display:grid;place-items:center;",
+     ".vid-cap{position:relative;width:100%;height:100%;min-height:0;display:grid;place-items:center;grid-template-rows:minmax(0,1fr);"),
 ]
+
+
+# กรอบสวิตช์: คลิปวิธีประกอบ + ขั้นตอนประกอบ (AU 24 ธ.ค.) — artifact ยังไม่มี ใส่ให้ทุกครั้งที่สร้าง
+# ถ้า artifact มีแล้ว (คลิปเดียวกัน / ขึ้นต้น "วิธีประกอบ:") จะไม่ใส่ซ้ำ
+HOWTO_CLIP = {'url': 'cat/switchframe-howto.mp4?v=20261224', 'poster': 'cat/switchframe-howto-poster.jpg?v=20261224',
+              'cap': 'วิธีประกอบ · คลิปจากลูกค้า', 'capEn': 'How to assemble · Customer video'}
+HOWTO_STEPS = [   # (ช่อง, ต่อจากบรรทัดที่ขึ้นต้นด้วย, ขึ้นต้นบรรทัดใหม่, ข้อความต่อ)
+    ('features', 'หัวคันโยก Snap-Fit', 'วิธีประกอบ:',
+     ' 1) เช็ดปุ่มสวิตช์ให้สะอาดและแห้ง ติดก้านด้วยเทป 2 หน้า  2) สวมกรอบครอบหน้ากากสวิตช์ ให้ก้านโผล่ออกมาตรงช่อง  3) กดหัวกลมเข้ากับก้านจนล็อก แล้วลองดันขึ้นลง'),
+    ('featuresEn', 'Snap-fit lever head', 'How to assemble:',
+     ' 1) Wipe the switch clean and dry, then stick the stem on with double-sided tape  2) Fit the frame over the switch plate so the stem comes through the slot  3) Press the round knob onto the stem until it locks, then try it up and down'),
+]
+
+
+def web_data(d):
+    """ข้อมูลสินค้าที่มีเฉพาะบนเว็บ (เรียกหลังแปลง blob → cat/ แล้ว) · รันซ้ำได้"""
+    p = products_by_id(d)['switchframe']
+    vids = p.setdefault('videos', [])
+    if not any('switchframe-howto.mp4' in v.get('url', '') for v in vids):
+        i = next((k for k, v in enumerate(vids) if 'switchframe-customer.mp4' in v.get('url', '')), None)
+        if i is None:
+            sys.exit('web_data: ไม่พบคลิปลูกค้าเดิมของ switchframe')
+        vids.insert(i + 1, dict(HOWTO_CLIP))
+    for key, after, head, text in HOWTO_STEPS:
+        lines = p[key].split('\n')
+        if any(x.startswith(head) for x in lines):
+            continue
+        i = next((k for k, x in enumerate(lines) if x.startswith(after)), None)
+        if i is None:
+            sys.exit('web_data: ไม่พบบรรทัด "' + after + '" ใน switchframe.' + key)
+        lines.insert(i + 1, head + text)
+        p[key] = '\n'.join(lines)
+    return d
 
 
 def load_data(s):
@@ -152,6 +188,7 @@ def main():
     if missing:
         sys.exit('blob ที่ยังไม่มีไฟล์ใน cat/ (ใส่ใน tools/catalog_blob_map.json):\n' + '\n'.join(missing))
     raw = re.sub(r'/_blob/[0-9a-f]+', lambda x: mp[x.group(0)], raw)
+    raw = json.dumps(web_data(json.loads(raw.replace('<\\/', '</'))), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     src = src[:m.start(2)] + raw + src[m.end(2):]
     # ส่วนที่มีเฉพาะบนเว็บ (ตะกร้า + ป้ายราคา "/ ชิ้น" แทน "เริ่ม" · AU 20 ธ.ค.) — artifact ไม่มี ต้องใส่ทุกครั้งที่สร้าง
     for a, b in WEB_ONLY:
